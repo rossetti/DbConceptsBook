@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Database Probe</title>
+<!--
+  The LockDown Browser probe (scripts/build-exam-probe.sh assembles it; see
+  .claude/plans/exam-workbench.md). It answers one question before any exam relies
+  on it: does this browser run PostgreSQL in the page? Everything it needs is served
+  from its own folder: PGlite in pglite/, the reader's database script in data/.
+  It has no links, loads nothing from another site, and records nothing.
+-->
+<style>
+  :root { --bg:#ffffff; --fg:#1d2329; --muted:#5b6670; --line:#d5dbe0; --pass:#1a7f37;
+          --fail:#c62828; --wait:#8a6d00; --code:#f3f5f7; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#16191d; --fg:#e6e9ec; --muted:#9aa5af; --line:#343a41; --pass:#4cc76a;
+            --fail:#ff6b6b; --wait:#e0b84d; --code:#22272d; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font:16px/1.45 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 1.4rem; margin: 0 0 4px; }
+  h2 { font-size: 1.1rem; margin: 28px 0 8px; }
+  p { margin: 6px 0; }
+  .muted { color: var(--muted); }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line);
+           vertical-align: top; }
+  th { font-weight: 600; }
+  .status { font-weight: 700; white-space: nowrap; }
+  .pass { color: var(--pass); } .fail { color: var(--fail); } .wait { color: var(--wait); }
+  .ms { white-space: nowrap; color: var(--muted); }
+  code, pre, textarea { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9rem; }
+  pre { background: var(--code); padding: 10px; overflow-x: auto; margin: 6px 0; }
+  #summary { margin: 16px 0; padding: 12px; border: 2px solid var(--line); }
+  #summary.pass { border-color: var(--pass); } #summary.fail { border-color: var(--fail); }
+  #code { font-size: 1.3rem; font-weight: 700; letter-spacing: 0.04em; }
+  textarea { width: 100%; min-height: 6em; padding: 8px; background: var(--code);
+             color: var(--fg); border: 1px solid var(--line); }
+  button { font: inherit; padding: 6px 14px; margin: 6px 6px 0 0; cursor: pointer;
+           background: var(--bg); color: var(--fg); border: 1px solid var(--muted); }
+  .result { overflow-x: auto; }
+  .result td, .result th { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Database probe</h1>
+  <p class="muted">Checks whether this browser can run the course's PostgreSQL database in the
+  page. It starts by itself; nothing is recorded or sent anywhere.</p>
+
+  <div id="summary" class="wait"><span id="summary-text">Running the checks ...</span>
+    <div>Probe code: <span id="code">(pending)</span></div></div>
+
+  <h2>Checks</h2>
+  <table>
+    <thead><tr><th>Check</th><th>Status</th><th>Detail</th><th>Time</th></tr></thead>
+    <tbody id="checks"></tbody>
+  </table>
+
+  <h2>Try a query</h2>
+  <p class="muted">Runs against the course database <code>dbconcepts</code> (stage Q), loaded in
+  this page. Each run is undone afterwards.</p>
+  <textarea id="sql" spellcheck="false">SELECT product_number, description, list_price
+FROM distribution.product
+ORDER BY product_number;</textarea>
+  <div><button id="run" disabled>Run the query</button>
+       <button id="restore" disabled>Restore the sample query</button></div>
+  <div id="out" class="result"></div>
+
+  <h2>Report</h2>
+  <p class="muted">The same results as text, to copy or photograph if a check fails.</p>
+  <pre id="report"></pre>
+</main>
+
+<!-- A classic script, which runs even if module scripts are blocked: it records the
+     browser and reports a failure if the module below never starts. -->
+<script>
+  window.probeRows = [];
+  window.addRow = function (name, ok, detail, ms) {
+    var tr = document.createElement('tr');
+    var st = ok === null ? 'wait' : (ok ? 'pass' : 'fail');
+    var label = ok === null ? 'NOTE' : (ok ? 'PASS' : 'FAIL');
+    tr.innerHTML = '<td></td><td class="status ' + st + '">' + label + '</td><td></td><td class="ms"></td>';
+    tr.children[0].textContent = name;
+    tr.children[2].textContent = detail || '';
+    tr.children[3].textContent = (ms === undefined || ms === null) ? '' : Math.round(ms) + ' ms';
+    document.getElementById('checks').appendChild(tr);
+    window.probeRows.push(label + '  ' + name + ': ' + (detail || '') +
+                          (ms === undefined || ms === null ? '' : '  (' + Math.round(ms) + ' ms)'));
+    document.getElementById('report').textContent = window.probeRows.join('\n');
+  };
+  addRow('Browser', null, navigator.userAgent);
+  addRow('Screen', null, screen.width + ' x ' + screen.height + ', window ' +
+         window.innerWidth + ' x ' + window.innerHeight);
+  window.addEventListener('error', function (e) {
+    addRow('Script error', false, (e.message || String(e)) + (e.filename ? ' at ' + e.filename : ''));
+  });
+  window.addEventListener('unhandledrejection', function (e) {
+    addRow('Unhandled failure', false, String(e.reason && e.reason.message || e.reason));
+  });
+  window.moduleStarted = false;
+  setTimeout(function () {
+    if (!window.moduleStarted) {
+      addRow('Module scripts', false, 'the page\'s module script did not start within 10 s');
+      var s = document.getElementById('summary');
+      s.className = 'fail';
+      document.getElementById('summary-text').textContent = 'A check failed: module scripts do not run here.';
+      document.getElementById('code').textContent = 'FAIL-MODULES';
+    }
+  }, 10000);
+</script>
+
+<script type="module">
+window.moduleStarted = true;
+const t = () => performance.now();
+const failures = [];
+function check(name, ok, detail, ms) { addRow(name, ok, detail, ms); if (ok === false) failures.push(name); }
+
+function finish(code) {
+  const s = document.getElementById('summary');
+  s.className = failures.length ? 'fail' : 'pass';
+  document.getElementById('summary-text').textContent = failures.length
+    ? 'A check failed: ' + failures.join(', ') + '.'
+    : 'Every check passed: this browser runs the course database in the page.';
+  document.getElementById('code').textContent = code;
+  addRow('Probe code', null, code);
+}
+
+addRow('Module scripts', true, 'the page\'s module script started');
+
+// 1. WebAssembly: compile and run the smallest module that exports a function.
+let t0 = t();
+try {
+  if (typeof WebAssembly !== 'object') throw new Error('WebAssembly is not defined');
+  // (module (func (export "answer") (result i32) i32.const 42))
+  const bytes = new Uint8Array([0,97,115,109,1,0,0,0,1,5,1,96,0,1,127,3,2,1,0,7,10,1,6,
+    97,110,115,119,101,114,0,0,10,6,1,4,0,65,42,11]);
+  const { instance } = await WebAssembly.instantiate(bytes);
+  const v = instance.exports.answer();
+  check('WebAssembly', v === 42, 'compiled and ran a test module (returned ' + v + ')', t() - t0);
+} catch (e) { check('WebAssembly', false, e.message, t() - t0); }
+
+// 2. Fetching the page's own files, which LockDown Browser might treat as links.
+t0 = t();
+try {
+  const r = await fetch('data/ping.txt', { cache: 'no-store' });
+  const txt = (await r.text()).trim();
+  check('Fetch a page file', r.ok && txt === 'ok', 'HTTP ' + r.status + ', read "' + txt + '"', t() - t0);
+} catch (e) { check('Fetch a page file', false, e.message, t() - t0); }
+
+// 3. Loading PGlite's code, then starting PostgreSQL.
+let PGlite, db;
+t0 = t();
+try {
+  ({ PGlite } = await import('./pglite/index.js'));
+  check('Load PGlite\'s code', true, 'imported pglite/index.js', t() - t0);
+} catch (e) { check('Load PGlite\'s code', false, e.message, t() - t0); }
+
+if (PGlite) {
+  t0 = t();
+  try {
+    db = new PGlite();
+    await db.waitReady;
+    const v = (await db.query('SELECT version() AS v')).rows[0].v;
+    check('Start PostgreSQL', true, v.split(' on ')[0], t() - t0);
+  } catch (e) { db = null; check('Start PostgreSQL', false, e.message, t() - t0); }
+}
+
+// 4. Loading the reader's database, as DataGrip would run through-q.sql.
+let loaded = false;
+if (db) {
+  t0 = t();
+  try {
+    const r = await fetch('data/through-q.sql', { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const sql = await r.text();
+    const tf = t() - t0;
+    const t1 = t();
+    await db.exec(sql);
+    loaded = true;
+    check('Load the course database', true, 'fetched through-q.sql (' + (sql.length / 1024).toFixed(0) +
+          ' KB) in ' + Math.round(tf) + ' ms and ran it', t() - t1);
+  } catch (e) { check('Load the course database', false, e.message, t() - t0); }
+}
+
+// 5. A query whose counts become the probe code.
+let code = 'FAIL';
+if (loaded) {
+  t0 = t();
+  try {
+    const r = await db.query(
+      "SELECT (SELECT count(*) FROM distribution.customer) AS customers, " +
+      "(SELECT count(*) FROM distribution.customer_order) AS orders, " +
+      "(SELECT count(*) FROM production.part) AS parts");
+    const { customers, orders, parts } = r.rows[0];
+    check('Run a query', true, customers + ' customers, ' + orders + ' orders, ' + parts + ' parts', t() - t0);
+    code = 'OK-' + customers + '-' + orders + '-' + parts;
+  } catch (e) { check('Run a query', false, e.message, t() - t0); }
+}
+
+if (performance.memory) {
+  addRow('Memory', null, (performance.memory.usedJSHeapSize / 1048576).toFixed(0) + ' MB of JavaScript heap in use');
+}
+finish(failures.length ? 'FAIL-' + failures.length : code);
+
+// The query box: each run in a transaction that is rolled back, so the database
+// stays as loaded. Values are shown as PostgreSQL's text.
+const raw = {}; for (let i = 0; i < 20000; i++) raw[i] = (v) => v;
+const sample = document.getElementById('sql').value;
+const out = document.getElementById('out');
+function show(res) {
+  out.textContent = '';
+  if (res.error) { const p = document.createElement('pre'); p.className = 'fail'; p.textContent = res.error; out.appendChild(p); return; }
+  const table = document.createElement('table');
+  const head = table.createTHead().insertRow();
+  res.fields.forEach(f => { const th = document.createElement('th'); th.textContent = f.name; head.appendChild(th); });
+  const body = table.createTBody();
+  res.rows.forEach(row => { const tr = body.insertRow();
+    row.forEach(v => { tr.insertCell().textContent = v === null ? 'NULL' : String(v); }); });
+  const note = document.createElement('p'); note.className = 'muted';
+  note.textContent = res.rows.length + (res.rows.length === 1 ? ' row' : ' rows');
+  out.appendChild(table); out.appendChild(note);
+}
+if (loaded) {
+  const run = document.getElementById('run'), restore = document.getElementById('restore');
+  run.disabled = false; restore.disabled = false;
+  run.addEventListener('click', async () => {
+    run.disabled = true;
+    try {
+      await db.exec('BEGIN');
+      try {
+        const r = await db.query(document.getElementById('sql').value.replace(/;\s*$/, ''), [],
+                                 { rowMode: 'array', parsers: raw });
+        show({ fields: r.fields, rows: r.rows });
+      } catch (e) {
+        show({ error: /multiple commands/.test(e.message)
+          ? 'Run one statement at a time: the box holds more than one.' : e.message });
+      }
+      finally { await db.exec('ROLLBACK'); }
+    } finally { run.disabled = false; }
+  });
+  restore.addEventListener('click', () => { document.getElementById('sql').value = sample; out.textContent = ''; });
+}
+</script>
+</body>
+</html>
