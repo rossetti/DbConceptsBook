@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Database Probe</title>
 <!--
-  The LockDown Browser probe (scripts/build-exam-probe.sh assembles it; see
+  The LockDown Browser probe (scripts/build-exam.sh assembles it; see
   .claude/plans/exam-workbench.md). It answers one question before any exam relies
   on it: does this browser run PostgreSQL in the page? Everything it needs is served
   from its own folder: PGlite in pglite/, the reader's database script in data/.
@@ -151,6 +151,20 @@ try {
   const txt = (await r.text()).trim();
   check('Fetch a page file', r.ok && txt === 'ok', 'HTTP ' + r.status + ', read "' + txt + '"', t() - t0);
 } catch (e) { check('Fetch a page file', false, e.message, t() - t0); }
+
+// 2b. Web Crypto, which the workbench needs to open a database made for one test.
+t0 = t();
+try {
+  if (!window.crypto || !crypto.subtle) throw new Error('crypto.subtle is not available (not a secure page?)');
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode('probe'), 'PBKDF2', false, ['deriveBits']);
+  const bits = new Uint8Array(await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', hash: 'SHA-256', salt: new TextEncoder().encode('salt'), iterations: 1000 }, base, 128));
+  const key = await crypto.subtle.importKey('raw', bits, 'AES-GCM', false, ['encrypt', 'decrypt']);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, new TextEncoder().encode('ok'));
+  const pt = new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ct));
+  check('Web Crypto', pt === 'ok', 'derived a key and decrypted a test message', t() - t0);
+} catch (e) { check('Web Crypto', false, e.message, t() - t0); }
 
 // 3. Loading PGlite's code, then starting PostgreSQL.
 let PGlite, db;

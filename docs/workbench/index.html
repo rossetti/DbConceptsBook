@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Workbench</title>
+<!--
+  The SQL workbench (.claude/plans/exam-workbench.md), assembled by
+  scripts/build-exam.sh. A test question links to it; under LockDown Browser it opens
+  in a second tab. It runs PostgreSQL in the page (PGlite, in pglite/) on one of the
+  course databases (data/) or on a database made for one test, published encrypted
+  (tests/) and opened with the phrase the test gives. Every run is undone. It has no
+  links, loads nothing from another site, and records or sends nothing.
+-->
+<style>
+  :root { --bg:#ffffff; --fg:#1d2329; --muted:#5b6670; --line:#d5dbe0; --accent:#1f5fa8;
+          --ok:#1a7f37; --err:#c62828; --panel:#f5f7f9; --code:#f3f5f7; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#16191d; --fg:#e6e9ec; --muted:#9aa5af; --line:#343a41; --accent:#79b0ff;
+            --ok:#4cc76a; --err:#ff6b6b; --panel:#1d2126; --code:#22272d; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font:15px/1.45 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  header { padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  h1 { font-size: 1.25rem; margin: 0; }
+  h2 { font-size: 1rem; margin: 0 0 8px; }
+  #status { margin-top: 4px; color: var(--muted); font-size: 0.9rem; }
+  #status.err { color: var(--err); font-weight: 600; }
+  .layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: calc(100vh - 70px); }
+  @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
+  aside { border-right: 1px solid var(--line); background: var(--panel); padding: 12px 14px;
+          overflow-y: auto; max-height: calc(100vh - 70px); position: sticky; top: 0; }
+  @media (max-width: 800px) { aside { position: static; max-height: none; border-right: 0;
+                              border-bottom: 1px solid var(--line); } }
+  main { padding: 12px 16px 40px; min-width: 0; }
+  section { margin-bottom: 18px; }
+  label { font-weight: 600; }
+  select, input[type=text], button { font: inherit; }
+  select, input[type=text] { padding: 5px 8px; background: var(--bg); color: var(--fg);
+                             border: 1px solid var(--muted); }
+  button { padding: 5px 12px; margin: 6px 6px 0 0; cursor: pointer; background: var(--bg);
+           color: var(--fg); border: 1px solid var(--muted); }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  @media (prefers-color-scheme: dark) { button.primary { color: #0b1220; } }
+  button:disabled { opacity: 0.5; cursor: default; }
+  #phrase-row { margin-top: 8px; display: none; }
+  #phrase { width: 100%; max-width: 360px; }
+  textarea { width: 100%; min-height: 9em; padding: 8px; resize: vertical; background: var(--code);
+             color: var(--fg); border: 1px solid var(--line); tab-size: 2;
+             font: 0.92rem/1.4 ui-monospace, Menlo, Consolas, monospace; }
+  .hint { color: var(--muted); font-size: 0.85rem; }
+  details { margin: 2px 0; }
+  summary { cursor: pointer; }
+  .schema > summary { font-weight: 700; margin-top: 6px; }
+  .table > summary { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.88rem; }
+  .cols { list-style: none; margin: 2px 0 6px 14px; padding: 0; font-size: 0.82rem; }
+  .cols li { margin: 1px 0; }
+  .name { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--accent);
+          cursor: pointer; background: none; border: 0; padding: 0; margin: 0; font-size: inherit; }
+  .type { color: var(--muted); }
+  .key { font-size: 0.72rem; font-weight: 700; padding: 0 3px; border: 1px solid var(--muted);
+         margin-left: 3px; color: var(--muted); }
+  .result { margin: 10px 0; }
+  .result h3 { font-size: 0.85rem; margin: 0 0 4px; color: var(--muted); font-weight: 600; }
+  .grid { overflow-x: auto; max-height: 60vh; overflow-y: auto; border: 1px solid var(--line); }
+  table.rows { border-collapse: collapse; min-width: 100%;
+               font: 0.86rem/1.35 ui-monospace, Menlo, Consolas, monospace; }
+  table.rows th, table.rows td { padding: 3px 8px; border-bottom: 1px solid var(--line);
+                                 text-align: left; white-space: pre; }
+  table.rows th { position: sticky; top: 0; background: var(--panel); }
+  .null { color: var(--muted); font-style: italic; }
+  .error { color: var(--err); white-space: pre-wrap;
+           font: 0.88rem/1.4 ui-monospace, Menlo, Consolas, monospace; }
+  .note { color: var(--muted); font-size: 0.85rem; margin-top: 3px; }
+  #history { list-style: none; padding: 0; margin: 0; }
+  #history li { border-bottom: 1px solid var(--line); padding: 6px 0; display: flex; gap: 8px;
+                align-items: flex-start; }
+  #history pre { margin: 0; flex: 1; min-width: 0; white-space: pre-wrap; max-height: 6.5em;
+                 overflow: hidden; font: 0.82rem/1.35 ui-monospace, Menlo, Consolas, monospace; }
+  #history button { margin: 0; white-space: nowrap; }
+</style>
+</head>
+<body>
+<header>
+  <h1>SQL workbench</h1>
+  <div id="status">Starting PostgreSQL ...</div>
+</header>
+<div class="layout">
+  <aside>
+    <section>
+      <label for="db">Database</label><br>
+      <select id="db" disabled>
+        <option value="q">dbconcepts</option>
+        <option value="s">dbconcepts_history</option>
+        <option value="test">A test database</option>
+      </select>
+      <div id="phrase-row">
+        <label for="phrase">Phrase from your test</label><br>
+        <input type="text" id="phrase" autocomplete="off" spellcheck="false">
+        <br><button id="open-test">Open the test database</button>
+      </div>
+      <div><button id="reset" disabled>Reset the database</button></div>
+    </section>
+    <section>
+      <h2>Tables</h2>
+      <div class="hint">Click a name to put it in the query.</div>
+      <div id="tables"></div>
+    </section>
+  </aside>
+  <main>
+    <section>
+      <label for="sql">Query</label>
+      <textarea id="sql" spellcheck="false" placeholder="SELECT ..."></textarea>
+      <div><button id="run" class="primary" disabled>Run (Ctrl+Enter)</button>
+           <button id="clear">Clear the query</button></div>
+      <div class="hint">Separate statements with semicolons. Every run is undone afterwards,
+        so the database is always as loaded.</div>
+    </section>
+    <section id="results"></section>
+    <section>
+      <h2>This session's queries</h2>
+      <ul id="history"></ul>
+    </section>
+  </main>
+</div>
+
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const status = (text, err) => { $('status').textContent = text; $('status').className = err ? 'err' : ''; };
+const raw = {}; for (let i = 0; i < 20000; i++) raw[i] = (v) => v;
+
+// Where each choice comes from. The manifest, written by the build, names the
+// build and the PGlite version for the status line.
+const SOURCES = {
+  q: { name: 'dbconcepts', file: 'data/through-q.sql' },
+  s: { name: 'dbconcepts_history', file: 'data/through-s.sql' },
+};
+let manifest = {};
+try { manifest = await (await fetch('manifest.json', { cache: 'no-store' })).json(); } catch (e) { /* optional */ }
+
+let PGlite;
+try {
+  ({ PGlite } = await import('./pglite/index.js'));
+} catch (e) {
+  status('The workbench could not start (' + e.message + '). Tell your instructor.', true);
+  throw e;
+}
+
+let db = null;            // the running PostgreSQL
+let current = null;       // { key, name, sql } of the loaded database
+const history = [];
+
+// ---- Loading a database -----------------------------------------------------------
+async function load(source) {
+  setBusy(true);
+  status('Loading ' + source.name + ' ...');
+  try {
+    if (db) { try { await db.close(); } catch (e) { /* ignore */ } db = null; }
+    const t0 = performance.now();
+    db = new PGlite();
+    await db.waitReady;
+    await db.exec(source.sql);
+    current = source;
+    await showTables();
+    const secs = ((performance.now() - t0) / 1000).toFixed(1);
+    status('Database: ' + source.name + (source.from ? ', loaded from ' + source.from : '') +
+           ' in ' + secs + ' s' + (manifest.pglite ? '. PostgreSQL in the page (PGlite ' + manifest.pglite + ')' : '') +
+           (manifest.build ? ', build ' + manifest.build : '') + '.');
+    $('results').textContent = '';
+  } catch (e) {
+    status('Could not load ' + source.name + ': ' + e.message + '. Tell your instructor.', true);
+    db = null; current = null;
+  } finally { setBusy(false); }
+}
+
+async function loadCourse(key) {
+  const s = SOURCES[key];
+  status('Fetching ' + s.name + ' ...');
+  const r = await fetch(s.file, { cache: 'no-store' });
+  if (!r.ok) { status('Could not fetch ' + s.file + ' (HTTP ' + r.status + '). Tell your instructor.', true); return; }
+  await load({ key, name: s.name, from: s.file.split('/').pop(), sql: await r.text() });
+}
+
+// A test's database: the phrase names the file (through a slow hash, so the file
+// names do not help anyone guess phrases) and is the key that decrypts it.
+const enc = new TextEncoder();
+const normalize = (p) => p.trim().toLowerCase().replace(/\s+/g, ' ');
+async function pbkdf2(phrase, salt, iterations, bits) {
+  const base = await crypto.subtle.importKey('raw', enc.encode(phrase), 'PBKDF2', false, ['deriveBits']);
+  return new Uint8Array(await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', hash: 'SHA-256', salt, iterations }, base, bits));
+}
+const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const hex = (u8) => Array.from(u8, (b) => b.toString(16).padStart(2, '0')).join('');
+
+async function openTest() {
+  const phrase = normalize($('phrase').value);
+  if (!phrase) { status('Enter the phrase your test gives.', true); return; }
+  if (!window.crypto || !crypto.subtle) {
+    status('This browser cannot decrypt a test database (no Web Crypto). Tell your instructor.', true);
+    return;
+  }
+  setBusy(true);
+  status('Opening the test database ...');
+  try {
+    const id = hex(await pbkdf2(phrase, enc.encode('dbconcepts-workbench-id-v1'), 200000, 128));
+    const r = await fetch('tests/' + id + '.json', { cache: 'no-store' });
+    if (!r.ok) { status('That phrase does not open a test database. Check it against your test.', true); return; }
+    const f = await r.json();
+    const keyBits = await pbkdf2(phrase, unb64(f.salt), f.iterations, 256);
+    const key = await crypto.subtle.importKey('raw', keyBits, 'AES-GCM', false, ['decrypt']);
+    let plain;
+    try {
+      plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(f.iv) }, key, unb64(f.ciphertext));
+    } catch (e) { status('That phrase does not open a test database. Check it against your test.', true); return; }
+    const { title, sql } = JSON.parse(new TextDecoder().decode(plain));
+    await load({ key: 'test', name: title, sql });
+  } catch (e) {
+    status('Could not open the test database: ' + e.message + '. Tell your instructor.', true);
+  } finally { setBusy(false); }
+}
+
+// ---- The table list, from the catalog -----------------------------------------------
+async function showTables() {
+  const box = $('tables');
+  box.textContent = '';
+  const cols = (await db.query(`
+    SELECT n.nspname AS schema, c.relname AS tbl, c.relkind AS kind, a.attname AS col,
+           format_type(a.atttypid, a.atttypmod) AS type, a.attnotnull AS notnull,
+           EXISTS (SELECT 1 FROM pg_constraint k WHERE k.conrelid = c.oid AND k.contype = 'p'
+                   AND a.attnum = ANY (k.conkey)) AS pk,
+           (SELECT string_agg(rc.relname, ', ') FROM pg_constraint k JOIN pg_class rc ON rc.oid = k.confrelid
+             WHERE k.conrelid = c.oid AND k.contype = 'f' AND a.attnum = ANY (k.conkey)) AS fk
+    FROM pg_class c
+    JOIN pg_namespace n ON n.oid = c.relnamespace
+    JOIN pg_attribute a ON a.attrelid = c.oid AND a.attnum > 0 AND NOT a.attisdropped
+    WHERE c.relkind IN ('r', 'v', 'm')
+      AND n.nspname NOT IN ('pg_catalog', 'information_schema') AND n.nspname NOT LIKE 'pg\\_%'
+    ORDER BY n.nspname, c.relname, a.attnum`)).rows;
+  let schemaEl = null, tableEl = null, list = null, lastS = null, lastT = null;
+  for (const r of cols) {
+    if (r.schema !== lastS) {
+      schemaEl = document.createElement('details'); schemaEl.className = 'schema'; schemaEl.open = true;
+      const s = document.createElement('summary'); s.textContent = r.schema; schemaEl.appendChild(s);
+      box.appendChild(schemaEl); lastS = r.schema; lastT = null;
+    }
+    if (r.tbl !== lastT) {
+      tableEl = document.createElement('details'); tableEl.className = 'table';
+      const s = document.createElement('summary');
+      s.appendChild(nameButton(r.tbl, r.schema === 'public' ? r.tbl : r.schema + '.' + r.tbl));
+      if (r.kind !== 'r') { const k = document.createElement('span'); k.className = 'type'; k.textContent = '  view'; s.appendChild(k); }
+      tableEl.appendChild(s);
+      list = document.createElement('ul'); list.className = 'cols'; tableEl.appendChild(list);
+      schemaEl.appendChild(tableEl); lastT = r.tbl;
+    }
+    const li = document.createElement('li');
+    li.appendChild(nameButton(r.col, r.col));
+    const t = document.createElement('span'); t.className = 'type';
+    t.textContent = ' ' + r.type + (r.notnull ? ' not null' : ''); li.appendChild(t);
+    if (r.pk) li.appendChild(badge('PK'));
+    if (r.fk) li.appendChild(badge('FK ' + r.fk));
+    list.appendChild(li);
+  }
+}
+function badge(text) { const b = document.createElement('span'); b.className = 'key'; b.textContent = text; return b; }
+function nameButton(label, insert) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'name'; b.textContent = label;
+  b.title = 'Put ' + insert + ' in the query';
+  b.addEventListener('click', (e) => { e.preventDefault(); insertText(insert); });
+  return b;
+}
+function insertText(text) {
+  const ta = $('sql'); const s = ta.selectionStart, e = ta.selectionEnd;
+  ta.value = ta.value.slice(0, s) + text + ta.value.slice(e);
+  ta.focus(); ta.selectionStart = ta.selectionEnd = s + text.length;
+}
+
+// ---- Running a query ------------------------------------------------------------------
+// Statements that would end the run's transaction are refused, so a run is always undone.
+const TX = /(^|;)\s*(begin|commit|end|rollback|abort|savepoint|release|start\s+transaction|prepare\s+transaction)\b/i;
+function stripComments(sql) {
+  return sql.replace(/--[^\n]*/g, ' ').replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/'(?:[^']|'')*'/g, "''");
+}
+
+async function run() {
+  const sql = $('sql').value;
+  if (!db || !sql.trim()) return;
+  const out = $('results');
+  out.textContent = '';
+  if (TX.test(stripComments(sql))) {
+    showError(out, 'Transaction statements (BEGIN, COMMIT, ROLLBACK, SAVEPOINT) are not available here: ' +
+              'every run is already one transaction, undone afterwards.');
+    return;
+  }
+  remember(sql);
+  setBusy(true);
+  const t0 = performance.now();
+  try {
+    await db.exec('BEGIN');
+    try {
+      const results = await db.exec(sql, { rowMode: 'array', parsers: raw });
+      const shown = results.filter((r) => r.fields.length > 0);
+      const statements = results.length;
+      if (!shown.length) {
+        const p = document.createElement('div'); p.className = 'note';
+        p.textContent = (statements === 1 ? 'The statement ran' : 'The ' + statements + ' statements ran') +
+                        ' and returned no rows. The run has been undone.';
+        out.appendChild(p);
+      }
+      shown.forEach((r, i) => showRows(out, r, shown.length > 1 ? 'Result ' + (i + 1) + ' of ' + shown.length : null));
+      const note = document.createElement('div'); note.className = 'note';
+      note.textContent = 'Ran in ' + Math.round(performance.now() - t0) + ' ms.';
+      out.appendChild(note);
+    } catch (e) {
+      let msg = 'ERROR:  ' + e.message;
+      if (e.detail) msg += '\nDETAIL:  ' + e.detail;
+      if (e.hint) msg += '\nHINT:  ' + e.hint;
+      if (e.position) msg += '\n(at character ' + e.position + ' of the query)';
+      showError(out, msg);
+    } finally {
+      try { await db.exec('ROLLBACK'); } catch (e) { /* nothing open */ }
+    }
+  } finally { setBusy(false); }
+}
+
+const MAX_ROWS = 1000;
+function showRows(out, r, title) {
+  const wrap = document.createElement('div'); wrap.className = 'result';
+  if (title) { const h = document.createElement('h3'); h.textContent = title; wrap.appendChild(h); }
+  const grid = document.createElement('div'); grid.className = 'grid';
+  const table = document.createElement('table'); table.className = 'rows';
+  const hr = table.createTHead().insertRow();
+  r.fields.forEach((f) => { const th = document.createElement('th'); th.textContent = f.name; hr.appendChild(th); });
+  const body = table.createTBody();
+  r.rows.slice(0, MAX_ROWS).forEach((row) => {
+    const tr = body.insertRow();
+    row.forEach((v) => {
+      const td = tr.insertCell();
+      if (v === null) { td.textContent = 'NULL'; td.className = 'null'; } else td.textContent = String(v);
+    });
+  });
+  grid.appendChild(table); wrap.appendChild(grid);
+  const n = document.createElement('div'); n.className = 'note';
+  n.textContent = r.rows.length + (r.rows.length === 1 ? ' row' : ' rows') +
+                  (r.rows.length > MAX_ROWS ? ', of which the first ' + MAX_ROWS + ' are shown' : '');
+  wrap.appendChild(n);
+  out.appendChild(wrap);
+}
+function showError(out, msg) { const p = document.createElement('div'); p.className = 'error'; p.textContent = msg; out.appendChild(p); }
+
+function remember(sql) {
+  if (history[0] === sql) return;
+  history.unshift(sql);
+  if (history.length > 50) history.pop();
+  const ul = $('history'); ul.textContent = '';
+  history.forEach((q) => {
+    const li = document.createElement('li');
+    const pre = document.createElement('pre'); pre.textContent = q;
+    const b = document.createElement('button'); b.textContent = 'Put back';
+    b.addEventListener('click', () => { $('sql').value = q; $('sql').focus(); });
+    li.appendChild(pre); li.appendChild(b); ul.appendChild(li);
+  });
+}
+
+// ---- Controls --------------------------------------------------------------------------
+function setBusy(busy) {
+  for (const id of ['run', 'reset', 'db', 'open-test']) $(id).disabled = busy || (id !== 'db' && id !== 'open-test' && !db);
+}
+$('run').addEventListener('click', run);
+$('clear').addEventListener('click', () => { $('sql').value = ''; $('sql').focus(); });
+$('sql').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); run(); }
+  if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); insertText('  '); }
+});
+$('db').addEventListener('change', () => {
+  const v = $('db').value;
+  $('phrase-row').style.display = v === 'test' ? 'block' : 'none';
+  if (v === 'test') { $('phrase').focus(); return; }
+  loadCourse(v);
+});
+$('open-test').addEventListener('click', openTest);
+$('phrase').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); openTest(); } });
+$('reset').addEventListener('click', () => { if (current) load(current); });
+
+$('db').disabled = false;
+await loadCourse('q');
+</script>
+</body>
+</html>
