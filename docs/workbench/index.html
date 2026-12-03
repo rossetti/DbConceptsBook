@@ -6,8 +6,9 @@
 <title>SQL Workbench</title>
 <!--
   The SQL workbench (.claude/plans/exam-workbench.md), assembled by
-  scripts/build-exam.sh. A test question links to it; under LockDown Browser it opens
-  in a second tab. It runs PostgreSQL in the page (PGlite, in pglite/) on one of the
+  scripts/build-exam.sh. The book links to it for readers (its sidebar, the preface,
+  and @sec-apppostgres-workbench), and a test question links to it; under LockDown
+  Browser it opens in a second tab. It runs PostgreSQL in the page (PGlite, in pglite/) on one of the
   course databases (data/) or on a database made for one test, published encrypted
   (tests/) and opened with the phrase the test gives. Every run is undone. It has no
   links, loads nothing from another site, and records or sends nothing.
@@ -27,10 +28,10 @@
   h2 { font-size: 1rem; margin: 0 0 8px; }
   #status { margin-top: 4px; color: var(--muted); font-size: 0.9rem; }
   #status.err { color: var(--err); font-weight: 600; }
-  .layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: calc(100vh - 70px); }
+  .layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: calc(100vh - 92px); }
   @media (max-width: 800px) { .layout { grid-template-columns: 1fr; } }
   aside { border-right: 1px solid var(--line); background: var(--panel); padding: 12px 14px;
-          overflow-y: auto; max-height: calc(100vh - 70px); position: sticky; top: 0; }
+          overflow-y: auto; max-height: calc(100vh - 92px); position: sticky; top: 0; }
   @media (max-width: 800px) { aside { position: static; max-height: none; border-right: 0;
                               border-bottom: 1px solid var(--line); } }
   main { padding: 12px 16px 40px; min-width: 0; }
@@ -84,6 +85,8 @@
 <body>
 <header>
   <h1>SQL workbench</h1>
+  <div class="hint">PostgreSQL, running in this browser on the databases of
+    <i>Database Concepts for Industrial Engineers</i>. Nothing you run is kept or sent anywhere.</div>
   <div id="status">Starting PostgreSQL ...</div>
 </header>
 <div class="layout">
@@ -143,7 +146,7 @@ let PGlite;
 try {
   ({ PGlite } = await import('./pglite/index.js'));
 } catch (e) {
-  status('The workbench could not start (' + e.message + '). Tell your instructor.', true);
+  status('The workbench could not start (' + e.message + '). Reload the page; if it happens again, try another browser, or in a test tell your instructor.', true);
   throw e;
 }
 
@@ -169,7 +172,7 @@ async function load(source) {
            (manifest.build ? ', build ' + manifest.build : '') + '.');
     $('results').textContent = '';
   } catch (e) {
-    status('Could not load ' + source.name + ': ' + e.message + '. Tell your instructor.', true);
+    status('Could not load ' + source.name + ': ' + e.message + '. Reload the page; if it happens again, try another browser, or in a test tell your instructor.', true);
     db = null; current = null;
   } finally { setBusy(false); }
 }
@@ -178,7 +181,7 @@ async function loadCourse(key) {
   const s = SOURCES[key];
   status('Fetching ' + s.name + ' ...');
   const r = await fetch(s.file, { cache: 'no-store' });
-  if (!r.ok) { status('Could not fetch ' + s.file + ' (HTTP ' + r.status + '). Tell your instructor.', true); return; }
+  if (!r.ok) { status('Could not fetch ' + s.file + ' (HTTP ' + r.status + '). Reload the page; if it happens again, try another browser, or in a test tell your instructor.', true); return; }
   await load({ key, name: s.name, from: s.file.split('/').pop(), sql: await r.text() });
 }
 
@@ -198,7 +201,7 @@ async function openTest() {
   const phrase = normalize($('phrase').value);
   if (!phrase) { status('Enter the phrase your test gives.', true); return; }
   if (!window.crypto || !crypto.subtle) {
-    status('This browser cannot decrypt a test database (no Web Crypto). Tell your instructor.', true);
+    status('This browser cannot decrypt a test database (no Web Crypto). Try another browser, or in a test tell your instructor.', true);
     return;
   }
   setBusy(true);
@@ -217,7 +220,7 @@ async function openTest() {
     const { title, sql } = JSON.parse(new TextDecoder().decode(plain));
     await load({ key: 'test', name: title, sql });
   } catch (e) {
-    status('Could not open the test database: ' + e.message + '. Tell your instructor.', true);
+    status('Could not open the test database: ' + e.message + '. Reload the page; if it happens again, try another browser, or in a test tell your instructor.', true);
   } finally { setBusy(false); }
 }
 

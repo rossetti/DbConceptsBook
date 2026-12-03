@@ -328,6 +328,7 @@ div.csl-indent {
     <a href="./slides/index.html" title="Lecture Slides" class="quarto-navigation-tool px-1" aria-label="Lecture Slides"><i class="bi bi-easel"></i></a>
     <a href="./activities/index.html" title="Class Activities" class="quarto-navigation-tool px-1" aria-label="Class Activities"><i class="bi bi-people"></i></a>
     <a href="./interactive/index.html" title="Companion" class="quarto-navigation-tool px-1" aria-label="Companion"><i class="bi bi-ui-checks"></i></a>
+    <a href="./workbench/index.html" title="SQL Workbench" class="quarto-navigation-tool px-1" aria-label="SQL Workbench"><i class="bi bi-database"></i></a>
     <a href="./dbconcepts-book.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
@@ -618,7 +619,7 @@ div.csl-indent {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The running example is built from the orders of the book’s database, in your <code>dbconcepts</code> database, and the counts of repeated facts from the year of history, in your <code>dbconcepts_history</code> database.</p>
+<p>The running example is built from the orders of the book’s database, in your <code>dbconcepts</code> database, and the counts of repeated facts from the year of history, in your <code>dbconcepts_history</code> database. Both run in the SQL workbench (<a href="13-AppPostgreSQLSetup.html#sec-apppostgres-workbench" class="quarto-xref"><span>Section A.7</span></a>) as well.</p>
 </div>
 </div>
 <section id="sec-nf-procedure" class="level2" data-number="7.1">
@@ -697,309 +698,127 @@ Table&nbsp;7.2: The Flat Order Report, First Six Orders
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> order_number <span class="op">&lt;=</span> <span class="st">'SO-5006'</span></span>
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> order_number, line_number;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-order_number
-</th>
-<th style="text-align:left;">
-customer_number
-</th>
-<th style="text-align:left;">
-customer_name
-</th>
-<th style="text-align:right;">
-line_number
-</th>
-<th style="text-align:left;">
-product_number
-</th>
-<th style="text-align:left;">
-description
-</th>
-<th style="text-align:right;">
-quantity
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> order_number </th>
+   <th style="text-align:left;"> customer_number </th>
+   <th style="text-align:left;"> customer_name </th>
+   <th style="text-align:right;"> line_number </th>
+   <th style="text-align:left;"> product_number </th>
+   <th style="text-align:left;"> description </th>
+   <th style="text-align:right;"> quantity </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-SO-5001
-</td>
-<td style="text-align:left;">
-C-1001
-</td>
-<td style="text-align:left;">
-Riverside Hardware
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:left;">
-HT-100
-</td>
-<td style="text-align:left;">
-Two-wheel hand truck
-</td>
-<td style="text-align:right;">
-10
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5001
-</td>
-<td style="text-align:left;">
-C-1001
-</td>
-<td style="text-align:left;">
-Riverside Hardware
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:left;">
-GC-300
-</td>
-<td style="text-align:left;">
-Steel garden cart
-</td>
-<td style="text-align:right;">
-4
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5002
-</td>
-<td style="text-align:left;">
-C-1003
-</td>
-<td style="text-align:left;">
-Cedar Creek Home Center
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:left;">
-HT-200
-</td>
-<td style="text-align:left;">
-Convertible hand truck
-</td>
-<td style="text-align:right;">
-6
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5003
-</td>
-<td style="text-align:left;">
-C-1002
-</td>
-<td style="text-align:left;">
-Summit Farm Supply
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:left;">
-HT-100
-</td>
-<td style="text-align:left;">
-Two-wheel hand truck
-</td>
-<td style="text-align:right;">
-12
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5003
-</td>
-<td style="text-align:left;">
-C-1002
-</td>
-<td style="text-align:left;">
-Summit Farm Supply
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:left;">
-HT-200
-</td>
-<td style="text-align:left;">
-Convertible hand truck
-</td>
-<td style="text-align:right;">
-4
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5003
-</td>
-<td style="text-align:left;">
-C-1002
-</td>
-<td style="text-align:left;">
-Summit Farm Supply
-</td>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:left;">
-GC-300
-</td>
-<td style="text-align:left;">
-Steel garden cart
-</td>
-<td style="text-align:right;">
-6
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5004
-</td>
-<td style="text-align:left;">
-C-1001
-</td>
-<td style="text-align:left;">
-Riverside Hardware
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:left;">
-HT-100
-</td>
-<td style="text-align:left;">
-Two-wheel hand truck
-</td>
-<td style="text-align:right;">
-20
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5004
-</td>
-<td style="text-align:left;">
-C-1001
-</td>
-<td style="text-align:left;">
-Riverside Hardware
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:left;">
-GC-300
-</td>
-<td style="text-align:left;">
-Steel garden cart
-</td>
-<td style="text-align:right;">
-5
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5004
-</td>
-<td style="text-align:left;">
-C-1001
-</td>
-<td style="text-align:left;">
-Riverside Hardware
-</td>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:left;">
-HT-100
-</td>
-<td style="text-align:left;">
-Two-wheel hand truck
-</td>
-<td style="text-align:right;">
-10
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5005
-</td>
-<td style="text-align:left;">
-C-1004
-</td>
-<td style="text-align:left;">
-Midtown Tool Supply
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:left;">
-GC-300
-</td>
-<td style="text-align:left;">
-Steel garden cart
-</td>
-<td style="text-align:right;">
-8
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5006
-</td>
-<td style="text-align:left;">
-C-1006
-</td>
-<td style="text-align:left;">
-Lakeside Distributors
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:left;">
-HT-100
-</td>
-<td style="text-align:left;">
-Two-wheel hand truck
-</td>
-<td style="text-align:right;">
-25
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5006
-</td>
-<td style="text-align:left;">
-C-1006
-</td>
-<td style="text-align:left;">
-Lakeside Distributors
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:left;">
-HT-200
-</td>
-<td style="text-align:left;">
-Convertible hand truck
-</td>
-<td style="text-align:right;">
-10
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> SO-5001 </td>
+   <td style="text-align:left;"> C-1001 </td>
+   <td style="text-align:left;"> Riverside Hardware </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> HT-100 </td>
+   <td style="text-align:left;"> Two-wheel hand truck </td>
+   <td style="text-align:right;"> 10 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5001 </td>
+   <td style="text-align:left;"> C-1001 </td>
+   <td style="text-align:left;"> Riverside Hardware </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> GC-300 </td>
+   <td style="text-align:left;"> Steel garden cart </td>
+   <td style="text-align:right;"> 4 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5002 </td>
+   <td style="text-align:left;"> C-1003 </td>
+   <td style="text-align:left;"> Cedar Creek Home Center </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> HT-200 </td>
+   <td style="text-align:left;"> Convertible hand truck </td>
+   <td style="text-align:right;"> 6 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5003 </td>
+   <td style="text-align:left;"> C-1002 </td>
+   <td style="text-align:left;"> Summit Farm Supply </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> HT-100 </td>
+   <td style="text-align:left;"> Two-wheel hand truck </td>
+   <td style="text-align:right;"> 12 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5003 </td>
+   <td style="text-align:left;"> C-1002 </td>
+   <td style="text-align:left;"> Summit Farm Supply </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> HT-200 </td>
+   <td style="text-align:left;"> Convertible hand truck </td>
+   <td style="text-align:right;"> 4 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5003 </td>
+   <td style="text-align:left;"> C-1002 </td>
+   <td style="text-align:left;"> Summit Farm Supply </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> GC-300 </td>
+   <td style="text-align:left;"> Steel garden cart </td>
+   <td style="text-align:right;"> 6 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5004 </td>
+   <td style="text-align:left;"> C-1001 </td>
+   <td style="text-align:left;"> Riverside Hardware </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> HT-100 </td>
+   <td style="text-align:left;"> Two-wheel hand truck </td>
+   <td style="text-align:right;"> 20 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5004 </td>
+   <td style="text-align:left;"> C-1001 </td>
+   <td style="text-align:left;"> Riverside Hardware </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> GC-300 </td>
+   <td style="text-align:left;"> Steel garden cart </td>
+   <td style="text-align:right;"> 5 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5004 </td>
+   <td style="text-align:left;"> C-1001 </td>
+   <td style="text-align:left;"> Riverside Hardware </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> HT-100 </td>
+   <td style="text-align:left;"> Two-wheel hand truck </td>
+   <td style="text-align:right;"> 10 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5005 </td>
+   <td style="text-align:left;"> C-1004 </td>
+   <td style="text-align:left;"> Midtown Tool Supply </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> GC-300 </td>
+   <td style="text-align:left;"> Steel garden cart </td>
+   <td style="text-align:right;"> 8 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5006 </td>
+   <td style="text-align:left;"> C-1006 </td>
+   <td style="text-align:left;"> Lakeside Distributors </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> HT-100 </td>
+   <td style="text-align:left;"> Two-wheel hand truck </td>
+   <td style="text-align:right;"> 25 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5006 </td>
+   <td style="text-align:left;"> C-1006 </td>
+   <td style="text-align:left;"> Lakeside Distributors </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> HT-200 </td>
+   <td style="text-align:left;"> Convertible hand truck </td>
+   <td style="text-align:right;"> 10 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1029,98 +848,50 @@ Table&nbsp;7.3: Rows That Hold Each Customer’s Name
 <span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> customer_number, customer_name</span>
 <span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> customer_number;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-customer_number
-</th>
-<th style="text-align:left;">
-customer_name
-</th>
-<th style="text-align:right;">
-rows_holding_the_name
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> customer_number </th>
+   <th style="text-align:left;"> customer_name </th>
+   <th style="text-align:right;"> rows_holding_the_name </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-C-1001
-</td>
-<td style="text-align:left;">
-Riverside Hardware
-</td>
-<td style="text-align:right;">
-6
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1002
-</td>
-<td style="text-align:left;">
-Summit Farm Supply
-</td>
-<td style="text-align:right;">
-5
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1003
-</td>
-<td style="text-align:left;">
-Cedar Creek Home Center
-</td>
-<td style="text-align:right;">
-3
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1004
-</td>
-<td style="text-align:left;">
-Midtown Tool Supply
-</td>
-<td style="text-align:right;">
-1
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1005
-</td>
-<td style="text-align:left;">
-Prairie Garden Center
-</td>
-<td style="text-align:right;">
-1
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1006
-</td>
-<td style="text-align:left;">
-Lakeside Distributors
-</td>
-<td style="text-align:right;">
-4
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1007
-</td>
-<td style="text-align:left;">
-Tri-County Farm and Home
-</td>
-<td style="text-align:right;">
-2
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> C-1001 </td>
+   <td style="text-align:left;"> Riverside Hardware </td>
+   <td style="text-align:right;"> 6 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1002 </td>
+   <td style="text-align:left;"> Summit Farm Supply </td>
+   <td style="text-align:right;"> 5 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1003 </td>
+   <td style="text-align:left;"> Cedar Creek Home Center </td>
+   <td style="text-align:right;"> 3 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1004 </td>
+   <td style="text-align:left;"> Midtown Tool Supply </td>
+   <td style="text-align:right;"> 1 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1005 </td>
+   <td style="text-align:left;"> Prairie Garden Center </td>
+   <td style="text-align:right;"> 1 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1006 </td>
+   <td style="text-align:left;"> Lakeside Distributors </td>
+   <td style="text-align:right;"> 4 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1007 </td>
+   <td style="text-align:left;"> Tri-County Farm and Home </td>
+   <td style="text-align:right;"> 2 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1152,38 +923,22 @@ Table&nbsp;7.4: How Many Times the Flat Report Stores Each Kind of Fact
 <span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>       <span class="fu">COUNT</span>(<span class="kw">DISTINCT</span> order_number) <span class="kw">AS</span> orders</span>
 <span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> order_report;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-rows
-</th>
-<th style="text-align:right;">
-customers
-</th>
-<th style="text-align:right;">
-products
-</th>
-<th style="text-align:right;">
-orders
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> rows </th>
+   <th style="text-align:right;"> customers </th>
+   <th style="text-align:right;"> products </th>
+   <th style="text-align:right;"> orders </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-1065
-</td>
-<td style="text-align:right;">
-29
-</td>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:right;">
-614
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 1065 </td>
+   <td style="text-align:right;"> 29 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 614 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1238,20 +993,17 @@ Table&nbsp;7.5: Customer Numbers with More Than One Name in the Report
 <span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> customer_number</span>
 <span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="kw">HAVING</span> <span class="fu">COUNT</span>(<span class="kw">DISTINCT</span> customer_name) <span class="op">&gt;</span> <span class="dv">1</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-customer_number
-</th>
-<th style="text-align:right;">
-names
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> customer_number </th>
+   <th style="text-align:right;"> names </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-</tr>
+  <tr>
+
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1286,50 +1038,30 @@ Table&nbsp;7.6: Orders with Their Products in One Cell, Not in 1NF
 <span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> o.order_number</span>
 <span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> o.order_number;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-order_number
-</th>
-<th style="text-align:left;">
-products
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> order_number </th>
+   <th style="text-align:left;"> products </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-SO-5001
-</td>
-<td style="text-align:left;">
-HT-100, GC-300
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5002
-</td>
-<td style="text-align:left;">
-HT-200
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5003
-</td>
-<td style="text-align:left;">
-HT-100, HT-200, GC-300
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5004
-</td>
-<td style="text-align:left;">
-HT-100, GC-300, HT-100
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> SO-5001 </td>
+   <td style="text-align:left;"> HT-100, GC-300 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5002 </td>
+   <td style="text-align:left;"> HT-200 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5003 </td>
+   <td style="text-align:left;"> HT-100, HT-200, GC-300 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5004 </td>
+   <td style="text-align:left;"> HT-100, GC-300, HT-100 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1520,26 +1252,18 @@ Table&nbsp;7.9: Order Lines and Rows of the Joined Report, Stage G
 <span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>         <span class="kw">AS</span> order_lines,</span>
 <span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>       (<span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">FROM</span> order_report) <span class="kw">AS</span> report_rows;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-order_lines
-</th>
-<th style="text-align:right;">
-report_rows
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> order_lines </th>
+   <th style="text-align:right;"> report_rows </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-1065
-</td>
-<td style="text-align:right;">
-1065
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 1065 </td>
+   <td style="text-align:right;"> 1065 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1624,192 +1348,88 @@ Table&nbsp;7.11: The Two Parts Joined on product_number, First Three Orders
 <span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>  <span class="kw">ON</span> pq.product_number <span class="op">=</span> lp.product_number</span>
 <span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> lp.order_number, lp.line_number, pq.quantity;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-order_number
-</th>
-<th style="text-align:right;">
-line_number
-</th>
-<th style="text-align:left;">
-product_number
-</th>
-<th style="text-align:right;">
-quantity
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> order_number </th>
+   <th style="text-align:right;"> line_number </th>
+   <th style="text-align:left;"> product_number </th>
+   <th style="text-align:right;"> quantity </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-SO-5001
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:left;">
-HT-100
-</td>
-<td style="text-align:right;">
-10
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5001
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:left;">
-HT-100
-</td>
-<td style="text-align:right;">
-12
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5001
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:left;">
-GC-300
-</td>
-<td style="text-align:right;">
-4
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5001
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:left;">
-GC-300
-</td>
-<td style="text-align:right;">
-6
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5002
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:left;">
-HT-200
-</td>
-<td style="text-align:right;">
-4
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5002
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:left;">
-HT-200
-</td>
-<td style="text-align:right;">
-6
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5003
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:left;">
-HT-100
-</td>
-<td style="text-align:right;">
-10
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5003
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:left;">
-HT-100
-</td>
-<td style="text-align:right;">
-12
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5003
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:left;">
-HT-200
-</td>
-<td style="text-align:right;">
-4
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5003
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:left;">
-HT-200
-</td>
-<td style="text-align:right;">
-6
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5003
-</td>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:left;">
-GC-300
-</td>
-<td style="text-align:right;">
-4
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5003
-</td>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:left;">
-GC-300
-</td>
-<td style="text-align:right;">
-6
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> SO-5001 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> HT-100 </td>
+   <td style="text-align:right;"> 10 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5001 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> HT-100 </td>
+   <td style="text-align:right;"> 12 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5001 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> GC-300 </td>
+   <td style="text-align:right;"> 4 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5001 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> GC-300 </td>
+   <td style="text-align:right;"> 6 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5002 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> HT-200 </td>
+   <td style="text-align:right;"> 4 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5002 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> HT-200 </td>
+   <td style="text-align:right;"> 6 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5003 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> HT-100 </td>
+   <td style="text-align:right;"> 10 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5003 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> HT-100 </td>
+   <td style="text-align:right;"> 12 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5003 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> HT-200 </td>
+   <td style="text-align:right;"> 4 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5003 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> HT-200 </td>
+   <td style="text-align:right;"> 6 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5003 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> GC-300 </td>
+   <td style="text-align:right;"> 4 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5003 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> GC-300 </td>
+   <td style="text-align:right;"> 6 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1847,217 +1467,91 @@ Table&nbsp;7.12: The Inspection Sheet, First Four Lots of FR-110
 <span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> i.lot_number <span class="op">&lt;=</span> <span class="st">'L7004-04'</span></span>
 <span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> i.lot_number, c.name;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-lot_number
-</th>
-<th style="text-align:left;">
-characteristic
-</th>
-<th style="text-align:left;">
-part_number
-</th>
-<th style="text-align:left;">
-description
-</th>
-<th style="text-align:left;">
-employee_number
-</th>
-<th style="text-align:left;">
-operator_name
-</th>
-<th style="text-align:right;">
-measured_value
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> lot_number </th>
+   <th style="text-align:left;"> characteristic </th>
+   <th style="text-align:left;"> part_number </th>
+   <th style="text-align:left;"> description </th>
+   <th style="text-align:left;"> employee_number </th>
+   <th style="text-align:left;"> operator_name </th>
+   <th style="text-align:right;"> measured_value </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-L7004-01
-</td>
-<td style="text-align:left;">
-Coating thickness
-</td>
-<td style="text-align:left;">
-FR-110
-</td>
-<td style="text-align:left;">
-Hand truck frame
-</td>
-<td style="text-align:left;">
-E-204
-</td>
-<td style="text-align:left;">
-Robert Hayes
-</td>
-<td style="text-align:right;">
-3.1000
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-L7004-01
-</td>
-<td style="text-align:left;">
-Weld strength
-</td>
-<td style="text-align:left;">
-FR-110
-</td>
-<td style="text-align:left;">
-Hand truck frame
-</td>
-<td style="text-align:left;">
-E-204
-</td>
-<td style="text-align:left;">
-Robert Hayes
-</td>
-<td style="text-align:right;">
-1840.0000
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-L7004-02
-</td>
-<td style="text-align:left;">
-Coating thickness
-</td>
-<td style="text-align:left;">
-FR-110
-</td>
-<td style="text-align:left;">
-Hand truck frame
-</td>
-<td style="text-align:left;">
-E-203
-</td>
-<td style="text-align:left;">
-Linda Nguyen
-</td>
-<td style="text-align:right;">
-2.4000
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-L7004-02
-</td>
-<td style="text-align:left;">
-Weld strength
-</td>
-<td style="text-align:left;">
-FR-110
-</td>
-<td style="text-align:left;">
-Hand truck frame
-</td>
-<td style="text-align:left;">
-E-203
-</td>
-<td style="text-align:left;">
-Linda Nguyen
-</td>
-<td style="text-align:right;">
-1795.0000
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-L7004-03
-</td>
-<td style="text-align:left;">
-Coating thickness
-</td>
-<td style="text-align:left;">
-FR-110
-</td>
-<td style="text-align:left;">
-Hand truck frame
-</td>
-<td style="text-align:left;">
-E-204
-</td>
-<td style="text-align:left;">
-Robert Hayes
-</td>
-<td style="text-align:right;">
-3.3000
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-L7004-03
-</td>
-<td style="text-align:left;">
-Weld strength
-</td>
-<td style="text-align:left;">
-FR-110
-</td>
-<td style="text-align:left;">
-Hand truck frame
-</td>
-<td style="text-align:left;">
-E-204
-</td>
-<td style="text-align:left;">
-Robert Hayes
-</td>
-<td style="text-align:right;">
-1460.0000
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-L7004-04
-</td>
-<td style="text-align:left;">
-Coating thickness
-</td>
-<td style="text-align:left;">
-FR-110
-</td>
-<td style="text-align:left;">
-Hand truck frame
-</td>
-<td style="text-align:left;">
-E-203
-</td>
-<td style="text-align:left;">
-Linda Nguyen
-</td>
-<td style="text-align:right;">
-2.3000
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-L7004-04
-</td>
-<td style="text-align:left;">
-Weld strength
-</td>
-<td style="text-align:left;">
-FR-110
-</td>
-<td style="text-align:left;">
-Hand truck frame
-</td>
-<td style="text-align:left;">
-E-203
-</td>
-<td style="text-align:left;">
-Linda Nguyen
-</td>
-<td style="text-align:right;">
-1822.0000
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> L7004-01 </td>
+   <td style="text-align:left;"> Coating thickness </td>
+   <td style="text-align:left;"> FR-110 </td>
+   <td style="text-align:left;"> Hand truck frame </td>
+   <td style="text-align:left;"> E-204 </td>
+   <td style="text-align:left;"> Robert Hayes </td>
+   <td style="text-align:right;"> 3.1000 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> L7004-01 </td>
+   <td style="text-align:left;"> Weld strength </td>
+   <td style="text-align:left;"> FR-110 </td>
+   <td style="text-align:left;"> Hand truck frame </td>
+   <td style="text-align:left;"> E-204 </td>
+   <td style="text-align:left;"> Robert Hayes </td>
+   <td style="text-align:right;"> 1840.0000 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> L7004-02 </td>
+   <td style="text-align:left;"> Coating thickness </td>
+   <td style="text-align:left;"> FR-110 </td>
+   <td style="text-align:left;"> Hand truck frame </td>
+   <td style="text-align:left;"> E-203 </td>
+   <td style="text-align:left;"> Linda Nguyen </td>
+   <td style="text-align:right;"> 2.4000 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> L7004-02 </td>
+   <td style="text-align:left;"> Weld strength </td>
+   <td style="text-align:left;"> FR-110 </td>
+   <td style="text-align:left;"> Hand truck frame </td>
+   <td style="text-align:left;"> E-203 </td>
+   <td style="text-align:left;"> Linda Nguyen </td>
+   <td style="text-align:right;"> 1795.0000 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> L7004-03 </td>
+   <td style="text-align:left;"> Coating thickness </td>
+   <td style="text-align:left;"> FR-110 </td>
+   <td style="text-align:left;"> Hand truck frame </td>
+   <td style="text-align:left;"> E-204 </td>
+   <td style="text-align:left;"> Robert Hayes </td>
+   <td style="text-align:right;"> 3.3000 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> L7004-03 </td>
+   <td style="text-align:left;"> Weld strength </td>
+   <td style="text-align:left;"> FR-110 </td>
+   <td style="text-align:left;"> Hand truck frame </td>
+   <td style="text-align:left;"> E-204 </td>
+   <td style="text-align:left;"> Robert Hayes </td>
+   <td style="text-align:right;"> 1460.0000 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> L7004-04 </td>
+   <td style="text-align:left;"> Coating thickness </td>
+   <td style="text-align:left;"> FR-110 </td>
+   <td style="text-align:left;"> Hand truck frame </td>
+   <td style="text-align:left;"> E-203 </td>
+   <td style="text-align:left;"> Linda Nguyen </td>
+   <td style="text-align:right;"> 2.3000 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> L7004-04 </td>
+   <td style="text-align:left;"> Weld strength </td>
+   <td style="text-align:left;"> FR-110 </td>
+   <td style="text-align:left;"> Hand truck frame </td>
+   <td style="text-align:left;"> E-203 </td>
+   <td style="text-align:left;"> Linda Nguyen </td>
+   <td style="text-align:right;"> 1822.0000 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -2154,26 +1648,18 @@ Table&nbsp;7.13: Measurements and Rows of the Inspection Sheet, Stage Q
 <span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>         <span class="kw">AS</span> measurements,</span>
 <span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>       (<span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">FROM</span> sheet) <span class="kw">AS</span> sheet_rows;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-measurements
-</th>
-<th style="text-align:right;">
-sheet_rows
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> measurements </th>
+   <th style="text-align:right;"> sheet_rows </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-34
-</td>
-<td style="text-align:right;">
-34
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 34 </td>
+   <td style="text-align:right;"> 34 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -2261,34 +1747,22 @@ Table&nbsp;7.15: The Operators Certified on Machine M-04
 <span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> m.machine_number <span class="op">=</span> <span class="st">'M-04'</span></span>
 <span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> o.name;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-machine_number
-</th>
-<th style="text-align:left;">
-operator
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> machine_number </th>
+   <th style="text-align:left;"> operator </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-M-04
-</td>
-<td style="text-align:left;">
-Linda Nguyen
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-M-04
-</td>
-<td style="text-align:left;">
-Maria Lopez
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> M-04 </td>
+   <td style="text-align:left;"> Linda Nguyen </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> M-04 </td>
+   <td style="text-align:left;"> Maria Lopez </td>
+  </tr>
 </tbody>
 </table>
 </div>

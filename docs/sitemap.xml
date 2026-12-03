@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://rossetti.github.io/DbConceptsBook/index.html</loc>
-    <lastmod>2026-11-20T15:17:32.010Z</lastmod>
+    <lastmod>2026-12-03T19:28:08.763Z</lastmod>
   </url>
   <url>
     <loc>https://rossetti.github.io/DbConceptsBook/00-author.html</loc>
@@ -14,15 +14,15 @@
   </url>
   <url>
     <loc>https://rossetti.github.io/DbConceptsBook/02-Chapter2.html</loc>
-    <lastmod>2026-11-20T14:28:03.538Z</lastmod>
+    <lastmod>2026-12-03T19:28:08.746Z</lastmod>
   </url>
   <url>
     <loc>https://rossetti.github.io/DbConceptsBook/03-Chapter3.html</loc>
-    <lastmod>2026-11-20T14:28:03.539Z</lastmod>
+    <lastmod>2026-12-03T19:28:08.747Z</lastmod>
   </url>
   <url>
     <loc>https://rossetti.github.io/DbConceptsBook/04-Chapter4.html</loc>
-    <lastmod>2026-11-20T14:28:03.540Z</lastmod>
+    <lastmod>2026-12-03T19:28:08.748Z</lastmod>
   </url>
   <url>
     <loc>https://rossetti.github.io/DbConceptsBook/05-Chapter5.html</loc>
@@ -34,15 +34,15 @@
   </url>
   <url>
     <loc>https://rossetti.github.io/DbConceptsBook/07-Chapter7.html</loc>
-    <lastmod>2026-11-20T14:28:03.543Z</lastmod>
+    <lastmod>2026-12-03T19:28:08.748Z</lastmod>
   </url>
   <url>
     <loc>https://rossetti.github.io/DbConceptsBook/08-Chapter8.html</loc>
-    <lastmod>2026-11-20T14:28:03.544Z</lastmod>
+    <lastmod>2026-12-03T19:28:08.749Z</lastmod>
   </url>
   <url>
     <loc>https://rossetti.github.io/DbConceptsBook/09-Chapter9.html</loc>
-    <lastmod>2026-11-20T14:28:03.545Z</lastmod>
+    <lastmod>2026-12-03T19:28:08.750Z</lastmod>
   </url>
   <url>
     <loc>https://rossetti.github.io/DbConceptsBook/10-Chapter10.html</loc>
@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://rossetti.github.io/DbConceptsBook/11-Chapter11.html</loc>
-    <lastmod>2026-11-20T14:28:03.547Z</lastmod>
+    <lastmod>2026-12-03T19:28:08.750Z</lastmod>
   </url>
   <url>
     <loc>https://rossetti.github.io/DbConceptsBook/12-Chapter12.html</loc>
@@ -58,7 +58,7 @@
   </url>
   <url>
     <loc>https://rossetti.github.io/DbConceptsBook/13-AppPostgreSQLSetup.html</loc>
-    <lastmod>2026-11-20T20:01:15.363Z</lastmod>
+    <lastmod>2026-12-03T19:28:08.751Z</lastmod>
   </url>
   <url>
     <loc>https://rossetti.github.io/DbConceptsBook/14-AppKSLSetup.html</loc>
@@ -102,6 +102,6 @@
   </url>
   <url>
     <loc>https://rossetti.github.io/DbConceptsBook/dbconcepts-book.pdf</loc>
-    <lastmod>2026-11-20T22:07:00.176Z</lastmod>
+    <lastmod>2026-12-03T19:34:07.658Z</lastmod>
   </url>
 </urlset>

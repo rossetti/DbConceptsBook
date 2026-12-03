@@ -328,6 +328,7 @@ div.csl-indent {
     <a href="./slides/index.html" title="Lecture Slides" class="quarto-navigation-tool px-1" aria-label="Lecture Slides"><i class="bi bi-easel"></i></a>
     <a href="./activities/index.html" title="Class Activities" class="quarto-navigation-tool px-1" aria-label="Class Activities"><i class="bi bi-people"></i></a>
     <a href="./interactive/index.html" title="Companion" class="quarto-navigation-tool px-1" aria-label="Companion"><i class="bi bi-ui-checks"></i></a>
+    <a href="./workbench/index.html" title="SQL Workbench" class="quarto-navigation-tool px-1" aria-label="SQL Workbench"><i class="bi bi-database"></i></a>
     <a href="./dbconcepts-book.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
@@ -610,7 +611,7 @@ div.csl-indent {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The warehouse is the <code>sales</code> schema of your <code>dbconcepts_history</code> database (stage S, loaded with <code>code/sql/load/through-s.sql</code>), built from the operational data and year of history of stage G. Its script, <code>code/sql/sales/s-star-schema.sql</code>, is the design this chapter arrives at and the load process it reads.</p>
+<p>The warehouse is the <code>sales</code> schema of your <code>dbconcepts_history</code> database (stage S, loaded with <code>code/sql/load/through-s.sql</code>), built from the operational data and year of history of stage G. Its script, <code>code/sql/sales/s-star-schema.sql</code>, is the design this chapter arrives at and the load process it reads. The warehouse’s queries also run in the SQL workbench (<a href="13-AppPostgreSQLSetup.html#sec-apppostgres-workbench" class="quarto-xref"><span>Section A.7</span></a>), with <code>dbconcepts_history</code> chosen.</p>
 </div>
 </div>
 <section id="sec-dw-oltp-olap" class="level2" data-number="11.1">
@@ -645,80 +646,40 @@ Table&nbsp;11.1: Sales by Quarter and Product Line, from the Operational Tables
 <span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> order_year, order_quarter, product_line</span>
 <span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> order_year, order_quarter, product_line;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-order_year
-</th>
-<th style="text-align:right;">
-order_quarter
-</th>
-<th style="text-align:left;">
-product_line
-</th>
-<th style="text-align:right;">
-sales
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> order_year </th>
+   <th style="text-align:right;"> order_quarter </th>
+   <th style="text-align:left;"> product_line </th>
+   <th style="text-align:right;"> sales </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-2026
-</td>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:left;">
-Garden carts
-</td>
-<td style="text-align:right;">
-213852.52
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2026
-</td>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:left;">
-Hand trucks
-</td>
-<td style="text-align:right;">
-225600.08
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2027
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:left;">
-Garden carts
-</td>
-<td style="text-align:right;">
-187203.83
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2027
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:left;">
-Hand trucks
-</td>
-<td style="text-align:right;">
-140291.17
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 2026 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Garden carts </td>
+   <td style="text-align:right;"> 213852.52 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2026 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Hand trucks </td>
+   <td style="text-align:right;"> 225600.08 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2027 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Garden carts </td>
+   <td style="text-align:right;"> 187203.83 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2027 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Hand trucks </td>
+   <td style="text-align:right;"> 140291.17 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -745,80 +706,40 @@ Table&nbsp;11.2: The Same Sales, from the Warehouse
 <span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> d.calendar_year, d.calendar_quarter,</span>
 <span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>         p.product_line;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-calendar_year
-</th>
-<th style="text-align:right;">
-calendar_quarter
-</th>
-<th style="text-align:left;">
-product_line
-</th>
-<th style="text-align:right;">
-sales
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> calendar_year </th>
+   <th style="text-align:right;"> calendar_quarter </th>
+   <th style="text-align:left;"> product_line </th>
+   <th style="text-align:right;"> sales </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-2026
-</td>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:left;">
-Garden carts
-</td>
-<td style="text-align:right;">
-213852.52
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2026
-</td>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:left;">
-Hand trucks
-</td>
-<td style="text-align:right;">
-225600.08
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2027
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:left;">
-Garden carts
-</td>
-<td style="text-align:right;">
-187203.83
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2027
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:left;">
-Hand trucks
-</td>
-<td style="text-align:right;">
-140291.17
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 2026 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Garden carts </td>
+   <td style="text-align:right;"> 213852.52 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2026 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Hand trucks </td>
+   <td style="text-align:right;"> 225600.08 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2027 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Garden carts </td>
+   <td style="text-align:right;"> 187203.83 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2027 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Hand trucks </td>
+   <td style="text-align:right;"> 140291.17 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -968,44 +889,24 @@ Table&nbsp;11.4: Order Lines, Facts, and Dimension Members, Stage S
 <span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">AS</span> customers,</span>
 <span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  (<span class="kw">SELECT</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="kw">FROM</span> sales.product_dim) <span class="kw">AS</span> products;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-order_lines
-</th>
-<th style="text-align:right;">
-facts
-</th>
-<th style="text-align:right;">
-dates
-</th>
-<th style="text-align:right;">
-customers
-</th>
-<th style="text-align:right;">
-products
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> order_lines </th>
+   <th style="text-align:right;"> facts </th>
+   <th style="text-align:right;"> dates </th>
+   <th style="text-align:right;"> customers </th>
+   <th style="text-align:right;"> products </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-1065
-</td>
-<td style="text-align:right;">
-1065
-</td>
-<td style="text-align:right;">
-730
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-4
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 1065 </td>
+   <td style="text-align:right;"> 1065 </td>
+   <td style="text-align:right;"> 730 </td>
+   <td style="text-align:right;"> 30 </td>
+   <td style="text-align:right;"> 4 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1030,76 +931,40 @@ Table&nbsp;11.5: States and Sales Regions in the Customer Dimension
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> state, sales_region</span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> sales_region, state;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-state
-</th>
-<th style="text-align:left;">
-sales_region
-</th>
-<th style="text-align:right;">
-customers
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> state </th>
+   <th style="text-align:left;"> sales_region </th>
+   <th style="text-align:right;"> customers </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-AR
-</td>
-<td style="text-align:left;">
-Fayetteville region
-</td>
-<td style="text-align:right;">
-12
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-MO
-</td>
-<td style="text-align:left;">
-Fayetteville region
-</td>
-<td style="text-align:right;">
-6
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-KS
-</td>
-<td style="text-align:left;">
-Tulsa region
-</td>
-<td style="text-align:right;">
-2
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:left;">
-Tulsa region
-</td>
-<td style="text-align:right;">
-7
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-TX
-</td>
-<td style="text-align:left;">
-Tulsa region
-</td>
-<td style="text-align:right;">
-3
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> AR </td>
+   <td style="text-align:left;"> Fayetteville region </td>
+   <td style="text-align:right;"> 12 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> MO </td>
+   <td style="text-align:left;"> Fayetteville region </td>
+   <td style="text-align:right;"> 6 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> KS </td>
+   <td style="text-align:left;"> Tulsa region </td>
+   <td style="text-align:right;"> 2 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> OK </td>
+   <td style="text-align:left;"> Tulsa region </td>
+   <td style="text-align:right;"> 7 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> TX </td>
+   <td style="text-align:left;"> Tulsa region </td>
+   <td style="text-align:right;"> 3 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1211,7 +1076,7 @@ Tulsa region
 <span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  <span class="kw">WHERE</span> cd.customer_number <span class="op">=</span> c.customer_number);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><em>The result.</em> After the refresh, the new facts are:</p>
-<div id="tbl-dw-new-facts" class="cell quarto-float quarto-figure quarto-figure-left anchored" data-stage="s" data-changes="[&quot;etl-new-order&quot;,&quot;etl-load-customers&quot;,&quot;etl-load-facts&quot;]">
+<div id="tbl-dw-new-facts" class="cell quarto-float quarto-figure quarto-figure-left anchored" data-changes="[&quot;etl-new-order&quot;,&quot;etl-load-customers&quot;,&quot;etl-load-facts&quot;]" data-stage="s">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dw-new-facts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;11.6: The Facts of Order SO-5615 After the Refresh
@@ -1228,79 +1093,37 @@ Table&nbsp;11.6: The Facts of Order SO-5615 After the Refresh
 <span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> f.order_number <span class="op">=</span> <span class="st">'SO-5615'</span></span>
 <span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> f.line_number;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-order_number
-</th>
-<th style="text-align:right;">
-line_number
-</th>
-<th style="text-align:left;">
-customer_number
-</th>
-<th style="text-align:left;">
-sales_region
-</th>
-<th style="text-align:left;">
-product_number
-</th>
-<th style="text-align:right;">
-sales_amount
-</th>
-<th style="text-align:right;">
-cost_amount
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> order_number </th>
+   <th style="text-align:right;"> line_number </th>
+   <th style="text-align:left;"> customer_number </th>
+   <th style="text-align:left;"> sales_region </th>
+   <th style="text-align:left;"> product_number </th>
+   <th style="text-align:right;"> sales_amount </th>
+   <th style="text-align:right;"> cost_amount </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-SO-5615
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:left;">
-C-1031
-</td>
-<td style="text-align:left;">
-Fayetteville region
-</td>
-<td style="text-align:left;">
-HT-100
-</td>
-<td style="text-align:right;">
-1068.00
-</td>
-<td style="text-align:right;">
-628.80
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5615
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:left;">
-C-1031
-</td>
-<td style="text-align:left;">
-Fayetteville region
-</td>
-<td style="text-align:left;">
-GC-400
-</td>
-<td style="text-align:right;">
-894.00
-</td>
-<td style="text-align:right;">
-475.80
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> SO-5615 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> C-1031 </td>
+   <td style="text-align:left;"> Fayetteville region </td>
+   <td style="text-align:left;"> HT-100 </td>
+   <td style="text-align:right;"> 1068.00 </td>
+   <td style="text-align:right;"> 628.80 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5615 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> C-1031 </td>
+   <td style="text-align:left;"> Fayetteville region </td>
+   <td style="text-align:left;"> GC-400 </td>
+   <td style="text-align:right;"> 894.00 </td>
+   <td style="text-align:right;"> 475.80 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1308,7 +1131,7 @@ GC-400
 </figure>
 </div>
 <p>A second refresh, run at once, finds nothing new:</p>
-<div id="tbl-dw-refresh-twice" class="cell quarto-float quarto-figure quarto-figure-left anchored" data-stage="s" data-changes="[&quot;etl-new-order&quot;,&quot;etl-load-customers&quot;,&quot;etl-load-facts&quot;,&quot;etl-load-customers&quot;,&quot;etl-load-facts&quot;]">
+<div id="tbl-dw-refresh-twice" class="cell quarto-float quarto-figure quarto-figure-left anchored" data-changes="[&quot;etl-new-order&quot;,&quot;etl-load-customers&quot;,&quot;etl-load-facts&quot;,&quot;etl-load-customers&quot;,&quot;etl-load-facts&quot;]" data-stage="s">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dw-refresh-twice-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;11.7: Facts and Customers After Loading Twice
@@ -1319,26 +1142,18 @@ Table&nbsp;11.7: Facts and Customers After Loading Twice
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>         <span class="kw">AS</span> customers</span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> sales.order_line_fact;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-facts
-</th>
-<th style="text-align:right;">
-customers
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> facts </th>
+   <th style="text-align:right;"> customers </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-1067
-</td>
-<td style="text-align:right;">
-31
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 1067 </td>
+   <td style="text-align:right;"> 31 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1373,65 +1188,35 @@ Table&nbsp;11.8: Sales by Year and Region, Before the Move
 <span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> d.calendar_year, c.sales_region</span>
 <span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> d.calendar_year, c.sales_region;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-calendar_year
-</th>
-<th style="text-align:left;">
-sales_region
-</th>
-<th style="text-align:right;">
-sales
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> calendar_year </th>
+   <th style="text-align:left;"> sales_region </th>
+   <th style="text-align:right;"> sales </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-2026
-</td>
-<td style="text-align:left;">
-Fayetteville region
-</td>
-<td style="text-align:right;">
-580451.72
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2026
-</td>
-<td style="text-align:left;">
-Tulsa region
-</td>
-<td style="text-align:right;">
-621080.27
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2027
-</td>
-<td style="text-align:left;">
-Fayetteville region
-</td>
-<td style="text-align:right;">
-165070.05
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2027
-</td>
-<td style="text-align:left;">
-Tulsa region
-</td>
-<td style="text-align:right;">
-162424.95
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 2026 </td>
+   <td style="text-align:left;"> Fayetteville region </td>
+   <td style="text-align:right;"> 580451.72 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2026 </td>
+   <td style="text-align:left;"> Tulsa region </td>
+   <td style="text-align:right;"> 621080.27 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2027 </td>
+   <td style="text-align:left;"> Fayetteville region </td>
+   <td style="text-align:right;"> 165070.05 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2027 </td>
+   <td style="text-align:left;"> Tulsa region </td>
+   <td style="text-align:right;"> 162424.95 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1445,7 +1230,7 @@ Tulsa region
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    sales_region <span class="op">=</span> <span class="st">'Tulsa region'</span></span>
 <span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> customer_number <span class="op">=</span> <span class="st">'C-1005'</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="tbl-dw-scd-type1" class="cell quarto-float quarto-figure quarto-figure-left anchored" data-stage="s" data-changes="scd-type1">
+<div id="tbl-dw-scd-type1" class="cell quarto-float quarto-figure quarto-figure-left anchored" data-changes="scd-type1" data-stage="s">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dw-scd-type1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;11.9: Sales by Year and Region After a Type 1 Change
@@ -1461,65 +1246,35 @@ Table&nbsp;11.9: Sales by Year and Region After a Type 1 Change
 <span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> d.calendar_year, c.sales_region</span>
 <span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> d.calendar_year, c.sales_region;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-calendar_year
-</th>
-<th style="text-align:left;">
-sales_region
-</th>
-<th style="text-align:right;">
-sales
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> calendar_year </th>
+   <th style="text-align:left;"> sales_region </th>
+   <th style="text-align:right;"> sales </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-2026
-</td>
-<td style="text-align:left;">
-Fayetteville region
-</td>
-<td style="text-align:right;">
-554401.72
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2026
-</td>
-<td style="text-align:left;">
-Tulsa region
-</td>
-<td style="text-align:right;">
-647130.27
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2027
-</td>
-<td style="text-align:left;">
-Fayetteville region
-</td>
-<td style="text-align:right;">
-157138.05
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2027
-</td>
-<td style="text-align:left;">
-Tulsa region
-</td>
-<td style="text-align:right;">
-170356.95
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 2026 </td>
+   <td style="text-align:left;"> Fayetteville region </td>
+   <td style="text-align:right;"> 554401.72 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2026 </td>
+   <td style="text-align:left;"> Tulsa region </td>
+   <td style="text-align:right;"> 647130.27 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2027 </td>
+   <td style="text-align:left;"> Fayetteville region </td>
+   <td style="text-align:right;"> 157138.05 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2027 </td>
+   <td style="text-align:left;"> Tulsa region </td>
+   <td style="text-align:right;"> 170356.95 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1549,7 +1304,7 @@ Tulsa region
 <span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a><span class="kw">VALUES</span> (<span class="st">'C-1005'</span>, <span class="st">'Prairie Garden Center'</span>, <span class="st">'Sallisaw'</span>,</span>
 <span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>        <span class="st">'OK'</span>, <span class="st">'Tulsa region'</span>, <span class="dt">DATE</span> <span class="st">'2027-01-01'</span>);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="tbl-dw-scd-versions" class="cell quarto-float quarto-figure quarto-figure-left anchored" data-stage="s" data-changes="[&quot;scd-type2-columns&quot;,&quot;scd-type2-move&quot;]">
+<div id="tbl-dw-scd-versions" class="cell quarto-float quarto-figure quarto-figure-left anchored" data-changes="[&quot;scd-type2-columns&quot;,&quot;scd-type2-move&quot;]" data-stage="s">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dw-scd-versions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;11.10: The Two Rows of Customer C-1005 After the Move
@@ -1561,79 +1316,37 @@ Table&nbsp;11.10: The Two Rows of Customer C-1005 After the Move
 <span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> customer_number <span class="op">=</span> <span class="st">'C-1005'</span></span>
 <span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> valid_from;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-customer_dim_pk
-</th>
-<th style="text-align:left;">
-customer_number
-</th>
-<th style="text-align:left;">
-city
-</th>
-<th style="text-align:left;">
-sales_region
-</th>
-<th style="text-align:left;">
-valid_from
-</th>
-<th style="text-align:left;">
-valid_to
-</th>
-<th style="text-align:left;">
-is_current
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> customer_dim_pk </th>
+   <th style="text-align:left;"> customer_number </th>
+   <th style="text-align:left;"> city </th>
+   <th style="text-align:left;"> sales_region </th>
+   <th style="text-align:left;"> valid_from </th>
+   <th style="text-align:left;"> valid_to </th>
+   <th style="text-align:left;"> is_current </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-5
-</td>
-<td style="text-align:left;">
-C-1005
-</td>
-<td style="text-align:left;">
-Fort Smith
-</td>
-<td style="text-align:left;">
-Fayetteville region
-</td>
-<td style="text-align:left;">
-2026-01-01
-</td>
-<td style="text-align:left;">
-2026-12-31
-</td>
-<td style="text-align:left;">
-false
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-31
-</td>
-<td style="text-align:left;">
-C-1005
-</td>
-<td style="text-align:left;">
-Sallisaw
-</td>
-<td style="text-align:left;">
-Tulsa region
-</td>
-<td style="text-align:left;">
-2027-01-01
-</td>
-<td style="text-align:left;">
-9999-12-31
-</td>
-<td style="text-align:left;">
-true
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> C-1005 </td>
+   <td style="text-align:left;"> Fort Smith </td>
+   <td style="text-align:left;"> Fayetteville region </td>
+   <td style="text-align:left;"> 2026-01-01 </td>
+   <td style="text-align:left;"> 2026-12-31 </td>
+   <td style="text-align:left;"> false </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 31 </td>
+   <td style="text-align:left;"> C-1005 </td>
+   <td style="text-align:left;"> Sallisaw </td>
+   <td style="text-align:left;"> Tulsa region </td>
+   <td style="text-align:left;"> 2027-01-01 </td>
+   <td style="text-align:left;"> 9999-12-31 </td>
+   <td style="text-align:left;"> true </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1655,7 +1368,7 @@ true
 <span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>    (<span class="kw">SELECT</span> customer_dim_pk <span class="kw">FROM</span> sales.customer_dim</span>
 <span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>     <span class="kw">WHERE</span> customer_number <span class="op">=</span> <span class="st">'C-1005'</span>);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="tbl-dw-scd-type2" class="cell quarto-float quarto-figure quarto-figure-left anchored" data-stage="s" data-changes="[&quot;scd-type2-columns&quot;,&quot;scd-type2-move&quot;,&quot;scd-type2-facts&quot;]">
+<div id="tbl-dw-scd-type2" class="cell quarto-float quarto-figure quarto-figure-left anchored" data-changes="[&quot;scd-type2-columns&quot;,&quot;scd-type2-move&quot;,&quot;scd-type2-facts&quot;]" data-stage="s">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dw-scd-type2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;11.11: Sales by Year and Region After a Type 2 Change
@@ -1671,65 +1384,35 @@ Table&nbsp;11.11: Sales by Year and Region After a Type 2 Change
 <span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> d.calendar_year, c.sales_region</span>
 <span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> d.calendar_year, c.sales_region;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-calendar_year
-</th>
-<th style="text-align:left;">
-sales_region
-</th>
-<th style="text-align:right;">
-sales
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> calendar_year </th>
+   <th style="text-align:left;"> sales_region </th>
+   <th style="text-align:right;"> sales </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-2026
-</td>
-<td style="text-align:left;">
-Fayetteville region
-</td>
-<td style="text-align:right;">
-580451.72
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2026
-</td>
-<td style="text-align:left;">
-Tulsa region
-</td>
-<td style="text-align:right;">
-621080.27
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2027
-</td>
-<td style="text-align:left;">
-Fayetteville region
-</td>
-<td style="text-align:right;">
-157138.05
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2027
-</td>
-<td style="text-align:left;">
-Tulsa region
-</td>
-<td style="text-align:right;">
-170356.95
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 2026 </td>
+   <td style="text-align:left;"> Fayetteville region </td>
+   <td style="text-align:right;"> 580451.72 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2026 </td>
+   <td style="text-align:left;"> Tulsa region </td>
+   <td style="text-align:right;"> 621080.27 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2027 </td>
+   <td style="text-align:left;"> Fayetteville region </td>
+   <td style="text-align:right;"> 157138.05 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2027 </td>
+   <td style="text-align:left;"> Tulsa region </td>
+   <td style="text-align:right;"> 170356.95 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1771,65 +1454,35 @@ Table&nbsp;11.12: Sales by Product Line and Region, First Quarter of 2027
 <span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> p.product_line, c.sales_region</span>
 <span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> p.product_line, c.sales_region;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-product_line
-</th>
-<th style="text-align:left;">
-sales_region
-</th>
-<th style="text-align:right;">
-sales
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> product_line </th>
+   <th style="text-align:left;"> sales_region </th>
+   <th style="text-align:right;"> sales </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-Garden carts
-</td>
-<td style="text-align:left;">
-Fayetteville region
-</td>
-<td style="text-align:right;">
-92824.47
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Garden carts
-</td>
-<td style="text-align:left;">
-Tulsa region
-</td>
-<td style="text-align:right;">
-94379.36
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Hand trucks
-</td>
-<td style="text-align:left;">
-Fayetteville region
-</td>
-<td style="text-align:right;">
-72245.58
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Hand trucks
-</td>
-<td style="text-align:left;">
-Tulsa region
-</td>
-<td style="text-align:right;">
-68045.59
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> Garden carts </td>
+   <td style="text-align:left;"> Fayetteville region </td>
+   <td style="text-align:right;"> 92824.47 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Garden carts </td>
+   <td style="text-align:left;"> Tulsa region </td>
+   <td style="text-align:right;"> 94379.36 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Hand trucks </td>
+   <td style="text-align:left;"> Fayetteville region </td>
+   <td style="text-align:right;"> 72245.58 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Hand trucks </td>
+   <td style="text-align:left;"> Tulsa region </td>
+   <td style="text-align:right;"> 68045.59 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1920,98 +1573,50 @@ Table&nbsp;11.14: The Same Roll-Up in SQL
 <span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> <span class="kw">ROLLUP</span> (p.product_line, c.sales_region)</span>
 <span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> p.product_line, c.sales_region;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-product_line
-</th>
-<th style="text-align:left;">
-sales_region
-</th>
-<th style="text-align:right;">
-sales
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> product_line </th>
+   <th style="text-align:left;"> sales_region </th>
+   <th style="text-align:right;"> sales </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-Garden carts
-</td>
-<td style="text-align:left;">
-Fayetteville region
-</td>
-<td style="text-align:right;">
-92824.47
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Garden carts
-</td>
-<td style="text-align:left;">
-Tulsa region
-</td>
-<td style="text-align:right;">
-94379.36
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Garden carts
-</td>
-<td style="text-align:left;">
-NULL
-</td>
-<td style="text-align:right;">
-187203.83
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Hand trucks
-</td>
-<td style="text-align:left;">
-Fayetteville region
-</td>
-<td style="text-align:right;">
-72245.58
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Hand trucks
-</td>
-<td style="text-align:left;">
-Tulsa region
-</td>
-<td style="text-align:right;">
-68045.59
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Hand trucks
-</td>
-<td style="text-align:left;">
-NULL
-</td>
-<td style="text-align:right;">
-140291.17
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-NULL
-</td>
-<td style="text-align:left;">
-NULL
-</td>
-<td style="text-align:right;">
-327495.00
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> Garden carts </td>
+   <td style="text-align:left;"> Fayetteville region </td>
+   <td style="text-align:right;"> 92824.47 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Garden carts </td>
+   <td style="text-align:left;"> Tulsa region </td>
+   <td style="text-align:right;"> 94379.36 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Garden carts </td>
+   <td style="text-align:left;"> NULL </td>
+   <td style="text-align:right;"> 187203.83 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Hand trucks </td>
+   <td style="text-align:left;"> Fayetteville region </td>
+   <td style="text-align:right;"> 72245.58 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Hand trucks </td>
+   <td style="text-align:left;"> Tulsa region </td>
+   <td style="text-align:right;"> 68045.59 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Hand trucks </td>
+   <td style="text-align:left;"> NULL </td>
+   <td style="text-align:right;"> 140291.17 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> NULL </td>
+   <td style="text-align:left;"> NULL </td>
+   <td style="text-align:right;"> 327495.00 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -2033,50 +1638,30 @@ Table&nbsp;11.15: Sales by Quarter Alone: Two Years in One Row
 <span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> d.calendar_quarter</span>
 <span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> d.calendar_quarter;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-calendar_quarter
-</th>
-<th style="text-align:right;">
-sales
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> calendar_quarter </th>
+   <th style="text-align:right;"> sales </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-349063.00
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-437131.67
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-303379.72
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:right;">
-439452.60
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 349063.00 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 437131.67 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 303379.72 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 439452.60 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -2104,109 +1689,55 @@ Table&nbsp;11.16: Sales by Year and Quarter, with Subtotals
 <span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> <span class="kw">ROLLUP</span> (d.calendar_year, d.calendar_quarter)</span>
 <span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> d.calendar_year, d.calendar_quarter;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-year_label
-</th>
-<th style="text-align:left;">
-quarter_label
-</th>
-<th style="text-align:right;">
-sales
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> year_label </th>
+   <th style="text-align:left;"> quarter_label </th>
+   <th style="text-align:right;"> sales </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-2026
-</td>
-<td style="text-align:left;">
-Q1
-</td>
-<td style="text-align:right;">
-21568.00
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026
-</td>
-<td style="text-align:left;">
-Q2
-</td>
-<td style="text-align:right;">
-437131.67
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026
-</td>
-<td style="text-align:left;">
-Q3
-</td>
-<td style="text-align:right;">
-303379.72
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026
-</td>
-<td style="text-align:left;">
-Q4
-</td>
-<td style="text-align:right;">
-439452.60
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026
-</td>
-<td style="text-align:left;">
-All quarters
-</td>
-<td style="text-align:right;">
-1201531.99
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2027
-</td>
-<td style="text-align:left;">
-Q1
-</td>
-<td style="text-align:right;">
-327495.00
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2027
-</td>
-<td style="text-align:left;">
-All quarters
-</td>
-<td style="text-align:right;">
-327495.00
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-All years
-</td>
-<td style="text-align:left;">
-All quarters
-</td>
-<td style="text-align:right;">
-1529026.99
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> 2026 </td>
+   <td style="text-align:left;"> Q1 </td>
+   <td style="text-align:right;"> 21568.00 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026 </td>
+   <td style="text-align:left;"> Q2 </td>
+   <td style="text-align:right;"> 437131.67 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026 </td>
+   <td style="text-align:left;"> Q3 </td>
+   <td style="text-align:right;"> 303379.72 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026 </td>
+   <td style="text-align:left;"> Q4 </td>
+   <td style="text-align:right;"> 439452.60 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026 </td>
+   <td style="text-align:left;"> All quarters </td>
+   <td style="text-align:right;"> 1201531.99 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2027 </td>
+   <td style="text-align:left;"> Q1 </td>
+   <td style="text-align:right;"> 327495.00 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2027 </td>
+   <td style="text-align:left;"> All quarters </td>
+   <td style="text-align:right;"> 327495.00 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> All years </td>
+   <td style="text-align:left;"> All quarters </td>
+   <td style="text-align:right;"> 1529026.99 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -2241,120 +1772,60 @@ Table&nbsp;11.17: Sales of 2026 by Every Combination of Product Line and Region
 <span id="cb24-18"><a href="#cb24-18" aria-hidden="true" tabindex="-1"></a>         <span class="fu">GROUPING</span>(c.sales_region),</span>
 <span id="cb24-19"><a href="#cb24-19" aria-hidden="true" tabindex="-1"></a>         p.product_line, c.sales_region;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-product_line
-</th>
-<th style="text-align:left;">
-sales_region
-</th>
-<th style="text-align:right;">
-sales
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> product_line </th>
+   <th style="text-align:left;"> sales_region </th>
+   <th style="text-align:right;"> sales </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-Garden carts
-</td>
-<td style="text-align:left;">
-Fayetteville region
-</td>
-<td style="text-align:right;">
-253811.04
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Garden carts
-</td>
-<td style="text-align:left;">
-Tulsa region
-</td>
-<td style="text-align:right;">
-270799.22
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Hand trucks
-</td>
-<td style="text-align:left;">
-Fayetteville region
-</td>
-<td style="text-align:right;">
-326640.68
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Hand trucks
-</td>
-<td style="text-align:left;">
-Tulsa region
-</td>
-<td style="text-align:right;">
-350281.05
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Garden carts
-</td>
-<td style="text-align:left;">
-(all)
-</td>
-<td style="text-align:right;">
-524610.26
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Hand trucks
-</td>
-<td style="text-align:left;">
-(all)
-</td>
-<td style="text-align:right;">
-676921.73
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-(all)
-</td>
-<td style="text-align:left;">
-Fayetteville region
-</td>
-<td style="text-align:right;">
-580451.72
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-(all)
-</td>
-<td style="text-align:left;">
-Tulsa region
-</td>
-<td style="text-align:right;">
-621080.27
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-(all)
-</td>
-<td style="text-align:left;">
-(all)
-</td>
-<td style="text-align:right;">
-1201531.99
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> Garden carts </td>
+   <td style="text-align:left;"> Fayetteville region </td>
+   <td style="text-align:right;"> 253811.04 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Garden carts </td>
+   <td style="text-align:left;"> Tulsa region </td>
+   <td style="text-align:right;"> 270799.22 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Hand trucks </td>
+   <td style="text-align:left;"> Fayetteville region </td>
+   <td style="text-align:right;"> 326640.68 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Hand trucks </td>
+   <td style="text-align:left;"> Tulsa region </td>
+   <td style="text-align:right;"> 350281.05 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Garden carts </td>
+   <td style="text-align:left;"> (all) </td>
+   <td style="text-align:right;"> 524610.26 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Hand trucks </td>
+   <td style="text-align:left;"> (all) </td>
+   <td style="text-align:right;"> 676921.73 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> (all) </td>
+   <td style="text-align:left;"> Fayetteville region </td>
+   <td style="text-align:right;"> 580451.72 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> (all) </td>
+   <td style="text-align:left;"> Tulsa region </td>
+   <td style="text-align:right;"> 621080.27 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> (all) </td>
+   <td style="text-align:left;"> (all) </td>
+   <td style="text-align:right;"> 1201531.99 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -2376,7 +1847,7 @@ Tulsa region
 <span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> d.calendar_year, d.calendar_month,</span>
 <span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>         p.product_number;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="tbl-dw-monthly-view" class="cell quarto-float quarto-figure quarto-figure-left anchored" data-stage="s" data-changes="dw-monthly-view">
+<div id="tbl-dw-monthly-view" class="cell quarto-float quarto-figure quarto-figure-left anchored" data-changes="dw-monthly-view" data-stage="s">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dw-monthly-view-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;11.18: The Monthly Summary for March 2027
@@ -2388,95 +1859,45 @@ Table&nbsp;11.18: The Monthly Summary for March 2027
 <span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> calendar_year <span class="op">=</span> <span class="dv">2027</span> <span class="kw">AND</span> calendar_month <span class="op">=</span> <span class="dv">3</span></span>
 <span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> product_number;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-calendar_year
-</th>
-<th style="text-align:right;">
-calendar_month
-</th>
-<th style="text-align:left;">
-product_number
-</th>
-<th style="text-align:right;">
-quantity
-</th>
-<th style="text-align:right;">
-sales
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> calendar_year </th>
+   <th style="text-align:right;"> calendar_month </th>
+   <th style="text-align:left;"> product_number </th>
+   <th style="text-align:right;"> quantity </th>
+   <th style="text-align:right;"> sales </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-2027
-</td>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:left;">
-GC-300
-</td>
-<td style="text-align:right;">
-421
-</td>
-<td style="text-align:right;">
-48775.72
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2027
-</td>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:left;">
-GC-400
-</td>
-<td style="text-align:right;">
-505
-</td>
-<td style="text-align:right;">
-73026.39
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2027
-</td>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:left;">
-HT-100
-</td>
-<td style="text-align:right;">
-237
-</td>
-<td style="text-align:right;">
-20695.17
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2027
-</td>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:left;">
-HT-200
-</td>
-<td style="text-align:right;">
-228
-</td>
-<td style="text-align:right;">
-30994.22
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 2027 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> GC-300 </td>
+   <td style="text-align:right;"> 421 </td>
+   <td style="text-align:right;"> 48775.72 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2027 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> GC-400 </td>
+   <td style="text-align:right;"> 505 </td>
+   <td style="text-align:right;"> 73026.39 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2027 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> HT-100 </td>
+   <td style="text-align:right;"> 237 </td>
+   <td style="text-align:right;"> 20695.17 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2027 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> HT-200 </td>
+   <td style="text-align:right;"> 228 </td>
+   <td style="text-align:right;"> 30994.22 </td>
+  </tr>
 </tbody>
 </table>
 </div>

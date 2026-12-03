@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Manuel D. Rossetti">
-<meta name="dcterms.date" content="2026-11-20">
+<meta name="dcterms.date" content="2026-12-03">
 <meta name="description" content="A textbook and course notes on database concepts, design, and SQL for industrial engineering students, with applications to production, inventory, logistics, and quality data.">
 
 <title>Database Concepts for Industrial Engineers</title>
@@ -294,6 +294,7 @@ div.csl-indent {
     <a href="./slides/index.html" title="Lecture Slides" class="quarto-navigation-tool px-1" aria-label="Lecture Slides"><i class="bi bi-easel"></i></a>
     <a href="./activities/index.html" title="Class Activities" class="quarto-navigation-tool px-1" aria-label="Class Activities"><i class="bi bi-people"></i></a>
     <a href="./interactive/index.html" title="Companion" class="quarto-navigation-tool px-1" aria-label="Companion"><i class="bi bi-ui-checks"></i></a>
+    <a href="./workbench/index.html" title="SQL Workbench" class="quarto-navigation-tool px-1" aria-label="SQL Workbench"><i class="bi bi-database"></i></a>
     <a href="./dbconcepts-book.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
@@ -550,7 +551,7 @@ div.csl-indent {
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">November 20, 2026</p>
+      <p class="date">December 3, 2026</p>
     </div>
   </div>
   
@@ -593,6 +594,7 @@ div.csl-indent {
 <section id="software" class="level2">
 <h2 class="anchored" data-anchor-id="software">Software</h2>
 <p><strong>PostgreSQL</strong> is the database management system used throughout the book. It is free, it runs on every major platform, and its dialect of SQL follows the standard closely, so what you learn here carries over to other systems. Where PostgreSQL departs from the standard, the text says so. You install and run your own server. <strong>DataGrip</strong> and <strong>DBeaver</strong> are the tools used to connect to it, write queries, and inspect results. PostgreSQL’s own tools, <strong>psql</strong> and <strong>pgAdmin</strong>, are introduced briefly so that you recognize them. <a href="13-AppPostgreSQLSetup.html" class="quarto-xref"><span>Appendix A — Installing PostgreSQL and Its Tools</span></a> covers installing all of them.</p>
+<p>To start querying before you install anything, use the online edition’s <span><a href="workbench/index.html">SQL workbench</a></span>, which the sidebar’s SQL Workbench button also opens. It runs PostgreSQL inside your web browser on the book’s two databases, so the queries of <a href="02-Chapter2.html" class="quarto-xref"><span>2&nbsp; The Relational Model</span></a> to <a href="04-Chapter4.html" class="quarto-xref"><span>4&nbsp; Aggregation and Analytical Queries</span></a>, and of <a href="11-Chapter11.html" class="quarto-xref"><span>11&nbsp; Data Warehousing and Decision Support</span></a>, run there with the results the book prints. Nothing you run is kept: each run is undone, and the database is always as loaded. Thus, the workbench is a place to read and query, not a replacement for a server of your own, which the chapters on building a database, programming with one, and simulation need (<a href="13-AppPostgreSQLSetup.html#sec-apppostgres-workbench" class="quarto-xref"><span>Running SQL without installing anything</span></a>).</p>
 <p>Data models are drawn as UML class diagrams. Much of the database literature, and many tools, use crow’s foot entity-relationship diagrams instead; <a href="16-AppERDandUML.html" class="quarto-xref"><span>Appendix D — Translating Between Crow’s Foot and UML</span></a> shows how to translate between the two notations.</p>
 <p><strong>Kotlin and the <a href="https://github.com/rossetti/KSL">Kotlin Simulation Library (KSL)</a></strong> carry the programming work, through the KSL’s database utilities. <a href="14-AppKSLSetup.html" class="quarto-xref"><span>Appendix B — Kotlin and KSL Setup</span></a> covers installing the tools and running your first program. The KSL is developed and documented separately; see <a href="https://rossetti.github.io/KSLBook/"><em>Simulation Modeling using the KSL</em></a> for a full treatment of the library.</p>
 <p>The book’s examples use small databases created for it, each designed to be understood in a sitting. The SQL scripts that create and populate them, and the Kotlin examples, are distributed with the book as a companion code project, <a href="https://github.com/rossetti/DbConceptsBookCode" class="uri">https://github.com/rossetti/DbConceptsBookCode</a>. For practice at a larger scale, <a href="15-AppSampleDatabases.html" class="quarto-xref"><span>Appendix C — The Book’s Databases</span></a> describes four public sample databases and a loader that fetches each from its original source; they are not distributed with the book.</p>

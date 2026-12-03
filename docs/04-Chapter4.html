@@ -338,6 +338,7 @@ window.Quarto = {
     <a href="./slides/index.html" title="Lecture Slides" class="quarto-navigation-tool px-1" aria-label="Lecture Slides"><i class="bi bi-easel"></i></a>
     <a href="./activities/index.html" title="Class Activities" class="quarto-navigation-tool px-1" aria-label="Class Activities"><i class="bi bi-people"></i></a>
     <a href="./interactive/index.html" title="Companion" class="quarto-navigation-tool px-1" aria-label="Companion"><i class="bi bi-ui-checks"></i></a>
+    <a href="./workbench/index.html" title="SQL Workbench" class="quarto-navigation-tool px-1" aria-label="SQL Workbench"><i class="bi bi-database"></i></a>
     <a href="./dbconcepts-book.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
@@ -631,7 +632,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The hand-evaluated examples run in your <code>dbconcepts</code> database, as in <a href="03-Chapter3.html" class="quarto-xref"><span>Chapter 3</span></a>. The examples that need volume use the year of history, stage G, in your <code>dbconcepts_history</code> database: every table of the book’s database with twelve more months of orders, shipments, and inspections (<a href="15-AppSampleDatabases.html#sec-appsampledbs-loading" class="quarto-xref"><span>Section C.2</span></a>). Each example says which database it uses.</p>
+<p>The hand-evaluated examples run in your <code>dbconcepts</code> database, as in <a href="03-Chapter3.html" class="quarto-xref"><span>Chapter 3</span></a>. The examples that need volume use the year of history, stage G, in your <code>dbconcepts_history</code> database: every table of the book’s database with twelve more months of orders, shipments, and inspections (<a href="15-AppSampleDatabases.html#sec-appsampledbs-loading" class="quarto-xref"><span>Section C.2</span></a>). Each example says which database it uses. The SQL workbench (<a href="13-AppPostgreSQLSetup.html#sec-apppostgres-workbench" class="quarto-xref"><span>Section A.7</span></a>) holds both databases, so every query of the chapter runs there too.</p>
 </div>
 </div>
 <section id="sec-agg-shape" class="level2" data-number="4.1">
@@ -759,44 +760,24 @@ Table&nbsp;4.2: A Summary of the Order Lines
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>       <span class="fu">AVG</span>(unit_price) <span class="kw">AS</span> average_price</span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> distribution.order_line;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-lines
-</th>
-<th style="text-align:right;">
-units
-</th>
-<th style="text-align:right;">
-lowest_price
-</th>
-<th style="text-align:right;">
-highest_price
-</th>
-<th style="text-align:right;">
-average_price
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> lines </th>
+   <th style="text-align:right;"> units </th>
+   <th style="text-align:right;"> lowest_price </th>
+   <th style="text-align:right;"> highest_price </th>
+   <th style="text-align:right;"> average_price </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-22
-</td>
-<td style="text-align:right;">
-215
-</td>
-<td style="text-align:right;">
-79.00
-</td>
-<td style="text-align:right;">
-139.00
-</td>
-<td style="text-align:right;">
-111.1818181818181818
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 22 </td>
+   <td style="text-align:right;"> 215 </td>
+   <td style="text-align:right;"> 79.00 </td>
+   <td style="text-align:right;"> 139.00 </td>
+   <td style="text-align:right;"> 111.1818181818181818 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -815,26 +796,18 @@ Table&nbsp;4.3: Counting Rows and Counting Values
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>       <span class="fu">COUNT</span>(requested_ship_date) <span class="kw">AS</span> with_requested_date</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> distribution.customer_order;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-orders
-</th>
-<th style="text-align:right;">
-with_requested_date
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> orders </th>
+   <th style="text-align:right;"> with_requested_date </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-12
-</td>
-<td style="text-align:right;">
-10
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 12 </td>
+   <td style="text-align:right;"> 10 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -856,120 +829,60 @@ Table&nbsp;4.4: The Lines of the First Four Orders
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> customer_order_fk <span class="op">&lt;=</span> <span class="dv">4</span></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> product_fk, customer_order_fk;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-customer_order_fk
-</th>
-<th style="text-align:right;">
-product_fk
-</th>
-<th style="text-align:right;">
-quantity
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> customer_order_fk </th>
+   <th style="text-align:right;"> product_fk </th>
+   <th style="text-align:right;"> quantity </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-10
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-12
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-10
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-20
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-6
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-4
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-4
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-6
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-5
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 10 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 12 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 10 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 20 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 6 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 4 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 4 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 6 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 5 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1037,54 +950,30 @@ Table&nbsp;4.6: Lines and Units by Product for the First Four Orders
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> product_fk</span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> product_fk;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-product_fk
-</th>
-<th style="text-align:right;">
-lines
-</th>
-<th style="text-align:right;">
-units
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> product_fk </th>
+   <th style="text-align:right;"> lines </th>
+   <th style="text-align:right;"> units </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:right;">
-52
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-10
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-15
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 52 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 10 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 15 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1121,65 +1010,35 @@ Table&nbsp;4.7: Units Ordered of Each Product, April 2026 to March 2027
 <span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> p.product_number</span>
 <span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> p.product_number;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-product_number
-</th>
-<th style="text-align:right;">
-lines
-</th>
-<th style="text-align:right;">
-units
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> product_number </th>
+   <th style="text-align:right;"> lines </th>
+   <th style="text-align:right;"> units </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-GC-300
-</td>
-<td style="text-align:right;">
-317
-</td>
-<td style="text-align:right;">
-4030
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-GC-400
-</td>
-<td style="text-align:right;">
-132
-</td>
-<td style="text-align:right;">
-1639
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-HT-100
-</td>
-<td style="text-align:right;">
-295
-</td>
-<td style="text-align:right;">
-3584
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-HT-200
-</td>
-<td style="text-align:right;">
-299
-</td>
-<td style="text-align:right;">
-3636
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> GC-300 </td>
+   <td style="text-align:right;"> 317 </td>
+   <td style="text-align:right;"> 4030 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> GC-400 </td>
+   <td style="text-align:right;"> 132 </td>
+   <td style="text-align:right;"> 1639 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> HT-100 </td>
+   <td style="text-align:right;"> 295 </td>
+   <td style="text-align:right;"> 3584 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> HT-200 </td>
+   <td style="text-align:right;"> 299 </td>
+   <td style="text-align:right;"> 3636 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1212,76 +1071,40 @@ Table&nbsp;4.8: Customers with More Than 40 Orders in the Year
 <span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="kw">HAVING</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="op">&gt;</span> <span class="dv">40</span></span>
 <span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> orders <span class="kw">DESC</span>, c.customer_number;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-customer_number
-</th>
-<th style="text-align:left;">
-name
-</th>
-<th style="text-align:right;">
-orders
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> customer_number </th>
+   <th style="text-align:left;"> name </th>
+   <th style="text-align:right;"> orders </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-C-1014
-</td>
-<td style="text-align:left;">
-Green Country Hardware
-</td>
-<td style="text-align:right;">
-45
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1023
-</td>
-<td style="text-align:left;">
-Sunflower Hardware
-</td>
-<td style="text-align:right;">
-45
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1003
-</td>
-<td style="text-align:left;">
-Cedar Creek Home Center
-</td>
-<td style="text-align:right;">
-44
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1006
-</td>
-<td style="text-align:left;">
-Lakeside Distributors
-</td>
-<td style="text-align:right;">
-43
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1001
-</td>
-<td style="text-align:left;">
-Riverside Hardware
-</td>
-<td style="text-align:right;">
-42
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> C-1014 </td>
+   <td style="text-align:left;"> Green Country Hardware </td>
+   <td style="text-align:right;"> 45 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1023 </td>
+   <td style="text-align:left;"> Sunflower Hardware </td>
+   <td style="text-align:right;"> 45 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1003 </td>
+   <td style="text-align:left;"> Cedar Creek Home Center </td>
+   <td style="text-align:right;"> 44 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1006 </td>
+   <td style="text-align:left;"> Lakeside Distributors </td>
+   <td style="text-align:right;"> 43 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1001 </td>
+   <td style="text-align:left;"> Riverside Hardware </td>
+   <td style="text-align:right;"> 42 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1309,26 +1132,18 @@ Table&nbsp;4.9: Operators Certified on Every Machining Machine, by Counting
 <span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>                   <span class="kw">FROM</span> production.machine</span>
 <span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>                   <span class="kw">WHERE</span> work_center_fk <span class="op">=</span> <span class="dv">2</span>);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-employee_number
-</th>
-<th style="text-align:left;">
-name
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> employee_number </th>
+   <th style="text-align:left;"> name </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-E-202
-</td>
-<td style="text-align:left;">
-James Carter
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> E-202 </td>
+   <td style="text-align:left;"> James Carter </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1358,32 +1173,20 @@ Table&nbsp;4.10: The Busiest Month of the Year
 <span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> monthly</span>
 <span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> orders <span class="op">=</span> (<span class="kw">SELECT</span> <span class="fu">MAX</span>(orders) <span class="kw">FROM</span> monthly);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-year
-</th>
-<th style="text-align:right;">
-month
-</th>
-<th style="text-align:right;">
-orders
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> year </th>
+   <th style="text-align:right;"> month </th>
+   <th style="text-align:right;"> orders </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-2027
-</td>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-65
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 2027 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 65 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1413,164 +1216,76 @@ Table&nbsp;4.11: Work Orders Classified by Completion
 <span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> production.work_order</span>
 <span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> work_order_number;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-work_order_number
-</th>
-<th style="text-align:left;">
-due_on
-</th>
-<th style="text-align:left;">
-completed_on
-</th>
-<th style="text-align:left;">
-status
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> work_order_number </th>
+   <th style="text-align:left;"> due_on </th>
+   <th style="text-align:left;"> completed_on </th>
+   <th style="text-align:left;"> status </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-WO-7001
-</td>
-<td style="text-align:left;">
-2026-01-16
-</td>
-<td style="text-align:left;">
-2026-01-15
-</td>
-<td style="text-align:left;">
-early
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WO-7002
-</td>
-<td style="text-align:left;">
-2026-01-13
-</td>
-<td style="text-align:left;">
-2026-01-12
-</td>
-<td style="text-align:left;">
-early
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WO-7003
-</td>
-<td style="text-align:left;">
-2026-01-30
-</td>
-<td style="text-align:left;">
-2026-02-02
-</td>
-<td style="text-align:left;">
-late
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WO-7004
-</td>
-<td style="text-align:left;">
-2026-02-06
-</td>
-<td style="text-align:left;">
-2026-02-05
-</td>
-<td style="text-align:left;">
-early
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WO-7005
-</td>
-<td style="text-align:left;">
-2026-02-09
-</td>
-<td style="text-align:left;">
-2026-02-09
-</td>
-<td style="text-align:left;">
-on time
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WO-7006
-</td>
-<td style="text-align:left;">
-2026-02-20
-</td>
-<td style="text-align:left;">
-2026-02-24
-</td>
-<td style="text-align:left;">
-late
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WO-7007
-</td>
-<td style="text-align:left;">
-2026-02-27
-</td>
-<td style="text-align:left;">
-2026-02-26
-</td>
-<td style="text-align:left;">
-early
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WO-7008
-</td>
-<td style="text-align:left;">
-2026-03-13
-</td>
-<td style="text-align:left;">
-NULL
-</td>
-<td style="text-align:left;">
-open
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WO-7009
-</td>
-<td style="text-align:left;">
-2026-03-16
-</td>
-<td style="text-align:left;">
-NULL
-</td>
-<td style="text-align:left;">
-open
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WO-7010
-</td>
-<td style="text-align:left;">
-2026-03-27
-</td>
-<td style="text-align:left;">
-NULL
-</td>
-<td style="text-align:left;">
-open
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> WO-7001 </td>
+   <td style="text-align:left;"> 2026-01-16 </td>
+   <td style="text-align:left;"> 2026-01-15 </td>
+   <td style="text-align:left;"> early </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> WO-7002 </td>
+   <td style="text-align:left;"> 2026-01-13 </td>
+   <td style="text-align:left;"> 2026-01-12 </td>
+   <td style="text-align:left;"> early </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> WO-7003 </td>
+   <td style="text-align:left;"> 2026-01-30 </td>
+   <td style="text-align:left;"> 2026-02-02 </td>
+   <td style="text-align:left;"> late </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> WO-7004 </td>
+   <td style="text-align:left;"> 2026-02-06 </td>
+   <td style="text-align:left;"> 2026-02-05 </td>
+   <td style="text-align:left;"> early </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> WO-7005 </td>
+   <td style="text-align:left;"> 2026-02-09 </td>
+   <td style="text-align:left;"> 2026-02-09 </td>
+   <td style="text-align:left;"> on time </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> WO-7006 </td>
+   <td style="text-align:left;"> 2026-02-20 </td>
+   <td style="text-align:left;"> 2026-02-24 </td>
+   <td style="text-align:left;"> late </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> WO-7007 </td>
+   <td style="text-align:left;"> 2026-02-27 </td>
+   <td style="text-align:left;"> 2026-02-26 </td>
+   <td style="text-align:left;"> early </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> WO-7008 </td>
+   <td style="text-align:left;"> 2026-03-13 </td>
+   <td style="text-align:left;"> NULL </td>
+   <td style="text-align:left;"> open </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> WO-7009 </td>
+   <td style="text-align:left;"> 2026-03-16 </td>
+   <td style="text-align:left;"> NULL </td>
+   <td style="text-align:left;"> open </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> WO-7010 </td>
+   <td style="text-align:left;"> 2026-03-27 </td>
+   <td style="text-align:left;"> NULL </td>
+   <td style="text-align:left;"> open </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1594,65 +1309,35 @@ Table&nbsp;4.12: Units of Measure Spelled Out
 <span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> production.part</span>
 <span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> part_number <span class="kw">LIKE</span> <span class="st">'T%'</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-part_number
-</th>
-<th style="text-align:left;">
-unit_of_measure
-</th>
-<th style="text-align:left;">
-unit
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> part_number </th>
+   <th style="text-align:left;"> unit_of_measure </th>
+   <th style="text-align:left;"> unit </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-TU-12
-</td>
-<td style="text-align:left;">
-FT
-</td>
-<td style="text-align:left;">
-feet
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-TI-10
-</td>
-<td style="text-align:left;">
-EA
-</td>
-<td style="text-align:left;">
-each
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-TR-300
-</td>
-<td style="text-align:left;">
-EA
-</td>
-<td style="text-align:left;">
-each
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-TR-400
-</td>
-<td style="text-align:left;">
-EA
-</td>
-<td style="text-align:left;">
-each
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> TU-12 </td>
+   <td style="text-align:left;"> FT </td>
+   <td style="text-align:left;"> feet </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> TI-10 </td>
+   <td style="text-align:left;"> EA </td>
+   <td style="text-align:left;"> each </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> TR-300 </td>
+   <td style="text-align:left;"> EA </td>
+   <td style="text-align:left;"> each </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> TR-400 </td>
+   <td style="text-align:left;"> EA </td>
+   <td style="text-align:left;"> each </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1681,178 +1366,82 @@ Table&nbsp;4.13: Measurements by Specification Class
 <span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> ch.characteristic_pk, ch.name, <span class="kw">class</span></span>
 <span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> ch.characteristic_pk, <span class="kw">class</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-characteristic_pk
-</th>
-<th style="text-align:left;">
-name
-</th>
-<th style="text-align:left;">
-class
-</th>
-<th style="text-align:right;">
-measurements
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> characteristic_pk </th>
+   <th style="text-align:left;"> name </th>
+   <th style="text-align:left;"> class </th>
+   <th style="text-align:right;"> measurements </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:left;">
-Diameter
-</td>
-<td style="text-align:left;">
-above
-</td>
-<td style="text-align:right;">
-1
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:left;">
-Diameter
-</td>
-<td style="text-align:left;">
-within
-</td>
-<td style="text-align:right;">
-138
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:left;">
-Length
-</td>
-<td style="text-align:left;">
-below
-</td>
-<td style="text-align:right;">
-1
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:left;">
-Length
-</td>
-<td style="text-align:left;">
-within
-</td>
-<td style="text-align:right;">
-138
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:left;">
-Weld strength
-</td>
-<td style="text-align:left;">
-below
-</td>
-<td style="text-align:right;">
-5
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:left;">
-Weld strength
-</td>
-<td style="text-align:left;">
-within
-</td>
-<td style="text-align:right;">
-53
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:left;">
-Coating thickness
-</td>
-<td style="text-align:left;">
-below
-</td>
-<td style="text-align:right;">
-1
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:left;">
-Coating thickness
-</td>
-<td style="text-align:left;">
-within
-</td>
-<td style="text-align:right;">
-57
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-5
-</td>
-<td style="text-align:left;">
-Coating thickness
-</td>
-<td style="text-align:left;">
-above
-</td>
-<td style="text-align:right;">
-1
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-5
-</td>
-<td style="text-align:left;">
-Coating thickness
-</td>
-<td style="text-align:left;">
-below
-</td>
-<td style="text-align:right;">
-1
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-5
-</td>
-<td style="text-align:left;">
-Coating thickness
-</td>
-<td style="text-align:left;">
-within
-</td>
-<td style="text-align:right;">
-57
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Diameter </td>
+   <td style="text-align:left;"> above </td>
+   <td style="text-align:right;"> 1 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> Diameter </td>
+   <td style="text-align:left;"> within </td>
+   <td style="text-align:right;"> 138 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Length </td>
+   <td style="text-align:left;"> below </td>
+   <td style="text-align:right;"> 1 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Length </td>
+   <td style="text-align:left;"> within </td>
+   <td style="text-align:right;"> 138 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Weld strength </td>
+   <td style="text-align:left;"> below </td>
+   <td style="text-align:right;"> 5 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Weld strength </td>
+   <td style="text-align:left;"> within </td>
+   <td style="text-align:right;"> 53 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Coating thickness </td>
+   <td style="text-align:left;"> below </td>
+   <td style="text-align:right;"> 1 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Coating thickness </td>
+   <td style="text-align:left;"> within </td>
+   <td style="text-align:right;"> 57 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> Coating thickness </td>
+   <td style="text-align:left;"> above </td>
+   <td style="text-align:right;"> 1 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> Coating thickness </td>
+   <td style="text-align:left;"> below </td>
+   <td style="text-align:right;"> 1 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> Coating thickness </td>
+   <td style="text-align:left;"> within </td>
+   <td style="text-align:right;"> 57 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1876,131 +1465,65 @@ Table&nbsp;4.14: Work Orders, Open First, Then Late, Then the Rest
 <span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>         <span class="cf">END</span>,</span>
 <span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>         due_on, work_order_number;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-work_order_number
-</th>
-<th style="text-align:left;">
-due_on
-</th>
-<th style="text-align:left;">
-completed_on
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> work_order_number </th>
+   <th style="text-align:left;"> due_on </th>
+   <th style="text-align:left;"> completed_on </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-WO-7008
-</td>
-<td style="text-align:left;">
-2026-03-13
-</td>
-<td style="text-align:left;">
-NULL
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WO-7009
-</td>
-<td style="text-align:left;">
-2026-03-16
-</td>
-<td style="text-align:left;">
-NULL
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WO-7010
-</td>
-<td style="text-align:left;">
-2026-03-27
-</td>
-<td style="text-align:left;">
-NULL
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WO-7003
-</td>
-<td style="text-align:left;">
-2026-01-30
-</td>
-<td style="text-align:left;">
-2026-02-02
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WO-7006
-</td>
-<td style="text-align:left;">
-2026-02-20
-</td>
-<td style="text-align:left;">
-2026-02-24
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WO-7002
-</td>
-<td style="text-align:left;">
-2026-01-13
-</td>
-<td style="text-align:left;">
-2026-01-12
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WO-7001
-</td>
-<td style="text-align:left;">
-2026-01-16
-</td>
-<td style="text-align:left;">
-2026-01-15
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WO-7004
-</td>
-<td style="text-align:left;">
-2026-02-06
-</td>
-<td style="text-align:left;">
-2026-02-05
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WO-7005
-</td>
-<td style="text-align:left;">
-2026-02-09
-</td>
-<td style="text-align:left;">
-2026-02-09
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WO-7007
-</td>
-<td style="text-align:left;">
-2026-02-27
-</td>
-<td style="text-align:left;">
-2026-02-26
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> WO-7008 </td>
+   <td style="text-align:left;"> 2026-03-13 </td>
+   <td style="text-align:left;"> NULL </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> WO-7009 </td>
+   <td style="text-align:left;"> 2026-03-16 </td>
+   <td style="text-align:left;"> NULL </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> WO-7010 </td>
+   <td style="text-align:left;"> 2026-03-27 </td>
+   <td style="text-align:left;"> NULL </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> WO-7003 </td>
+   <td style="text-align:left;"> 2026-01-30 </td>
+   <td style="text-align:left;"> 2026-02-02 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> WO-7006 </td>
+   <td style="text-align:left;"> 2026-02-20 </td>
+   <td style="text-align:left;"> 2026-02-24 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> WO-7002 </td>
+   <td style="text-align:left;"> 2026-01-13 </td>
+   <td style="text-align:left;"> 2026-01-12 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> WO-7001 </td>
+   <td style="text-align:left;"> 2026-01-16 </td>
+   <td style="text-align:left;"> 2026-01-15 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> WO-7004 </td>
+   <td style="text-align:left;"> 2026-02-06 </td>
+   <td style="text-align:left;"> 2026-02-05 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> WO-7005 </td>
+   <td style="text-align:left;"> 2026-02-09 </td>
+   <td style="text-align:left;"> 2026-02-09 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> WO-7007 </td>
+   <td style="text-align:left;"> 2026-02-27 </td>
+   <td style="text-align:left;"> 2026-02-26 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -2038,95 +1561,45 @@ Table&nbsp;4.15: Garden Cart Units Ordered by Quarter
 <span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>         <span class="fu">EXTRACT</span>(QUARTER <span class="kw">FROM</span> o.order_date)</span>
 <span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> <span class="dt">year</span>, quarter;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-year
-</th>
-<th style="text-align:right;">
-quarter
-</th>
-<th style="text-align:right;">
-gc_300
-</th>
-<th style="text-align:right;">
-gc_400
-</th>
-<th style="text-align:right;">
-all_carts
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> year </th>
+   <th style="text-align:right;"> quarter </th>
+   <th style="text-align:right;"> gc_300 </th>
+   <th style="text-align:right;"> gc_400 </th>
+   <th style="text-align:right;"> all_carts </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-2026
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-1645
-</td>
-<td style="text-align:right;">
-0
-</td>
-<td style="text-align:right;">
-1645
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2026
-</td>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-728
-</td>
-<td style="text-align:right;">
-200
-</td>
-<td style="text-align:right;">
-928
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2026
-</td>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:right;">
-941
-</td>
-<td style="text-align:right;">
-723
-</td>
-<td style="text-align:right;">
-1664
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2027
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-716
-</td>
-<td style="text-align:right;">
-716
-</td>
-<td style="text-align:right;">
-1432
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 2026 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 1645 </td>
+   <td style="text-align:right;"> 0 </td>
+   <td style="text-align:right;"> 1645 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2026 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 728 </td>
+   <td style="text-align:right;"> 200 </td>
+   <td style="text-align:right;"> 928 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2026 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 941 </td>
+   <td style="text-align:right;"> 723 </td>
+   <td style="text-align:right;"> 1664 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2027 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 716 </td>
+   <td style="text-align:right;"> 716 </td>
+   <td style="text-align:right;"> 1432 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -2161,150 +1634,70 @@ Table&nbsp;4.16: Each Line Beside Its Product’s Average, by a Join
 <span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> l.customer_order_fk <span class="op">&lt;=</span> <span class="dv">4</span></span>
 <span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> l.product_fk, l.customer_order_fk, l.unit_price;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-customer_order_fk
-</th>
-<th style="text-align:right;">
-product_fk
-</th>
-<th style="text-align:right;">
-unit_price
-</th>
-<th style="text-align:right;">
-product_average
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> customer_order_fk </th>
+   <th style="text-align:right;"> product_fk </th>
+   <th style="text-align:right;"> unit_price </th>
+   <th style="text-align:right;"> product_average </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-89.00
-</td>
-<td style="text-align:right;">
-85.50
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-85.00
-</td>
-<td style="text-align:right;">
-85.50
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-79.00
-</td>
-<td style="text-align:right;">
-85.50
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-89.00
-</td>
-<td style="text-align:right;">
-85.50
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-139.00
-</td>
-<td style="text-align:right;">
-137.00
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-135.00
-</td>
-<td style="text-align:right;">
-137.00
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-119.00
-</td>
-<td style="text-align:right;">
-117.67
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-115.00
-</td>
-<td style="text-align:right;">
-117.67
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-119.00
-</td>
-<td style="text-align:right;">
-117.67
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 89.00 </td>
+   <td style="text-align:right;"> 85.50 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 85.00 </td>
+   <td style="text-align:right;"> 85.50 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 79.00 </td>
+   <td style="text-align:right;"> 85.50 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 89.00 </td>
+   <td style="text-align:right;"> 85.50 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 139.00 </td>
+   <td style="text-align:right;"> 137.00 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 135.00 </td>
+   <td style="text-align:right;"> 137.00 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 119.00 </td>
+   <td style="text-align:right;"> 117.67 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 115.00 </td>
+   <td style="text-align:right;"> 117.67 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 119.00 </td>
+   <td style="text-align:right;"> 117.67 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -2396,150 +1789,70 @@ Table&nbsp;4.18: The Same Result, by a Window Function
 <span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> customer_order_fk <span class="op">&lt;=</span> <span class="dv">4</span></span>
 <span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> product_fk, customer_order_fk, unit_price;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-customer_order_fk
-</th>
-<th style="text-align:right;">
-product_fk
-</th>
-<th style="text-align:right;">
-unit_price
-</th>
-<th style="text-align:right;">
-product_average
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> customer_order_fk </th>
+   <th style="text-align:right;"> product_fk </th>
+   <th style="text-align:right;"> unit_price </th>
+   <th style="text-align:right;"> product_average </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-89.00
-</td>
-<td style="text-align:right;">
-85.50
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-85.00
-</td>
-<td style="text-align:right;">
-85.50
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-79.00
-</td>
-<td style="text-align:right;">
-85.50
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-89.00
-</td>
-<td style="text-align:right;">
-85.50
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-139.00
-</td>
-<td style="text-align:right;">
-137.00
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-135.00
-</td>
-<td style="text-align:right;">
-137.00
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-119.00
-</td>
-<td style="text-align:right;">
-117.67
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-115.00
-</td>
-<td style="text-align:right;">
-117.67
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-119.00
-</td>
-<td style="text-align:right;">
-117.67
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 89.00 </td>
+   <td style="text-align:right;"> 85.50 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 85.00 </td>
+   <td style="text-align:right;"> 85.50 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 79.00 </td>
+   <td style="text-align:right;"> 85.50 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 89.00 </td>
+   <td style="text-align:right;"> 85.50 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 139.00 </td>
+   <td style="text-align:right;"> 137.00 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 135.00 </td>
+   <td style="text-align:right;"> 137.00 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 119.00 </td>
+   <td style="text-align:right;"> 117.67 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 115.00 </td>
+   <td style="text-align:right;"> 117.67 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 119.00 </td>
+   <td style="text-align:right;"> 117.67 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -2695,163 +2008,73 @@ Table&nbsp;4.20: Running Totals of HT-100 Units Ordered
 <span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> l.product_fk <span class="op">=</span> <span class="dv">1</span></span>
 <span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> o.order_date, l.order_line_pk;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-order_line_pk
-</th>
-<th style="text-align:left;">
-order_date
-</th>
-<th style="text-align:right;">
-quantity
-</th>
-<th style="text-align:right;">
-by_date
-</th>
-<th style="text-align:right;">
-by_line
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> order_line_pk </th>
+   <th style="text-align:left;"> order_date </th>
+   <th style="text-align:right;"> quantity </th>
+   <th style="text-align:right;"> by_date </th>
+   <th style="text-align:right;"> by_line </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:left;">
-2026-01-05
-</td>
-<td style="text-align:right;">
-10
-</td>
-<td style="text-align:right;">
-10
-</td>
-<td style="text-align:right;">
-10
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:left;">
-2026-01-12
-</td>
-<td style="text-align:right;">
-12
-</td>
-<td style="text-align:right;">
-22
-</td>
-<td style="text-align:right;">
-22
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-7
-</td>
-<td style="text-align:left;">
-2026-01-15
-</td>
-<td style="text-align:right;">
-20
-</td>
-<td style="text-align:right;">
-52
-</td>
-<td style="text-align:right;">
-42
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-9
-</td>
-<td style="text-align:left;">
-2026-01-15
-</td>
-<td style="text-align:right;">
-10
-</td>
-<td style="text-align:right;">
-52
-</td>
-<td style="text-align:right;">
-52
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-11
-</td>
-<td style="text-align:left;">
-2026-01-28
-</td>
-<td style="text-align:right;">
-25
-</td>
-<td style="text-align:right;">
-77
-</td>
-<td style="text-align:right;">
-77
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-14
-</td>
-<td style="text-align:left;">
-2026-02-03
-</td>
-<td style="text-align:right;">
-8
-</td>
-<td style="text-align:right;">
-85
-</td>
-<td style="text-align:right;">
-85
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-16
-</td>
-<td style="text-align:left;">
-2026-02-18
-</td>
-<td style="text-align:right;">
-15
-</td>
-<td style="text-align:right;">
-100
-</td>
-<td style="text-align:right;">
-100
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-19
-</td>
-<td style="text-align:left;">
-2026-03-04
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-130
-</td>
-<td style="text-align:right;">
-130
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> 2026-01-05 </td>
+   <td style="text-align:right;"> 10 </td>
+   <td style="text-align:right;"> 10 </td>
+   <td style="text-align:right;"> 10 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> 2026-01-12 </td>
+   <td style="text-align:right;"> 12 </td>
+   <td style="text-align:right;"> 22 </td>
+   <td style="text-align:right;"> 22 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 7 </td>
+   <td style="text-align:left;"> 2026-01-15 </td>
+   <td style="text-align:right;"> 20 </td>
+   <td style="text-align:right;"> 52 </td>
+   <td style="text-align:right;"> 42 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 9 </td>
+   <td style="text-align:left;"> 2026-01-15 </td>
+   <td style="text-align:right;"> 10 </td>
+   <td style="text-align:right;"> 52 </td>
+   <td style="text-align:right;"> 52 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 11 </td>
+   <td style="text-align:left;"> 2026-01-28 </td>
+   <td style="text-align:right;"> 25 </td>
+   <td style="text-align:right;"> 77 </td>
+   <td style="text-align:right;"> 77 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 14 </td>
+   <td style="text-align:left;"> 2026-02-03 </td>
+   <td style="text-align:right;"> 8 </td>
+   <td style="text-align:right;"> 85 </td>
+   <td style="text-align:right;"> 85 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 16 </td>
+   <td style="text-align:left;"> 2026-02-18 </td>
+   <td style="text-align:right;"> 15 </td>
+   <td style="text-align:right;"> 100 </td>
+   <td style="text-align:right;"> 100 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 19 </td>
+   <td style="text-align:left;"> 2026-03-04 </td>
+   <td style="text-align:right;"> 30 </td>
+   <td style="text-align:right;"> 130 </td>
+   <td style="text-align:right;"> 130 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -2883,98 +2106,50 @@ Table&nbsp;4.21: A Five-Inspection Moving Average of the Axle Diameter
 <span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> i.inspected_at <span class="op">&lt;</span> <span class="dt">DATE</span> <span class="st">'2026-06-17'</span></span>
 <span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> i.inspected_at;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-inspected_on
-</th>
-<th style="text-align:right;">
-measured_value
-</th>
-<th style="text-align:right;">
-moving_average
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> inspected_on </th>
+   <th style="text-align:right;"> measured_value </th>
+   <th style="text-align:right;"> moving_average </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-2026-06-08
-</td>
-<td style="text-align:right;">
-0.6267
-</td>
-<td style="text-align:right;">
-0.6267
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-06-09
-</td>
-<td style="text-align:right;">
-0.6268
-</td>
-<td style="text-align:right;">
-0.6268
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-06-10
-</td>
-<td style="text-align:right;">
-0.6273
-</td>
-<td style="text-align:right;">
-0.6269
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-06-11
-</td>
-<td style="text-align:right;">
-0.6264
-</td>
-<td style="text-align:right;">
-0.6268
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-06-12
-</td>
-<td style="text-align:right;">
-0.6240
-</td>
-<td style="text-align:right;">
-0.6262
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-06-15
-</td>
-<td style="text-align:right;">
-0.6240
-</td>
-<td style="text-align:right;">
-0.6257
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-06-16
-</td>
-<td style="text-align:right;">
-0.6252
-</td>
-<td style="text-align:right;">
-0.6254
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-08 </td>
+   <td style="text-align:right;"> 0.6267 </td>
+   <td style="text-align:right;"> 0.6267 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-09 </td>
+   <td style="text-align:right;"> 0.6268 </td>
+   <td style="text-align:right;"> 0.6268 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-10 </td>
+   <td style="text-align:right;"> 0.6273 </td>
+   <td style="text-align:right;"> 0.6269 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-11 </td>
+   <td style="text-align:right;"> 0.6264 </td>
+   <td style="text-align:right;"> 0.6268 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-12 </td>
+   <td style="text-align:right;"> 0.6240 </td>
+   <td style="text-align:right;"> 0.6262 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-15 </td>
+   <td style="text-align:right;"> 0.6240 </td>
+   <td style="text-align:right;"> 0.6257 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-16 </td>
+   <td style="text-align:right;"> 0.6252 </td>
+   <td style="text-align:right;"> 0.6254 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -3030,190 +2205,82 @@ Table&nbsp;4.22: The First and Last Quantities of the HT-100’s Lines
 <span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> l.product_fk <span class="op">=</span> <span class="dv">1</span></span>
 <span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> o.order_date, l.order_line_pk;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-order_line_pk
-</th>
-<th style="text-align:left;">
-order_date
-</th>
-<th style="text-align:right;">
-quantity
-</th>
-<th style="text-align:right;">
-first_qty
-</th>
-<th style="text-align:right;">
-last_default
-</th>
-<th style="text-align:right;">
-last_whole
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> order_line_pk </th>
+   <th style="text-align:left;"> order_date </th>
+   <th style="text-align:right;"> quantity </th>
+   <th style="text-align:right;"> first_qty </th>
+   <th style="text-align:right;"> last_default </th>
+   <th style="text-align:right;"> last_whole </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:left;">
-2026-01-05
-</td>
-<td style="text-align:right;">
-10
-</td>
-<td style="text-align:right;">
-10
-</td>
-<td style="text-align:right;">
-10
-</td>
-<td style="text-align:right;">
-30
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:left;">
-2026-01-12
-</td>
-<td style="text-align:right;">
-12
-</td>
-<td style="text-align:right;">
-10
-</td>
-<td style="text-align:right;">
-12
-</td>
-<td style="text-align:right;">
-30
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-7
-</td>
-<td style="text-align:left;">
-2026-01-15
-</td>
-<td style="text-align:right;">
-20
-</td>
-<td style="text-align:right;">
-10
-</td>
-<td style="text-align:right;">
-20
-</td>
-<td style="text-align:right;">
-30
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-9
-</td>
-<td style="text-align:left;">
-2026-01-15
-</td>
-<td style="text-align:right;">
-10
-</td>
-<td style="text-align:right;">
-10
-</td>
-<td style="text-align:right;">
-10
-</td>
-<td style="text-align:right;">
-30
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-11
-</td>
-<td style="text-align:left;">
-2026-01-28
-</td>
-<td style="text-align:right;">
-25
-</td>
-<td style="text-align:right;">
-10
-</td>
-<td style="text-align:right;">
-25
-</td>
-<td style="text-align:right;">
-30
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-14
-</td>
-<td style="text-align:left;">
-2026-02-03
-</td>
-<td style="text-align:right;">
-8
-</td>
-<td style="text-align:right;">
-10
-</td>
-<td style="text-align:right;">
-8
-</td>
-<td style="text-align:right;">
-30
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-16
-</td>
-<td style="text-align:left;">
-2026-02-18
-</td>
-<td style="text-align:right;">
-15
-</td>
-<td style="text-align:right;">
-10
-</td>
-<td style="text-align:right;">
-15
-</td>
-<td style="text-align:right;">
-30
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-19
-</td>
-<td style="text-align:left;">
-2026-03-04
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-10
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-30
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> 2026-01-05 </td>
+   <td style="text-align:right;"> 10 </td>
+   <td style="text-align:right;"> 10 </td>
+   <td style="text-align:right;"> 10 </td>
+   <td style="text-align:right;"> 30 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> 2026-01-12 </td>
+   <td style="text-align:right;"> 12 </td>
+   <td style="text-align:right;"> 10 </td>
+   <td style="text-align:right;"> 12 </td>
+   <td style="text-align:right;"> 30 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 7 </td>
+   <td style="text-align:left;"> 2026-01-15 </td>
+   <td style="text-align:right;"> 20 </td>
+   <td style="text-align:right;"> 10 </td>
+   <td style="text-align:right;"> 20 </td>
+   <td style="text-align:right;"> 30 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 9 </td>
+   <td style="text-align:left;"> 2026-01-15 </td>
+   <td style="text-align:right;"> 10 </td>
+   <td style="text-align:right;"> 10 </td>
+   <td style="text-align:right;"> 10 </td>
+   <td style="text-align:right;"> 30 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 11 </td>
+   <td style="text-align:left;"> 2026-01-28 </td>
+   <td style="text-align:right;"> 25 </td>
+   <td style="text-align:right;"> 10 </td>
+   <td style="text-align:right;"> 25 </td>
+   <td style="text-align:right;"> 30 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 14 </td>
+   <td style="text-align:left;"> 2026-02-03 </td>
+   <td style="text-align:right;"> 8 </td>
+   <td style="text-align:right;"> 10 </td>
+   <td style="text-align:right;"> 8 </td>
+   <td style="text-align:right;"> 30 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 16 </td>
+   <td style="text-align:left;"> 2026-02-18 </td>
+   <td style="text-align:right;"> 15 </td>
+   <td style="text-align:right;"> 10 </td>
+   <td style="text-align:right;"> 15 </td>
+   <td style="text-align:right;"> 30 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 19 </td>
+   <td style="text-align:left;"> 2026-03-04 </td>
+   <td style="text-align:right;"> 30 </td>
+   <td style="text-align:right;"> 10 </td>
+   <td style="text-align:right;"> 30 </td>
+   <td style="text-align:right;"> 30 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -3256,430 +2323,190 @@ Table&nbsp;4.23: Customers Ranked by Orders in the Year
 <span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> c.customer_number</span>
 <span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> rank_skipping, c.customer_number;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result book-result-tall">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-customer_number
-</th>
-<th style="text-align:right;">
-orders
-</th>
-<th style="text-align:right;">
-rank_skipping
-</th>
-<th style="text-align:right;">
-rank_dense
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> customer_number </th>
+   <th style="text-align:right;"> orders </th>
+   <th style="text-align:right;"> rank_skipping </th>
+   <th style="text-align:right;"> rank_dense </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-C-1014
-</td>
-<td style="text-align:right;">
-45
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-1
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1023
-</td>
-<td style="text-align:right;">
-45
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-1
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1003
-</td>
-<td style="text-align:right;">
-44
-</td>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-2
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1006
-</td>
-<td style="text-align:right;">
-43
-</td>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:right;">
-3
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1001
-</td>
-<td style="text-align:right;">
-42
-</td>
-<td style="text-align:right;">
-5
-</td>
-<td style="text-align:right;">
-4
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1011
-</td>
-<td style="text-align:right;">
-28
-</td>
-<td style="text-align:right;">
-6
-</td>
-<td style="text-align:right;">
-5
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1002
-</td>
-<td style="text-align:right;">
-27
-</td>
-<td style="text-align:right;">
-7
-</td>
-<td style="text-align:right;">
-6
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1013
-</td>
-<td style="text-align:right;">
-27
-</td>
-<td style="text-align:right;">
-7
-</td>
-<td style="text-align:right;">
-6
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1026
-</td>
-<td style="text-align:right;">
-26
-</td>
-<td style="text-align:right;">
-9
-</td>
-<td style="text-align:right;">
-7
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1017
-</td>
-<td style="text-align:right;">
-25
-</td>
-<td style="text-align:right;">
-10
-</td>
-<td style="text-align:right;">
-8
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1020
-</td>
-<td style="text-align:right;">
-25
-</td>
-<td style="text-align:right;">
-10
-</td>
-<td style="text-align:right;">
-8
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1029
-</td>
-<td style="text-align:right;">
-24
-</td>
-<td style="text-align:right;">
-12
-</td>
-<td style="text-align:right;">
-9
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1005
-</td>
-<td style="text-align:right;">
-23
-</td>
-<td style="text-align:right;">
-13
-</td>
-<td style="text-align:right;">
-10
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1009
-</td>
-<td style="text-align:right;">
-22
-</td>
-<td style="text-align:right;">
-14
-</td>
-<td style="text-align:right;">
-11
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1007
-</td>
-<td style="text-align:right;">
-21
-</td>
-<td style="text-align:right;">
-15
-</td>
-<td style="text-align:right;">
-12
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1022
-</td>
-<td style="text-align:right;">
-18
-</td>
-<td style="text-align:right;">
-16
-</td>
-<td style="text-align:right;">
-13
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1025
-</td>
-<td style="text-align:right;">
-16
-</td>
-<td style="text-align:right;">
-17
-</td>
-<td style="text-align:right;">
-14
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1004
-</td>
-<td style="text-align:right;">
-15
-</td>
-<td style="text-align:right;">
-18
-</td>
-<td style="text-align:right;">
-15
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1028
-</td>
-<td style="text-align:right;">
-12
-</td>
-<td style="text-align:right;">
-19
-</td>
-<td style="text-align:right;">
-16
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1010
-</td>
-<td style="text-align:right;">
-11
-</td>
-<td style="text-align:right;">
-20
-</td>
-<td style="text-align:right;">
-17
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1015
-</td>
-<td style="text-align:right;">
-10
-</td>
-<td style="text-align:right;">
-21
-</td>
-<td style="text-align:right;">
-18
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1030
-</td>
-<td style="text-align:right;">
-9
-</td>
-<td style="text-align:right;">
-22
-</td>
-<td style="text-align:right;">
-19
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1016
-</td>
-<td style="text-align:right;">
-8
-</td>
-<td style="text-align:right;">
-23
-</td>
-<td style="text-align:right;">
-20
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1019
-</td>
-<td style="text-align:right;">
-8
-</td>
-<td style="text-align:right;">
-23
-</td>
-<td style="text-align:right;">
-20
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1027
-</td>
-<td style="text-align:right;">
-8
-</td>
-<td style="text-align:right;">
-23
-</td>
-<td style="text-align:right;">
-20
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1012
-</td>
-<td style="text-align:right;">
-6
-</td>
-<td style="text-align:right;">
-26
-</td>
-<td style="text-align:right;">
-21
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1018
-</td>
-<td style="text-align:right;">
-6
-</td>
-<td style="text-align:right;">
-26
-</td>
-<td style="text-align:right;">
-21
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1024
-</td>
-<td style="text-align:right;">
-6
-</td>
-<td style="text-align:right;">
-26
-</td>
-<td style="text-align:right;">
-21
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1021
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-29
-</td>
-<td style="text-align:right;">
-22
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> C-1014 </td>
+   <td style="text-align:right;"> 45 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 1 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1023 </td>
+   <td style="text-align:right;"> 45 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 1 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1003 </td>
+   <td style="text-align:right;"> 44 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 2 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1006 </td>
+   <td style="text-align:right;"> 43 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 3 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1001 </td>
+   <td style="text-align:right;"> 42 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 4 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1011 </td>
+   <td style="text-align:right;"> 28 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 5 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1002 </td>
+   <td style="text-align:right;"> 27 </td>
+   <td style="text-align:right;"> 7 </td>
+   <td style="text-align:right;"> 6 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1013 </td>
+   <td style="text-align:right;"> 27 </td>
+   <td style="text-align:right;"> 7 </td>
+   <td style="text-align:right;"> 6 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1026 </td>
+   <td style="text-align:right;"> 26 </td>
+   <td style="text-align:right;"> 9 </td>
+   <td style="text-align:right;"> 7 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1017 </td>
+   <td style="text-align:right;"> 25 </td>
+   <td style="text-align:right;"> 10 </td>
+   <td style="text-align:right;"> 8 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1020 </td>
+   <td style="text-align:right;"> 25 </td>
+   <td style="text-align:right;"> 10 </td>
+   <td style="text-align:right;"> 8 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1029 </td>
+   <td style="text-align:right;"> 24 </td>
+   <td style="text-align:right;"> 12 </td>
+   <td style="text-align:right;"> 9 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1005 </td>
+   <td style="text-align:right;"> 23 </td>
+   <td style="text-align:right;"> 13 </td>
+   <td style="text-align:right;"> 10 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1009 </td>
+   <td style="text-align:right;"> 22 </td>
+   <td style="text-align:right;"> 14 </td>
+   <td style="text-align:right;"> 11 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1007 </td>
+   <td style="text-align:right;"> 21 </td>
+   <td style="text-align:right;"> 15 </td>
+   <td style="text-align:right;"> 12 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1022 </td>
+   <td style="text-align:right;"> 18 </td>
+   <td style="text-align:right;"> 16 </td>
+   <td style="text-align:right;"> 13 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1025 </td>
+   <td style="text-align:right;"> 16 </td>
+   <td style="text-align:right;"> 17 </td>
+   <td style="text-align:right;"> 14 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1004 </td>
+   <td style="text-align:right;"> 15 </td>
+   <td style="text-align:right;"> 18 </td>
+   <td style="text-align:right;"> 15 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1028 </td>
+   <td style="text-align:right;"> 12 </td>
+   <td style="text-align:right;"> 19 </td>
+   <td style="text-align:right;"> 16 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1010 </td>
+   <td style="text-align:right;"> 11 </td>
+   <td style="text-align:right;"> 20 </td>
+   <td style="text-align:right;"> 17 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1015 </td>
+   <td style="text-align:right;"> 10 </td>
+   <td style="text-align:right;"> 21 </td>
+   <td style="text-align:right;"> 18 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1030 </td>
+   <td style="text-align:right;"> 9 </td>
+   <td style="text-align:right;"> 22 </td>
+   <td style="text-align:right;"> 19 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1016 </td>
+   <td style="text-align:right;"> 8 </td>
+   <td style="text-align:right;"> 23 </td>
+   <td style="text-align:right;"> 20 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1019 </td>
+   <td style="text-align:right;"> 8 </td>
+   <td style="text-align:right;"> 23 </td>
+   <td style="text-align:right;"> 20 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1027 </td>
+   <td style="text-align:right;"> 8 </td>
+   <td style="text-align:right;"> 23 </td>
+   <td style="text-align:right;"> 20 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1012 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 26 </td>
+   <td style="text-align:right;"> 21 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1018 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 26 </td>
+   <td style="text-align:right;"> 21 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1024 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 26 </td>
+   <td style="text-align:right;"> 21 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1021 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 29 </td>
+   <td style="text-align:right;"> 22 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -3718,94 +2545,46 @@ Table&nbsp;4.24: The Top Five Ranks of Customers by Orders
 <span id="cb24-17"><a href="#cb24-17" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> rank_skipping <span class="op">&lt;=</span> <span class="dv">5</span></span>
 <span id="cb24-18"><a href="#cb24-18" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> rank_skipping, customer_number;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-customer_number
-</th>
-<th style="text-align:right;">
-orders
-</th>
-<th style="text-align:right;">
-rank_skipping
-</th>
-<th style="text-align:right;">
-rank_dense
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> customer_number </th>
+   <th style="text-align:right;"> orders </th>
+   <th style="text-align:right;"> rank_skipping </th>
+   <th style="text-align:right;"> rank_dense </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-C-1014
-</td>
-<td style="text-align:right;">
-45
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-1
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1023
-</td>
-<td style="text-align:right;">
-45
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-1
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1003
-</td>
-<td style="text-align:right;">
-44
-</td>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-2
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1006
-</td>
-<td style="text-align:right;">
-43
-</td>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:right;">
-3
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1001
-</td>
-<td style="text-align:right;">
-42
-</td>
-<td style="text-align:right;">
-5
-</td>
-<td style="text-align:right;">
-4
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> C-1014 </td>
+   <td style="text-align:right;"> 45 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 1 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1023 </td>
+   <td style="text-align:right;"> 45 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 1 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1003 </td>
+   <td style="text-align:right;"> 44 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 2 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1006 </td>
+   <td style="text-align:right;"> 43 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 3 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1001 </td>
+   <td style="text-align:right;"> 42 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 4 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -3838,122 +2617,58 @@ Table&nbsp;4.25: The Axle Diameter from June 8 to 16, with Its Changes
 <span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> i.inspected_at <span class="op">&lt;</span> <span class="dt">DATE</span> <span class="st">'2026-06-17'</span></span>
 <span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> i.inspected_at;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-inspected_on
-</th>
-<th style="text-align:right;">
-measured_value
-</th>
-<th style="text-align:right;">
-previous_value
-</th>
-<th style="text-align:right;">
-change
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> inspected_on </th>
+   <th style="text-align:right;"> measured_value </th>
+   <th style="text-align:right;"> previous_value </th>
+   <th style="text-align:right;"> change </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-2026-06-08
-</td>
-<td style="text-align:right;">
-0.6267
-</td>
-<td style="text-align:right;">
-NULL
-</td>
-<td style="text-align:right;">
-NULL
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-06-09
-</td>
-<td style="text-align:right;">
-0.6268
-</td>
-<td style="text-align:right;">
-0.6267
-</td>
-<td style="text-align:right;">
-0.0001
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-06-10
-</td>
-<td style="text-align:right;">
-0.6273
-</td>
-<td style="text-align:right;">
-0.6268
-</td>
-<td style="text-align:right;">
-0.0005
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-06-11
-</td>
-<td style="text-align:right;">
-0.6264
-</td>
-<td style="text-align:right;">
-0.6273
-</td>
-<td style="text-align:right;">
--0.0009
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-06-12
-</td>
-<td style="text-align:right;">
-0.6240
-</td>
-<td style="text-align:right;">
-0.6264
-</td>
-<td style="text-align:right;">
--0.0024
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-06-15
-</td>
-<td style="text-align:right;">
-0.6240
-</td>
-<td style="text-align:right;">
-0.6240
-</td>
-<td style="text-align:right;">
-0.0000
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-06-16
-</td>
-<td style="text-align:right;">
-0.6252
-</td>
-<td style="text-align:right;">
-0.6240
-</td>
-<td style="text-align:right;">
-0.0012
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-08 </td>
+   <td style="text-align:right;"> 0.6267 </td>
+   <td style="text-align:right;"> NULL </td>
+   <td style="text-align:right;"> NULL </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-09 </td>
+   <td style="text-align:right;"> 0.6268 </td>
+   <td style="text-align:right;"> 0.6267 </td>
+   <td style="text-align:right;"> 0.0001 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-10 </td>
+   <td style="text-align:right;"> 0.6273 </td>
+   <td style="text-align:right;"> 0.6268 </td>
+   <td style="text-align:right;"> 0.0005 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-11 </td>
+   <td style="text-align:right;"> 0.6264 </td>
+   <td style="text-align:right;"> 0.6273 </td>
+   <td style="text-align:right;"> -0.0009 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-12 </td>
+   <td style="text-align:right;"> 0.6240 </td>
+   <td style="text-align:right;"> 0.6264 </td>
+   <td style="text-align:right;"> -0.0024 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-15 </td>
+   <td style="text-align:right;"> 0.6240 </td>
+   <td style="text-align:right;"> 0.6240 </td>
+   <td style="text-align:right;"> 0.0000 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-16 </td>
+   <td style="text-align:right;"> 0.6252 </td>
+   <td style="text-align:right;"> 0.6240 </td>
+   <td style="text-align:right;"> 0.0012 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -3983,87 +2698,45 @@ Table&nbsp;4.26: Drops in the Axle Diameter
 <span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> <span class="kw">change</span> <span class="op">&lt;</span> <span class="op">-</span><span class="fl">0.002</span></span>
 <span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> inspected_at;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-inspected_at
-</th>
-<th style="text-align:right;">
-measured_value
-</th>
-<th style="text-align:right;">
-change
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> inspected_at </th>
+   <th style="text-align:right;"> measured_value </th>
+   <th style="text-align:right;"> change </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-2026-04-01 08:00:00
-</td>
-<td style="text-align:right;">
-0.6239
-</td>
-<td style="text-align:right;">
--0.0065
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-05-07 08:00:00
-</td>
-<td style="text-align:right;">
-0.6248
-</td>
-<td style="text-align:right;">
--0.0026
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-06-12 08:00:00
-</td>
-<td style="text-align:right;">
-0.6240
-</td>
-<td style="text-align:right;">
--0.0024
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-07-20 08:00:00
-</td>
-<td style="text-align:right;">
-0.6232
-</td>
-<td style="text-align:right;">
--0.0031
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-08-25 08:00:00
-</td>
-<td style="text-align:right;">
-0.6241
-</td>
-<td style="text-align:right;">
--0.0034
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-09-30 08:00:00
-</td>
-<td style="text-align:right;">
-0.6234
-</td>
-<td style="text-align:right;">
--0.0040
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> 2026-04-01 08:00:00 </td>
+   <td style="text-align:right;"> 0.6239 </td>
+   <td style="text-align:right;"> -0.0065 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-05-07 08:00:00 </td>
+   <td style="text-align:right;"> 0.6248 </td>
+   <td style="text-align:right;"> -0.0026 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-12 08:00:00 </td>
+   <td style="text-align:right;"> 0.6240 </td>
+   <td style="text-align:right;"> -0.0024 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-07-20 08:00:00 </td>
+   <td style="text-align:right;"> 0.6232 </td>
+   <td style="text-align:right;"> -0.0031 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-08-25 08:00:00 </td>
+   <td style="text-align:right;"> 0.6241 </td>
+   <td style="text-align:right;"> -0.0034 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-09-30 08:00:00 </td>
+   <td style="text-align:right;"> 0.6234 </td>
+   <td style="text-align:right;"> -0.0040 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -4097,263 +2770,125 @@ Table&nbsp;4.27: The Axle Diameter in June 2026, with a Moving Average
 <span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> inspected_at <span class="op">&lt;</span> <span class="dt">DATE</span> <span class="st">'2026-07-01'</span></span>
 <span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> inspected_at;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result book-result-tall">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-inspected_on
-</th>
-<th style="text-align:right;">
-measured_value
-</th>
-<th style="text-align:right;">
-moving_average
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> inspected_on </th>
+   <th style="text-align:right;"> measured_value </th>
+   <th style="text-align:right;"> moving_average </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-2026-06-01
-</td>
-<td style="text-align:right;">
-0.6254
-</td>
-<td style="text-align:right;">
-0.6255
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-06-02
-</td>
-<td style="text-align:right;">
-0.6267
-</td>
-<td style="text-align:right;">
-0.6258
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-06-03
-</td>
-<td style="text-align:right;">
-0.6262
-</td>
-<td style="text-align:right;">
-0.6260
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-06-04
-</td>
-<td style="text-align:right;">
-0.6264
-</td>
-<td style="text-align:right;">
-0.6260
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-06-05
-</td>
-<td style="text-align:right;">
-0.6267
-</td>
-<td style="text-align:right;">
-0.6263
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-06-08
-</td>
-<td style="text-align:right;">
-0.6267
-</td>
-<td style="text-align:right;">
-0.6265
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-06-09
-</td>
-<td style="text-align:right;">
-0.6268
-</td>
-<td style="text-align:right;">
-0.6266
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-06-10
-</td>
-<td style="text-align:right;">
-0.6273
-</td>
-<td style="text-align:right;">
-0.6268
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-06-11
-</td>
-<td style="text-align:right;">
-0.6264
-</td>
-<td style="text-align:right;">
-0.6268
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-06-12
-</td>
-<td style="text-align:right;">
-0.6240
-</td>
-<td style="text-align:right;">
-0.6262
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-06-15
-</td>
-<td style="text-align:right;">
-0.6240
-</td>
-<td style="text-align:right;">
-0.6257
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-06-16
-</td>
-<td style="text-align:right;">
-0.6252
-</td>
-<td style="text-align:right;">
-0.6254
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-06-17
-</td>
-<td style="text-align:right;">
-0.6245
-</td>
-<td style="text-align:right;">
-0.6248
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-06-18
-</td>
-<td style="text-align:right;">
-0.6243
-</td>
-<td style="text-align:right;">
-0.6244
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-06-19
-</td>
-<td style="text-align:right;">
-0.6251
-</td>
-<td style="text-align:right;">
-0.6246
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-06-22
-</td>
-<td style="text-align:right;">
-0.6249
-</td>
-<td style="text-align:right;">
-0.6248
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-06-23
-</td>
-<td style="text-align:right;">
-0.6249
-</td>
-<td style="text-align:right;">
-0.6247
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-06-24
-</td>
-<td style="text-align:right;">
-0.6255
-</td>
-<td style="text-align:right;">
-0.6249
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-06-25
-</td>
-<td style="text-align:right;">
-0.6252
-</td>
-<td style="text-align:right;">
-0.6251
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-06-26
-</td>
-<td style="text-align:right;">
-0.6253
-</td>
-<td style="text-align:right;">
-0.6252
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-06-29
-</td>
-<td style="text-align:right;">
-0.6258
-</td>
-<td style="text-align:right;">
-0.6253
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-2026-06-30
-</td>
-<td style="text-align:right;">
-0.6250
-</td>
-<td style="text-align:right;">
-0.6254
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-01 </td>
+   <td style="text-align:right;"> 0.6254 </td>
+   <td style="text-align:right;"> 0.6255 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-02 </td>
+   <td style="text-align:right;"> 0.6267 </td>
+   <td style="text-align:right;"> 0.6258 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-03 </td>
+   <td style="text-align:right;"> 0.6262 </td>
+   <td style="text-align:right;"> 0.6260 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-04 </td>
+   <td style="text-align:right;"> 0.6264 </td>
+   <td style="text-align:right;"> 0.6260 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-05 </td>
+   <td style="text-align:right;"> 0.6267 </td>
+   <td style="text-align:right;"> 0.6263 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-08 </td>
+   <td style="text-align:right;"> 0.6267 </td>
+   <td style="text-align:right;"> 0.6265 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-09 </td>
+   <td style="text-align:right;"> 0.6268 </td>
+   <td style="text-align:right;"> 0.6266 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-10 </td>
+   <td style="text-align:right;"> 0.6273 </td>
+   <td style="text-align:right;"> 0.6268 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-11 </td>
+   <td style="text-align:right;"> 0.6264 </td>
+   <td style="text-align:right;"> 0.6268 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-12 </td>
+   <td style="text-align:right;"> 0.6240 </td>
+   <td style="text-align:right;"> 0.6262 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-15 </td>
+   <td style="text-align:right;"> 0.6240 </td>
+   <td style="text-align:right;"> 0.6257 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-16 </td>
+   <td style="text-align:right;"> 0.6252 </td>
+   <td style="text-align:right;"> 0.6254 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-17 </td>
+   <td style="text-align:right;"> 0.6245 </td>
+   <td style="text-align:right;"> 0.6248 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-18 </td>
+   <td style="text-align:right;"> 0.6243 </td>
+   <td style="text-align:right;"> 0.6244 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-19 </td>
+   <td style="text-align:right;"> 0.6251 </td>
+   <td style="text-align:right;"> 0.6246 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-22 </td>
+   <td style="text-align:right;"> 0.6249 </td>
+   <td style="text-align:right;"> 0.6248 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-23 </td>
+   <td style="text-align:right;"> 0.6249 </td>
+   <td style="text-align:right;"> 0.6247 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-24 </td>
+   <td style="text-align:right;"> 0.6255 </td>
+   <td style="text-align:right;"> 0.6249 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-25 </td>
+   <td style="text-align:right;"> 0.6252 </td>
+   <td style="text-align:right;"> 0.6251 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-26 </td>
+   <td style="text-align:right;"> 0.6253 </td>
+   <td style="text-align:right;"> 0.6252 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-29 </td>
+   <td style="text-align:right;"> 0.6258 </td>
+   <td style="text-align:right;"> 0.6253 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> 2026-06-30 </td>
+   <td style="text-align:right;"> 0.6250 </td>
+   <td style="text-align:right;"> 0.6254 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -4466,178 +3001,82 @@ Table&nbsp;4.29: Everything That Goes into One HT-100
 <span id="cb28-17"><a href="#cb28-17" aria-hidden="true" tabindex="-1"></a>  <span class="kw">ON</span> p.part_pk <span class="op">=</span> e.part_fk</span>
 <span id="cb28-18"><a href="#cb28-18" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> e.<span class="fu">depth</span>, p.part_number;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-depth
-</th>
-<th style="text-align:left;">
-part_number
-</th>
-<th style="text-align:left;">
-description
-</th>
-<th style="text-align:right;">
-quantity
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> depth </th>
+   <th style="text-align:left;"> part_number </th>
+   <th style="text-align:left;"> description </th>
+   <th style="text-align:right;"> quantity </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-0
-</td>
-<td style="text-align:left;">
-HT-100
-</td>
-<td style="text-align:left;">
-Two-wheel hand truck
-</td>
-<td style="text-align:right;">
-1.000
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:left;">
-FR-110
-</td>
-<td style="text-align:left;">
-Hand truck frame
-</td>
-<td style="text-align:right;">
-1.000
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:left;">
-GR-01
-</td>
-<td style="text-align:left;">
-Handle grip
-</td>
-<td style="text-align:right;">
-2.000
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:left;">
-HW-01
-</td>
-<td style="text-align:left;">
-Hardware kit
-</td>
-<td style="text-align:right;">
-1.000
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:left;">
-WA-10
-</td>
-<td style="text-align:left;">
-Wheel assembly, 10 in
-</td>
-<td style="text-align:right;">
-2.000
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:left;">
-AX-10
-</td>
-<td style="text-align:left;">
-Axle, 5/8 in
-</td>
-<td style="text-align:right;">
-2.000
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:left;">
-BR-10
-</td>
-<td style="text-align:left;">
-Ball bearing
-</td>
-<td style="text-align:right;">
-4.000
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:left;">
-RM-10
-</td>
-<td style="text-align:left;">
-Steel rim, 10 in
-</td>
-<td style="text-align:right;">
-2.000
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:left;">
-TI-10
-</td>
-<td style="text-align:left;">
-Pneumatic tire, 10 in
-</td>
-<td style="text-align:right;">
-2.000
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:left;">
-TU-12
-</td>
-<td style="text-align:left;">
-Steel tubing, 1 in
-</td>
-<td style="text-align:right;">
-14.000
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:left;">
-BS-075
-</td>
-<td style="text-align:left;">
-Bar stock, 5/8 in
-</td>
-<td style="text-align:right;">
-2.500
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 0 </td>
+   <td style="text-align:left;"> HT-100 </td>
+   <td style="text-align:left;"> Two-wheel hand truck </td>
+   <td style="text-align:right;"> 1.000 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> FR-110 </td>
+   <td style="text-align:left;"> Hand truck frame </td>
+   <td style="text-align:right;"> 1.000 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> GR-01 </td>
+   <td style="text-align:left;"> Handle grip </td>
+   <td style="text-align:right;"> 2.000 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> HW-01 </td>
+   <td style="text-align:left;"> Hardware kit </td>
+   <td style="text-align:right;"> 1.000 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> WA-10 </td>
+   <td style="text-align:left;"> Wheel assembly, 10 in </td>
+   <td style="text-align:right;"> 2.000 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> AX-10 </td>
+   <td style="text-align:left;"> Axle, 5/8 in </td>
+   <td style="text-align:right;"> 2.000 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> BR-10 </td>
+   <td style="text-align:left;"> Ball bearing </td>
+   <td style="text-align:right;"> 4.000 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> RM-10 </td>
+   <td style="text-align:left;"> Steel rim, 10 in </td>
+   <td style="text-align:right;"> 2.000 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> TI-10 </td>
+   <td style="text-align:left;"> Pneumatic tire, 10 in </td>
+   <td style="text-align:right;"> 2.000 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> TU-12 </td>
+   <td style="text-align:left;"> Steel tubing, 1 in </td>
+   <td style="text-align:right;"> 14.000 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> BS-075 </td>
+   <td style="text-align:left;"> Bar stock, 5/8 in </td>
+   <td style="text-align:right;"> 2.500 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -4675,142 +3114,70 @@ Table&nbsp;4.30: The HT-100 Explosion as an Indented Tree
 <span id="cb29-20"><a href="#cb29-20" aria-hidden="true" tabindex="-1"></a>  <span class="kw">ON</span> p.part_pk <span class="op">=</span> e.part_fk</span>
 <span id="cb29-21"><a href="#cb29-21" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> e.path;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-part
-</th>
-<th style="text-align:left;">
-description
-</th>
-<th style="text-align:left;">
-path
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> part </th>
+   <th style="text-align:left;"> description </th>
+   <th style="text-align:left;"> path </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-HT-100
-</td>
-<td style="text-align:left;">
-Two-wheel hand truck
-</td>
-<td style="text-align:left;">
-HT-100
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-. FR-110
-</td>
-<td style="text-align:left;">
-Hand truck frame
-</td>
-<td style="text-align:left;">
-HT-100/FR-110
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-. . TU-12
-</td>
-<td style="text-align:left;">
-Steel tubing, 1 in
-</td>
-<td style="text-align:left;">
-HT-100/FR-110/TU-12
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-. GR-01
-</td>
-<td style="text-align:left;">
-Handle grip
-</td>
-<td style="text-align:left;">
-HT-100/GR-01
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-. HW-01
-</td>
-<td style="text-align:left;">
-Hardware kit
-</td>
-<td style="text-align:left;">
-HT-100/HW-01
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-. WA-10
-</td>
-<td style="text-align:left;">
-Wheel assembly, 10 in
-</td>
-<td style="text-align:left;">
-HT-100/WA-10
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-. . AX-10
-</td>
-<td style="text-align:left;">
-Axle, 5/8 in
-</td>
-<td style="text-align:left;">
-HT-100/WA-10/AX-10
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-. . . BS-075
-</td>
-<td style="text-align:left;">
-Bar stock, 5/8 in
-</td>
-<td style="text-align:left;">
-HT-100/WA-10/AX-10/BS-075
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-. . BR-10
-</td>
-<td style="text-align:left;">
-Ball bearing
-</td>
-<td style="text-align:left;">
-HT-100/WA-10/BR-10
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-. . RM-10
-</td>
-<td style="text-align:left;">
-Steel rim, 10 in
-</td>
-<td style="text-align:left;">
-HT-100/WA-10/RM-10
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-. . TI-10
-</td>
-<td style="text-align:left;">
-Pneumatic tire, 10 in
-</td>
-<td style="text-align:left;">
-HT-100/WA-10/TI-10
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> HT-100 </td>
+   <td style="text-align:left;"> Two-wheel hand truck </td>
+   <td style="text-align:left;"> HT-100 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> . FR-110 </td>
+   <td style="text-align:left;"> Hand truck frame </td>
+   <td style="text-align:left;"> HT-100/FR-110 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> . . TU-12 </td>
+   <td style="text-align:left;"> Steel tubing, 1 in </td>
+   <td style="text-align:left;"> HT-100/FR-110/TU-12 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> . GR-01 </td>
+   <td style="text-align:left;"> Handle grip </td>
+   <td style="text-align:left;"> HT-100/GR-01 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> . HW-01 </td>
+   <td style="text-align:left;"> Hardware kit </td>
+   <td style="text-align:left;"> HT-100/HW-01 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> . WA-10 </td>
+   <td style="text-align:left;"> Wheel assembly, 10 in </td>
+   <td style="text-align:left;"> HT-100/WA-10 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> . . AX-10 </td>
+   <td style="text-align:left;"> Axle, 5/8 in </td>
+   <td style="text-align:left;"> HT-100/WA-10/AX-10 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> . . . BS-075 </td>
+   <td style="text-align:left;"> Bar stock, 5/8 in </td>
+   <td style="text-align:left;"> HT-100/WA-10/AX-10/BS-075 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> . . BR-10 </td>
+   <td style="text-align:left;"> Ball bearing </td>
+   <td style="text-align:left;"> HT-100/WA-10/BR-10 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> . . RM-10 </td>
+   <td style="text-align:left;"> Steel rim, 10 in </td>
+   <td style="text-align:left;"> HT-100/WA-10/RM-10 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> . . TI-10 </td>
+   <td style="text-align:left;"> Pneumatic tire, 10 in </td>
+   <td style="text-align:left;"> HT-100/WA-10/TI-10 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -4850,192 +3217,88 @@ Table&nbsp;4.31: The Fraction of Shipments on Time, by Month
 <span id="cb30-17"><a href="#cb30-17" aria-hidden="true" tabindex="-1"></a>         <span class="fu">EXTRACT</span>(<span class="dt">MONTH</span> <span class="kw">FROM</span> s.shipped_on)</span>
 <span id="cb30-18"><a href="#cb30-18" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> <span class="dt">year</span>, <span class="dt">month</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-year
-</th>
-<th style="text-align:right;">
-month
-</th>
-<th style="text-align:right;">
-shipments
-</th>
-<th style="text-align:right;">
-on_time
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> year </th>
+   <th style="text-align:right;"> month </th>
+   <th style="text-align:right;"> shipments </th>
+   <th style="text-align:right;"> on_time </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-2026
-</td>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:right;">
-56
-</td>
-<td style="text-align:right;">
-0.980
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2026
-</td>
-<td style="text-align:right;">
-5
-</td>
-<td style="text-align:right;">
-59
-</td>
-<td style="text-align:right;">
-0.982
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2026
-</td>
-<td style="text-align:right;">
-6
-</td>
-<td style="text-align:right;">
-66
-</td>
-<td style="text-align:right;">
-0.937
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2026
-</td>
-<td style="text-align:right;">
-7
-</td>
-<td style="text-align:right;">
-60
-</td>
-<td style="text-align:right;">
-0.900
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2026
-</td>
-<td style="text-align:right;">
-8
-</td>
-<td style="text-align:right;">
-45
-</td>
-<td style="text-align:right;">
-0.886
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2026
-</td>
-<td style="text-align:right;">
-9
-</td>
-<td style="text-align:right;">
-47
-</td>
-<td style="text-align:right;">
-0.936
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2026
-</td>
-<td style="text-align:right;">
-10
-</td>
-<td style="text-align:right;">
-50
-</td>
-<td style="text-align:right;">
-0.932
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2026
-</td>
-<td style="text-align:right;">
-11
-</td>
-<td style="text-align:right;">
-66
-</td>
-<td style="text-align:right;">
-0.969
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2026
-</td>
-<td style="text-align:right;">
-12
-</td>
-<td style="text-align:right;">
-54
-</td>
-<td style="text-align:right;">
-0.887
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2027
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-0.929
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2027
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-39
-</td>
-<td style="text-align:right;">
-0.946
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2027
-</td>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-69
-</td>
-<td style="text-align:right;">
-0.971
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 2026 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 56 </td>
+   <td style="text-align:right;"> 0.980 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2026 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 59 </td>
+   <td style="text-align:right;"> 0.982 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2026 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 66 </td>
+   <td style="text-align:right;"> 0.937 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2026 </td>
+   <td style="text-align:right;"> 7 </td>
+   <td style="text-align:right;"> 60 </td>
+   <td style="text-align:right;"> 0.900 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2026 </td>
+   <td style="text-align:right;"> 8 </td>
+   <td style="text-align:right;"> 45 </td>
+   <td style="text-align:right;"> 0.886 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2026 </td>
+   <td style="text-align:right;"> 9 </td>
+   <td style="text-align:right;"> 47 </td>
+   <td style="text-align:right;"> 0.936 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2026 </td>
+   <td style="text-align:right;"> 10 </td>
+   <td style="text-align:right;"> 50 </td>
+   <td style="text-align:right;"> 0.932 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2026 </td>
+   <td style="text-align:right;"> 11 </td>
+   <td style="text-align:right;"> 66 </td>
+   <td style="text-align:right;"> 0.969 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2026 </td>
+   <td style="text-align:right;"> 12 </td>
+   <td style="text-align:right;"> 54 </td>
+   <td style="text-align:right;"> 0.887 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2027 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 30 </td>
+   <td style="text-align:right;"> 0.929 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2027 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 39 </td>
+   <td style="text-align:right;"> 0.946 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2027 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 69 </td>
+   <td style="text-align:right;"> 0.971 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -5072,163 +3335,73 @@ Table&nbsp;4.32: Days of Supply for Each Stock Level
 <span id="cb31-20"><a href="#cb31-20" aria-hidden="true" tabindex="-1"></a> <span class="kw">AND</span> d.product_fk <span class="op">=</span> st.product_fk</span>
 <span id="cb31-21"><a href="#cb31-21" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> days_of_supply, st.warehouse_fk, st.product_fk;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-warehouse_fk
-</th>
-<th style="text-align:right;">
-product_fk
-</th>
-<th style="text-align:right;">
-quantity_on_hand
-</th>
-<th style="text-align:right;">
-units_shipped
-</th>
-<th style="text-align:right;">
-days_of_supply
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> warehouse_fk </th>
+   <th style="text-align:right;"> product_fk </th>
+   <th style="text-align:right;"> quantity_on_hand </th>
+   <th style="text-align:right;"> units_shipped </th>
+   <th style="text-align:right;"> days_of_supply </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:right;">
-0
-</td>
-<td style="text-align:right;">
-851
-</td>
-<td style="text-align:right;">
-0.0
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-15
-</td>
-<td style="text-align:right;">
-1832
-</td>
-<td style="text-align:right;">
-3.0
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-18
-</td>
-<td style="text-align:right;">
-1976
-</td>
-<td style="text-align:right;">
-3.3
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-35
-</td>
-<td style="text-align:right;">
-1760
-</td>
-<td style="text-align:right;">
-7.3
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-40
-</td>
-<td style="text-align:right;">
-2013
-</td>
-<td style="text-align:right;">
-7.3
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-60
-</td>
-<td style="text-align:right;">
-1919
-</td>
-<td style="text-align:right;">
-11.4
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-698
-</td>
-<td style="text-align:right;">
-15.7
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:right;">
-1635
-</td>
-<td style="text-align:right;">
-26.8
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 0 </td>
+   <td style="text-align:right;"> 851 </td>
+   <td style="text-align:right;"> 0.0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 15 </td>
+   <td style="text-align:right;"> 1832 </td>
+   <td style="text-align:right;"> 3.0 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 18 </td>
+   <td style="text-align:right;"> 1976 </td>
+   <td style="text-align:right;"> 3.3 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 35 </td>
+   <td style="text-align:right;"> 1760 </td>
+   <td style="text-align:right;"> 7.3 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 40 </td>
+   <td style="text-align:right;"> 2013 </td>
+   <td style="text-align:right;"> 7.3 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 60 </td>
+   <td style="text-align:right;"> 1919 </td>
+   <td style="text-align:right;"> 11.4 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 30 </td>
+   <td style="text-align:right;"> 698 </td>
+   <td style="text-align:right;"> 15.7 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 120 </td>
+   <td style="text-align:right;"> 1635 </td>
+   <td style="text-align:right;"> 26.8 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -5264,50 +3437,26 @@ Table&nbsp;4.33: Individuals Chart Limits for the Axle Length
 <span id="cb32-19"><a href="#cb32-19" aria-hidden="true" tabindex="-1"></a>       <span class="fu">ROUND</span>(<span class="fu">STDDEV_SAMP</span>(measured_value), <span class="dv">4</span>) <span class="kw">AS</span> std_dev</span>
 <span id="cb32-20"><a href="#cb32-20" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> axle_length;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-measurements
-</th>
-<th style="text-align:right;">
-center_line
-</th>
-<th style="text-align:right;">
-average_range
-</th>
-<th style="text-align:right;">
-lower_limit
-</th>
-<th style="text-align:right;">
-upper_limit
-</th>
-<th style="text-align:right;">
-std_dev
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> measurements </th>
+   <th style="text-align:right;"> center_line </th>
+   <th style="text-align:right;"> average_range </th>
+   <th style="text-align:right;"> lower_limit </th>
+   <th style="text-align:right;"> upper_limit </th>
+   <th style="text-align:right;"> std_dev </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-139
-</td>
-<td style="text-align:right;">
-11.9992
-</td>
-<td style="text-align:right;">
-0.0140
-</td>
-<td style="text-align:right;">
-11.9618
-</td>
-<td style="text-align:right;">
-12.0365
-</td>
-<td style="text-align:right;">
-0.0134
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 139 </td>
+   <td style="text-align:right;"> 11.9992 </td>
+   <td style="text-align:right;"> 0.0140 </td>
+   <td style="text-align:right;"> 11.9618 </td>
+   <td style="text-align:right;"> 12.0365 </td>
+   <td style="text-align:right;"> 0.0134 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -5343,95 +3492,45 @@ Table&nbsp;4.34: Coating Thickness by Characteristic and Inspector
 <span id="cb33-15"><a href="#cb33-15" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> ch.characteristic_pk, o.name</span>
 <span id="cb33-16"><a href="#cb33-16" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> ch.characteristic_pk, o.name;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-characteristic_pk
-</th>
-<th style="text-align:left;">
-inspector
-</th>
-<th style="text-align:right;">
-measurements
-</th>
-<th style="text-align:right;">
-average
-</th>
-<th style="text-align:right;">
-median
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> characteristic_pk </th>
+   <th style="text-align:left;"> inspector </th>
+   <th style="text-align:right;"> measurements </th>
+   <th style="text-align:right;"> average </th>
+   <th style="text-align:right;"> median </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:left;">
-Linda Nguyen
-</td>
-<td style="text-align:right;">
-29
-</td>
-<td style="text-align:right;">
-2.44
-</td>
-<td style="text-align:right;">
-2.5
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:left;">
-Robert Hayes
-</td>
-<td style="text-align:right;">
-29
-</td>
-<td style="text-align:right;">
-3.13
-</td>
-<td style="text-align:right;">
-3.2
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-5
-</td>
-<td style="text-align:left;">
-Linda Nguyen
-</td>
-<td style="text-align:right;">
-29
-</td>
-<td style="text-align:right;">
-2.61
-</td>
-<td style="text-align:right;">
-2.6
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-5
-</td>
-<td style="text-align:left;">
-Robert Hayes
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-3.11
-</td>
-<td style="text-align:right;">
-3
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Linda Nguyen </td>
+   <td style="text-align:right;"> 29 </td>
+   <td style="text-align:right;"> 2.44 </td>
+   <td style="text-align:right;"> 2.5 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> Robert Hayes </td>
+   <td style="text-align:right;"> 29 </td>
+   <td style="text-align:right;"> 3.13 </td>
+   <td style="text-align:right;"> 3.2 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> Linda Nguyen </td>
+   <td style="text-align:right;"> 29 </td>
+   <td style="text-align:right;"> 2.61 </td>
+   <td style="text-align:right;"> 2.6 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:left;"> Robert Hayes </td>
+   <td style="text-align:right;"> 30 </td>
+   <td style="text-align:right;"> 3.11 </td>
+   <td style="text-align:right;"> 3 </td>
+  </tr>
 </tbody>
 </table>
 </div>

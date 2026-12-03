@@ -338,6 +338,7 @@ window.Quarto = {
     <a href="./slides/index.html" title="Lecture Slides" class="quarto-navigation-tool px-1" aria-label="Lecture Slides"><i class="bi bi-easel"></i></a>
     <a href="./activities/index.html" title="Class Activities" class="quarto-navigation-tool px-1" aria-label="Class Activities"><i class="bi bi-people"></i></a>
     <a href="./interactive/index.html" title="Companion" class="quarto-navigation-tool px-1" aria-label="Companion"><i class="bi bi-ui-checks"></i></a>
+    <a href="./workbench/index.html" title="SQL Workbench" class="quarto-navigation-tool px-1" aria-label="SQL Workbench"><i class="bi bi-database"></i></a>
     <a href="./dbconcepts-book.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
@@ -632,7 +633,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The examples run in your <code>dbconcepts</code> database, loaded with <code>through-q.sql</code> (<a href="13-AppPostgreSQLSetup.html#sec-apppostgres-bookdbs" class="quarto-xref"><span>Section A.5</span></a>), which holds every table the chapter mentions. If you are not sure what it holds, run <code>code/sql/setup/which-stage.sql</code>; it says whether a reset is needed (<a href="15-AppSampleDatabases.html#sec-appsampledbs-loading" class="quarto-xref"><span>Section C.2</span></a>).</p>
+<p>The examples run in your <code>dbconcepts</code> database, loaded with <code>through-q.sql</code> (<a href="13-AppPostgreSQLSetup.html#sec-apppostgres-bookdbs" class="quarto-xref"><span>Section A.5</span></a>), which holds every table the chapter mentions. If you are not sure what it holds, run <code>code/sql/setup/which-stage.sql</code>; it says whether a reset is needed (<a href="15-AppSampleDatabases.html#sec-appsampledbs-loading" class="quarto-xref"><span>Section C.2</span></a>). Without a server of your own, run the queries in the SQL workbench (<a href="13-AppPostgreSQLSetup.html#sec-apppostgres-workbench" class="quarto-xref"><span>Section A.7</span></a>), with <code>dbconcepts</code> chosen.</p>
 </div>
 </div>
 <section id="sec-q-select" class="level2" data-number="3.1">
@@ -753,65 +754,35 @@ Table&nbsp;3.2: The Products and Their List Prices
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> product_number, description, list_price</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> distribution.product;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-product_number
-</th>
-<th style="text-align:left;">
-description
-</th>
-<th style="text-align:right;">
-list_price
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> product_number </th>
+   <th style="text-align:left;"> description </th>
+   <th style="text-align:right;"> list_price </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-HT-100
-</td>
-<td style="text-align:left;">
-Two-wheel hand truck
-</td>
-<td style="text-align:right;">
-89.00
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-HT-200
-</td>
-<td style="text-align:left;">
-Convertible hand truck
-</td>
-<td style="text-align:right;">
-139.00
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-GC-300
-</td>
-<td style="text-align:left;">
-Steel garden cart
-</td>
-<td style="text-align:right;">
-119.00
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-GC-400
-</td>
-<td style="text-align:left;">
-Poly garden cart
-</td>
-<td style="text-align:right;">
-149.00
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> HT-100 </td>
+   <td style="text-align:left;"> Two-wheel hand truck </td>
+   <td style="text-align:right;"> 89.00 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> HT-200 </td>
+   <td style="text-align:left;"> Convertible hand truck </td>
+   <td style="text-align:right;"> 139.00 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> GC-300 </td>
+   <td style="text-align:left;"> Steel garden cart </td>
+   <td style="text-align:right;"> 119.00 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> GC-400 </td>
+   <td style="text-align:left;"> Poly garden cart </td>
+   <td style="text-align:right;"> 149.00 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -830,70 +801,46 @@ Table&nbsp;3.3: The Carrier of Every Shipment
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> carrier</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> distribution.shipment;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-carrier
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> carrier </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-Boston Mountain Freight
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Tri-State Logistics
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Customer pickup
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Boston Mountain Freight
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Boston Mountain Freight
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Tri-State Logistics
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Tri-State Logistics
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Tri-State Logistics
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Customer pickup
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Boston Mountain Freight
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Boston Mountain Freight
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> Boston Mountain Freight </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Tri-State Logistics </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Customer pickup </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Boston Mountain Freight </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Boston Mountain Freight </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Tri-State Logistics </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Tri-State Logistics </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Tri-State Logistics </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Customer pickup </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Boston Mountain Freight </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Boston Mountain Freight </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -910,30 +857,22 @@ Table&nbsp;3.4: The Different Carriers
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="kw">DISTINCT</span> carrier</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> distribution.shipment;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-carrier
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> carrier </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-Customer pickup
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Tri-State Logistics
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Boston Mountain Freight
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> Customer pickup </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Tri-State Logistics </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Boston Mountain Freight </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1007,43 +946,25 @@ Table&nbsp;3.6: Products with a List Price Under $125
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> distribution.product</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> list_price <span class="op">&lt;</span> <span class="dv">125</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-product_number
-</th>
-<th style="text-align:left;">
-description
-</th>
-<th style="text-align:right;">
-list_price
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> product_number </th>
+   <th style="text-align:left;"> description </th>
+   <th style="text-align:right;"> list_price </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-HT-100
-</td>
-<td style="text-align:left;">
-Two-wheel hand truck
-</td>
-<td style="text-align:right;">
-89.00
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-GC-300
-</td>
-<td style="text-align:left;">
-Steel garden cart
-</td>
-<td style="text-align:right;">
-119.00
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> HT-100 </td>
+   <td style="text-align:left;"> Two-wheel hand truck </td>
+   <td style="text-align:right;"> 89.00 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> GC-300 </td>
+   <td style="text-align:left;"> Steel garden cart </td>
+   <td style="text-align:right;"> 119.00 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1146,52 +1067,28 @@ Table&nbsp;3.8: Stock Levels at or Below Their Reorder Points
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> distribution.stock_level</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> quantity_on_hand <span class="op">&lt;=</span> reorder_point;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-warehouse_fk
-</th>
-<th style="text-align:right;">
-product_fk
-</th>
-<th style="text-align:right;">
-quantity_on_hand
-</th>
-<th style="text-align:right;">
-reorder_point
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> warehouse_fk </th>
+   <th style="text-align:right;"> product_fk </th>
+   <th style="text-align:right;"> quantity_on_hand </th>
+   <th style="text-align:right;"> reorder_point </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-18
-</td>
-<td style="text-align:right;">
-25
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:right;">
-0
-</td>
-<td style="text-align:right;">
-5
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 18 </td>
+   <td style="text-align:right;"> 25 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 0 </td>
+   <td style="text-align:right;"> 5 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1216,66 +1113,34 @@ Table&nbsp;3.9: The Condition Without Parentheses
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> warehouse_fk <span class="op">=</span> <span class="dv">2</span> <span class="kw">AND</span> quantity_on_hand <span class="op">&lt;=</span> reorder_point</span>
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>   <span class="kw">OR</span> quantity_on_hand <span class="op">&lt;</span> <span class="dv">20</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-warehouse_fk
-</th>
-<th style="text-align:right;">
-product_fk
-</th>
-<th style="text-align:right;">
-quantity_on_hand
-</th>
-<th style="text-align:right;">
-reorder_point
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> warehouse_fk </th>
+   <th style="text-align:right;"> product_fk </th>
+   <th style="text-align:right;"> quantity_on_hand </th>
+   <th style="text-align:right;"> reorder_point </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-18
-</td>
-<td style="text-align:right;">
-25
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-15
-</td>
-<td style="text-align:right;">
-10
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:right;">
-0
-</td>
-<td style="text-align:right;">
-5
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 18 </td>
+   <td style="text-align:right;"> 25 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 15 </td>
+   <td style="text-align:right;"> 10 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 0 </td>
+   <td style="text-align:right;"> 5 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1296,52 +1161,28 @@ Table&nbsp;3.10: The Condition with Parentheses
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> (quantity_on_hand <span class="op">&lt;=</span> reorder_point</span>
 <span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>       <span class="kw">OR</span> quantity_on_hand <span class="op">&lt;</span> <span class="dv">20</span>);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-warehouse_fk
-</th>
-<th style="text-align:right;">
-product_fk
-</th>
-<th style="text-align:right;">
-quantity_on_hand
-</th>
-<th style="text-align:right;">
-reorder_point
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> warehouse_fk </th>
+   <th style="text-align:right;"> product_fk </th>
+   <th style="text-align:right;"> quantity_on_hand </th>
+   <th style="text-align:right;"> reorder_point </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-15
-</td>
-<td style="text-align:right;">
-10
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:right;">
-0
-</td>
-<td style="text-align:right;">
-5
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 15 </td>
+   <td style="text-align:right;"> 10 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 0 </td>
+   <td style="text-align:right;"> 5 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1361,65 +1202,35 @@ Table&nbsp;3.11: Orders Placed in February 2026
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> order_date <span class="kw">BETWEEN</span> <span class="dt">DATE</span> <span class="st">'2026-02-01'</span></span>
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>                     <span class="kw">AND</span> <span class="dt">DATE</span> <span class="st">'2026-02-28'</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-order_number
-</th>
-<th style="text-align:left;">
-order_date
-</th>
-<th style="text-align:left;">
-requested_ship_date
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> order_number </th>
+   <th style="text-align:left;"> order_date </th>
+   <th style="text-align:left;"> requested_ship_date </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-SO-5007
-</td>
-<td style="text-align:left;">
-2026-02-03
-</td>
-<td style="text-align:left;">
-2026-02-10
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5008
-</td>
-<td style="text-align:left;">
-2026-02-11
-</td>
-<td style="text-align:left;">
-NULL
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5009
-</td>
-<td style="text-align:left;">
-2026-02-18
-</td>
-<td style="text-align:left;">
-2026-02-25
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5010
-</td>
-<td style="text-align:left;">
-2026-02-24
-</td>
-<td style="text-align:left;">
-2026-03-03
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> SO-5007 </td>
+   <td style="text-align:left;"> 2026-02-03 </td>
+   <td style="text-align:left;"> 2026-02-10 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5008 </td>
+   <td style="text-align:left;"> 2026-02-11 </td>
+   <td style="text-align:left;"> NULL </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5009 </td>
+   <td style="text-align:left;"> 2026-02-18 </td>
+   <td style="text-align:left;"> 2026-02-25 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5010 </td>
+   <td style="text-align:left;"> 2026-02-24 </td>
+   <td style="text-align:left;"> 2026-03-03 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1439,34 +1250,22 @@ Table&nbsp;3.12: Parts Whose Descriptions Contain ‘cart’
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> production.part</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> description <span class="kw">LIKE</span> <span class="st">'%cart%'</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-part_number
-</th>
-<th style="text-align:left;">
-description
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> part_number </th>
+   <th style="text-align:left;"> description </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-GC-300
-</td>
-<td style="text-align:left;">
-Steel garden cart
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-GC-400
-</td>
-<td style="text-align:left;">
-Poly garden cart
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> GC-300 </td>
+   <td style="text-align:left;"> Steel garden cart </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> GC-400 </td>
+   <td style="text-align:left;"> Poly garden cart </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1484,42 +1283,26 @@ Table&nbsp;3.13: The Same Search, Ignoring Case
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> production.part</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> <span class="fu">LOWER</span>(description) <span class="kw">LIKE</span> <span class="st">'%cart%'</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-part_number
-</th>
-<th style="text-align:left;">
-description
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> part_number </th>
+   <th style="text-align:left;"> description </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-GC-300
-</td>
-<td style="text-align:left;">
-Steel garden cart
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-GC-400
-</td>
-<td style="text-align:left;">
-Poly garden cart
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-CF-310
-</td>
-<td style="text-align:left;">
-Cart frame
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> GC-300 </td>
+   <td style="text-align:left;"> Steel garden cart </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> GC-400 </td>
+   <td style="text-align:left;"> Poly garden cart </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> CF-310 </td>
+   <td style="text-align:left;"> Cart frame </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1651,76 +1434,40 @@ Table&nbsp;3.17: Work Orders Released on or After February 9
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> production.work_order</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> released_on <span class="op">&gt;=</span> <span class="dt">DATE</span> <span class="st">'2026-02-09'</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-work_order_number
-</th>
-<th style="text-align:left;">
-due_on
-</th>
-<th style="text-align:left;">
-completed_on
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> work_order_number </th>
+   <th style="text-align:left;"> due_on </th>
+   <th style="text-align:left;"> completed_on </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-WO-7006
-</td>
-<td style="text-align:left;">
-2026-02-20
-</td>
-<td style="text-align:left;">
-2026-02-24
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WO-7007
-</td>
-<td style="text-align:left;">
-2026-02-27
-</td>
-<td style="text-align:left;">
-2026-02-26
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WO-7008
-</td>
-<td style="text-align:left;">
-2026-03-13
-</td>
-<td style="text-align:left;">
-NULL
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WO-7009
-</td>
-<td style="text-align:left;">
-2026-03-16
-</td>
-<td style="text-align:left;">
-NULL
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WO-7010
-</td>
-<td style="text-align:left;">
-2026-03-27
-</td>
-<td style="text-align:left;">
-NULL
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> WO-7006 </td>
+   <td style="text-align:left;"> 2026-02-20 </td>
+   <td style="text-align:left;"> 2026-02-24 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> WO-7007 </td>
+   <td style="text-align:left;"> 2026-02-27 </td>
+   <td style="text-align:left;"> 2026-02-26 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> WO-7008 </td>
+   <td style="text-align:left;"> 2026-03-13 </td>
+   <td style="text-align:left;"> NULL </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> WO-7009 </td>
+   <td style="text-align:left;"> 2026-03-16 </td>
+   <td style="text-align:left;"> NULL </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> WO-7010 </td>
+   <td style="text-align:left;"> 2026-03-27 </td>
+   <td style="text-align:left;"> NULL </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1797,32 +1544,20 @@ Table&nbsp;3.19: Late Work Orders Among the Five
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> released_on <span class="op">&gt;=</span> <span class="dt">DATE</span> <span class="st">'2026-02-09'</span></span>
 <span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> completed_on <span class="op">&gt;</span> due_on;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-work_order_number
-</th>
-<th style="text-align:left;">
-due_on
-</th>
-<th style="text-align:left;">
-completed_on
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> work_order_number </th>
+   <th style="text-align:left;"> due_on </th>
+   <th style="text-align:left;"> completed_on </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-WO-7006
-</td>
-<td style="text-align:left;">
-2026-02-20
-</td>
-<td style="text-align:left;">
-2026-02-24
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> WO-7006 </td>
+   <td style="text-align:left;"> 2026-02-20 </td>
+   <td style="text-align:left;"> 2026-02-24 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1840,32 +1575,20 @@ Table&nbsp;3.20: Work Orders Among the Five That Are Not Late
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> released_on <span class="op">&gt;=</span> <span class="dt">DATE</span> <span class="st">'2026-02-09'</span></span>
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> <span class="kw">NOT</span> (completed_on <span class="op">&gt;</span> due_on);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-work_order_number
-</th>
-<th style="text-align:left;">
-due_on
-</th>
-<th style="text-align:left;">
-completed_on
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> work_order_number </th>
+   <th style="text-align:left;"> due_on </th>
+   <th style="text-align:left;"> completed_on </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-WO-7007
-</td>
-<td style="text-align:left;">
-2026-02-27
-</td>
-<td style="text-align:left;">
-2026-02-26
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> WO-7007 </td>
+   <td style="text-align:left;"> 2026-02-27 </td>
+   <td style="text-align:left;"> 2026-02-26 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1895,65 +1618,35 @@ Table&nbsp;3.21: Work Orders Late as of March 20, 2026
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> completed_on <span class="op">&gt;</span> due_on</span>
 <span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>   <span class="kw">OR</span> (completed_on <span class="kw">IS</span> <span class="kw">NULL</span> <span class="kw">AND</span> due_on <span class="op">&lt;</span> <span class="dt">DATE</span> <span class="st">'2026-03-20'</span>);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-work_order_number
-</th>
-<th style="text-align:left;">
-due_on
-</th>
-<th style="text-align:left;">
-completed_on
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> work_order_number </th>
+   <th style="text-align:left;"> due_on </th>
+   <th style="text-align:left;"> completed_on </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-WO-7003
-</td>
-<td style="text-align:left;">
-2026-01-30
-</td>
-<td style="text-align:left;">
-2026-02-02
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WO-7006
-</td>
-<td style="text-align:left;">
-2026-02-20
-</td>
-<td style="text-align:left;">
-2026-02-24
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WO-7008
-</td>
-<td style="text-align:left;">
-2026-03-13
-</td>
-<td style="text-align:left;">
-NULL
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WO-7009
-</td>
-<td style="text-align:left;">
-2026-03-16
-</td>
-<td style="text-align:left;">
-NULL
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> WO-7003 </td>
+   <td style="text-align:left;"> 2026-01-30 </td>
+   <td style="text-align:left;"> 2026-02-02 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> WO-7006 </td>
+   <td style="text-align:left;"> 2026-02-20 </td>
+   <td style="text-align:left;"> 2026-02-24 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> WO-7008 </td>
+   <td style="text-align:left;"> 2026-03-13 </td>
+   <td style="text-align:left;"> NULL </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> WO-7009 </td>
+   <td style="text-align:left;"> 2026-03-16 </td>
+   <td style="text-align:left;"> NULL </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1982,109 +1675,55 @@ Table&nbsp;3.22: Stock Levels Sorted by Warehouse and Quantity
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> distribution.stock_level</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> warehouse_fk, quantity_on_hand <span class="kw">DESC</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-warehouse_fk
-</th>
-<th style="text-align:right;">
-product_fk
-</th>
-<th style="text-align:right;">
-quantity_on_hand
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> warehouse_fk </th>
+   <th style="text-align:right;"> product_fk </th>
+   <th style="text-align:right;"> quantity_on_hand </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-120
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-35
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:right;">
-30
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-18
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-60
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-40
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-15
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:right;">
-0
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 120 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 35 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 30 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 18 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 60 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 40 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 15 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -2102,153 +1741,75 @@ Table&nbsp;3.23: Orders Sorted by Requested Ship Date
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> distribution.customer_order</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> requested_ship_date, order_number;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-order_number
-</th>
-<th style="text-align:left;">
-order_date
-</th>
-<th style="text-align:left;">
-requested_ship_date
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> order_number </th>
+   <th style="text-align:left;"> order_date </th>
+   <th style="text-align:left;"> requested_ship_date </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-SO-5001
-</td>
-<td style="text-align:left;">
-2026-01-05
-</td>
-<td style="text-align:left;">
-2026-01-12
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5002
-</td>
-<td style="text-align:left;">
-2026-01-07
-</td>
-<td style="text-align:left;">
-2026-01-14
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5004
-</td>
-<td style="text-align:left;">
-2026-01-15
-</td>
-<td style="text-align:left;">
-2026-01-22
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5005
-</td>
-<td style="text-align:left;">
-2026-01-21
-</td>
-<td style="text-align:left;">
-2026-02-02
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5006
-</td>
-<td style="text-align:left;">
-2026-01-28
-</td>
-<td style="text-align:left;">
-2026-02-04
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5007
-</td>
-<td style="text-align:left;">
-2026-02-03
-</td>
-<td style="text-align:left;">
-2026-02-10
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5009
-</td>
-<td style="text-align:left;">
-2026-02-18
-</td>
-<td style="text-align:left;">
-2026-02-25
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5010
-</td>
-<td style="text-align:left;">
-2026-02-24
-</td>
-<td style="text-align:left;">
-2026-03-03
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5011
-</td>
-<td style="text-align:left;">
-2026-03-04
-</td>
-<td style="text-align:left;">
-2026-03-11
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5012
-</td>
-<td style="text-align:left;">
-2026-03-10
-</td>
-<td style="text-align:left;">
-2026-03-17
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5003
-</td>
-<td style="text-align:left;">
-2026-01-12
-</td>
-<td style="text-align:left;">
-NULL
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5008
-</td>
-<td style="text-align:left;">
-2026-02-11
-</td>
-<td style="text-align:left;">
-NULL
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> SO-5001 </td>
+   <td style="text-align:left;"> 2026-01-05 </td>
+   <td style="text-align:left;"> 2026-01-12 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5002 </td>
+   <td style="text-align:left;"> 2026-01-07 </td>
+   <td style="text-align:left;"> 2026-01-14 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5004 </td>
+   <td style="text-align:left;"> 2026-01-15 </td>
+   <td style="text-align:left;"> 2026-01-22 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5005 </td>
+   <td style="text-align:left;"> 2026-01-21 </td>
+   <td style="text-align:left;"> 2026-02-02 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5006 </td>
+   <td style="text-align:left;"> 2026-01-28 </td>
+   <td style="text-align:left;"> 2026-02-04 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5007 </td>
+   <td style="text-align:left;"> 2026-02-03 </td>
+   <td style="text-align:left;"> 2026-02-10 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5009 </td>
+   <td style="text-align:left;"> 2026-02-18 </td>
+   <td style="text-align:left;"> 2026-02-25 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5010 </td>
+   <td style="text-align:left;"> 2026-02-24 </td>
+   <td style="text-align:left;"> 2026-03-03 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5011 </td>
+   <td style="text-align:left;"> 2026-03-04 </td>
+   <td style="text-align:left;"> 2026-03-11 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5012 </td>
+   <td style="text-align:left;"> 2026-03-10 </td>
+   <td style="text-align:left;"> 2026-03-17 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5003 </td>
+   <td style="text-align:left;"> 2026-01-12 </td>
+   <td style="text-align:left;"> NULL </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5008 </td>
+   <td style="text-align:left;"> 2026-02-11 </td>
+   <td style="text-align:left;"> NULL </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -2268,66 +1829,34 @@ Table&nbsp;3.24: The Three Largest Order Lines by Quantity
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> quantity <span class="kw">DESC</span></span>
 <span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="kw">LIMIT</span> <span class="dv">3</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-customer_order_fk
-</th>
-<th style="text-align:right;">
-line_number
-</th>
-<th style="text-align:right;">
-product_fk
-</th>
-<th style="text-align:right;">
-quantity
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> customer_order_fk </th>
+   <th style="text-align:right;"> line_number </th>
+   <th style="text-align:right;"> product_fk </th>
+   <th style="text-align:right;"> quantity </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-11
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-30
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-6
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-25
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-20
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 11 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 30 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 25 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 20 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -2348,38 +1877,22 @@ Table&nbsp;3.25: The Highest Unit Price, with LIMIT 1
 <span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> unit_price <span class="kw">DESC</span></span>
 <span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a><span class="kw">LIMIT</span> <span class="dv">1</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-order_line_pk
-</th>
-<th style="text-align:right;">
-customer_order_fk
-</th>
-<th style="text-align:right;">
-line_number
-</th>
-<th style="text-align:right;">
-unit_price
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> order_line_pk </th>
+   <th style="text-align:right;"> customer_order_fk </th>
+   <th style="text-align:right;"> line_number </th>
+   <th style="text-align:right;"> unit_price </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-139.00
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 139.00 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -2399,80 +1912,40 @@ Table&nbsp;3.26: The Highest Unit Price, with Ties
 <span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> unit_price <span class="kw">DESC</span></span>
 <span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>FETCH <span class="fu">FIRST</span> <span class="dv">1</span> <span class="kw">ROW</span> <span class="kw">WITH</span> TIES;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-order_line_pk
-</th>
-<th style="text-align:right;">
-customer_order_fk
-</th>
-<th style="text-align:right;">
-line_number
-</th>
-<th style="text-align:right;">
-unit_price
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> order_line_pk </th>
+   <th style="text-align:right;"> customer_order_fk </th>
+   <th style="text-align:right;"> line_number </th>
+   <th style="text-align:right;"> unit_price </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-15
-</td>
-<td style="text-align:right;">
-8
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-139.00
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-22
-</td>
-<td style="text-align:right;">
-12
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-139.00
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-139.00
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-18
-</td>
-<td style="text-align:right;">
-10
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-139.00
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 15 </td>
+   <td style="text-align:right;"> 8 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 139.00 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 22 </td>
+   <td style="text-align:right;"> 12 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 139.00 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 139.00 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 18 </td>
+   <td style="text-align:right;"> 10 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 139.00 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -2498,78 +1971,38 @@ Table&nbsp;3.27: The Value of Each Line of Order SO-5004
 <span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> customer_order_fk <span class="op">=</span> <span class="dv">4</span></span>
 <span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> line_number;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-line_number
-</th>
-<th style="text-align:right;">
-product_fk
-</th>
-<th style="text-align:right;">
-quantity
-</th>
-<th style="text-align:right;">
-unit_price
-</th>
-<th style="text-align:right;">
-extended_price
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> line_number </th>
+   <th style="text-align:right;"> product_fk </th>
+   <th style="text-align:right;"> quantity </th>
+   <th style="text-align:right;"> unit_price </th>
+   <th style="text-align:right;"> extended_price </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-20
-</td>
-<td style="text-align:right;">
-89.00
-</td>
-<td style="text-align:right;">
-1780.00
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-5
-</td>
-<td style="text-align:right;">
-119.00
-</td>
-<td style="text-align:right;">
-595.00
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-10
-</td>
-<td style="text-align:right;">
-79.00
-</td>
-<td style="text-align:right;">
-790.00
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 20 </td>
+   <td style="text-align:right;"> 89.00 </td>
+   <td style="text-align:right;"> 1780.00 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 119.00 </td>
+   <td style="text-align:right;"> 595.00 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 10 </td>
+   <td style="text-align:right;"> 79.00 </td>
+   <td style="text-align:right;"> 790.00 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -2603,190 +2036,82 @@ Table&nbsp;3.28: Stock Cover, with Integer and Decimal Division
 <span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> distribution.stock_level</span>
 <span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> cover, warehouse_fk, product_fk;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-warehouse_fk
-</th>
-<th style="text-align:right;">
-product_fk
-</th>
-<th style="text-align:right;">
-quantity_on_hand
-</th>
-<th style="text-align:right;">
-reorder_point
-</th>
-<th style="text-align:right;">
-integer_cover
-</th>
-<th style="text-align:right;">
-cover
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> warehouse_fk </th>
+   <th style="text-align:right;"> product_fk </th>
+   <th style="text-align:right;"> quantity_on_hand </th>
+   <th style="text-align:right;"> reorder_point </th>
+   <th style="text-align:right;"> integer_cover </th>
+   <th style="text-align:right;"> cover </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:right;">
-0
-</td>
-<td style="text-align:right;">
-5
-</td>
-<td style="text-align:right;">
-0
-</td>
-<td style="text-align:right;">
-0.00
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-18
-</td>
-<td style="text-align:right;">
-25
-</td>
-<td style="text-align:right;">
-0
-</td>
-<td style="text-align:right;">
-0.72
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-15
-</td>
-<td style="text-align:right;">
-10
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-1.50
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-35
-</td>
-<td style="text-align:right;">
-20
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-1.75
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-60
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-2.00
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-40
-</td>
-<td style="text-align:right;">
-20
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-2.00
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-120
-</td>
-<td style="text-align:right;">
-40
-</td>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-3.00
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:right;">
-30
-</td>
-<td style="text-align:right;">
-10
-</td>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-3.00
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 0 </td>
+   <td style="text-align:right;"> 5 </td>
+   <td style="text-align:right;"> 0 </td>
+   <td style="text-align:right;"> 0.00 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 18 </td>
+   <td style="text-align:right;"> 25 </td>
+   <td style="text-align:right;"> 0 </td>
+   <td style="text-align:right;"> 0.72 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 15 </td>
+   <td style="text-align:right;"> 10 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 1.50 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 35 </td>
+   <td style="text-align:right;"> 20 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 1.75 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 60 </td>
+   <td style="text-align:right;"> 30 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 2.00 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 40 </td>
+   <td style="text-align:right;"> 20 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 2.00 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 120 </td>
+   <td style="text-align:right;"> 40 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 3.00 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 30 </td>
+   <td style="text-align:right;"> 10 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 3.00 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -2808,197 +2133,87 @@ Table&nbsp;3.29: Days in Process for Each Work Order
 <span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> production.work_order</span>
 <span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> released_on;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-work_order_number
-</th>
-<th style="text-align:left;">
-released_on
-</th>
-<th style="text-align:left;">
-completed_on
-</th>
-<th style="text-align:right;">
-days_taken
-</th>
-<th style="text-align:right;">
-days_in_process
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> work_order_number </th>
+   <th style="text-align:left;"> released_on </th>
+   <th style="text-align:left;"> completed_on </th>
+   <th style="text-align:right;"> days_taken </th>
+   <th style="text-align:right;"> days_in_process </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-WO-7001
-</td>
-<td style="text-align:left;">
-2026-01-05
-</td>
-<td style="text-align:left;">
-2026-01-15
-</td>
-<td style="text-align:right;">
-10
-</td>
-<td style="text-align:right;">
-10
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WO-7002
-</td>
-<td style="text-align:left;">
-2026-01-06
-</td>
-<td style="text-align:left;">
-2026-01-12
-</td>
-<td style="text-align:right;">
-6
-</td>
-<td style="text-align:right;">
-6
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WO-7003
-</td>
-<td style="text-align:left;">
-2026-01-19
-</td>
-<td style="text-align:left;">
-2026-02-02
-</td>
-<td style="text-align:right;">
-14
-</td>
-<td style="text-align:right;">
-14
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WO-7004
-</td>
-<td style="text-align:left;">
-2026-01-26
-</td>
-<td style="text-align:left;">
-2026-02-05
-</td>
-<td style="text-align:right;">
-10
-</td>
-<td style="text-align:right;">
-10
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WO-7005
-</td>
-<td style="text-align:left;">
-2026-02-02
-</td>
-<td style="text-align:left;">
-2026-02-09
-</td>
-<td style="text-align:right;">
-7
-</td>
-<td style="text-align:right;">
-7
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WO-7006
-</td>
-<td style="text-align:left;">
-2026-02-09
-</td>
-<td style="text-align:left;">
-2026-02-24
-</td>
-<td style="text-align:right;">
-15
-</td>
-<td style="text-align:right;">
-15
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WO-7007
-</td>
-<td style="text-align:left;">
-2026-02-16
-</td>
-<td style="text-align:left;">
-2026-02-26
-</td>
-<td style="text-align:right;">
-10
-</td>
-<td style="text-align:right;">
-10
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WO-7008
-</td>
-<td style="text-align:left;">
-2026-03-02
-</td>
-<td style="text-align:left;">
-NULL
-</td>
-<td style="text-align:right;">
-NULL
-</td>
-<td style="text-align:right;">
-18
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WO-7009
-</td>
-<td style="text-align:left;">
-2026-03-09
-</td>
-<td style="text-align:left;">
-NULL
-</td>
-<td style="text-align:right;">
-NULL
-</td>
-<td style="text-align:right;">
-11
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-WO-7010
-</td>
-<td style="text-align:left;">
-2026-03-16
-</td>
-<td style="text-align:left;">
-NULL
-</td>
-<td style="text-align:right;">
-NULL
-</td>
-<td style="text-align:right;">
-4
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> WO-7001 </td>
+   <td style="text-align:left;"> 2026-01-05 </td>
+   <td style="text-align:left;"> 2026-01-15 </td>
+   <td style="text-align:right;"> 10 </td>
+   <td style="text-align:right;"> 10 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> WO-7002 </td>
+   <td style="text-align:left;"> 2026-01-06 </td>
+   <td style="text-align:left;"> 2026-01-12 </td>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 6 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> WO-7003 </td>
+   <td style="text-align:left;"> 2026-01-19 </td>
+   <td style="text-align:left;"> 2026-02-02 </td>
+   <td style="text-align:right;"> 14 </td>
+   <td style="text-align:right;"> 14 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> WO-7004 </td>
+   <td style="text-align:left;"> 2026-01-26 </td>
+   <td style="text-align:left;"> 2026-02-05 </td>
+   <td style="text-align:right;"> 10 </td>
+   <td style="text-align:right;"> 10 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> WO-7005 </td>
+   <td style="text-align:left;"> 2026-02-02 </td>
+   <td style="text-align:left;"> 2026-02-09 </td>
+   <td style="text-align:right;"> 7 </td>
+   <td style="text-align:right;"> 7 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> WO-7006 </td>
+   <td style="text-align:left;"> 2026-02-09 </td>
+   <td style="text-align:left;"> 2026-02-24 </td>
+   <td style="text-align:right;"> 15 </td>
+   <td style="text-align:right;"> 15 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> WO-7007 </td>
+   <td style="text-align:left;"> 2026-02-16 </td>
+   <td style="text-align:left;"> 2026-02-26 </td>
+   <td style="text-align:right;"> 10 </td>
+   <td style="text-align:right;"> 10 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> WO-7008 </td>
+   <td style="text-align:left;"> 2026-03-02 </td>
+   <td style="text-align:left;"> NULL </td>
+   <td style="text-align:right;"> NULL </td>
+   <td style="text-align:right;"> 18 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> WO-7009 </td>
+   <td style="text-align:left;"> 2026-03-09 </td>
+   <td style="text-align:left;"> NULL </td>
+   <td style="text-align:right;"> NULL </td>
+   <td style="text-align:right;"> 11 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> WO-7010 </td>
+   <td style="text-align:left;"> 2026-03-16 </td>
+   <td style="text-align:left;"> NULL </td>
+   <td style="text-align:right;"> NULL </td>
+   <td style="text-align:right;"> 4 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -3018,65 +2233,35 @@ Table&nbsp;3.30: Product Families and Price-List Labels
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>       product_number <span class="op">||</span> <span class="st">' '</span> <span class="op">||</span> <span class="fu">UPPER</span>(description) <span class="kw">AS</span> <span class="kw">label</span></span>
 <span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> distribution.product;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-product_number
-</th>
-<th style="text-align:left;">
-family
-</th>
-<th style="text-align:left;">
-label
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> product_number </th>
+   <th style="text-align:left;"> family </th>
+   <th style="text-align:left;"> label </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-HT-100
-</td>
-<td style="text-align:left;">
-HT
-</td>
-<td style="text-align:left;">
-HT-100 TWO-WHEEL HAND TRUCK
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-HT-200
-</td>
-<td style="text-align:left;">
-HT
-</td>
-<td style="text-align:left;">
-HT-200 CONVERTIBLE HAND TRUCK
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-GC-300
-</td>
-<td style="text-align:left;">
-GC
-</td>
-<td style="text-align:left;">
-GC-300 STEEL GARDEN CART
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-GC-400
-</td>
-<td style="text-align:left;">
-GC
-</td>
-<td style="text-align:left;">
-GC-400 POLY GARDEN CART
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> HT-100 </td>
+   <td style="text-align:left;"> HT </td>
+   <td style="text-align:left;"> HT-100 TWO-WHEEL HAND TRUCK </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> HT-200 </td>
+   <td style="text-align:left;"> HT </td>
+   <td style="text-align:left;"> HT-200 CONVERTIBLE HAND TRUCK </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> GC-300 </td>
+   <td style="text-align:left;"> GC </td>
+   <td style="text-align:left;"> GC-300 STEEL GARDEN CART </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> GC-400 </td>
+   <td style="text-align:left;"> GC </td>
+   <td style="text-align:left;"> GC-400 POLY GARDEN CART </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -3103,42 +2288,26 @@ Table&nbsp;3.31: Three Customers
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> distribution.customer</span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> customer_pk <span class="kw">IN</span> (<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">8</span>);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-customer_pk
-</th>
-<th style="text-align:left;">
-name
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> customer_pk </th>
+   <th style="text-align:left;"> name </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:left;">
-Summit Farm Supply
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:left;">
-Cedar Creek Home Center
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-8
-</td>
-<td style="text-align:left;">
-Northgate Hardware
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Summit Farm Supply </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Cedar Creek Home Center </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 8 </td>
+   <td style="text-align:left;"> Northgate Hardware </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -3155,50 +2324,30 @@ Table&nbsp;3.32: The Orders of Customers 2 and 3
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> distribution.customer_order</span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> customer_fk <span class="kw">IN</span> (<span class="dv">2</span>, <span class="dv">3</span>);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-order_number
-</th>
-<th style="text-align:right;">
-customer_fk
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> order_number </th>
+   <th style="text-align:right;"> customer_fk </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-SO-5002
-</td>
-<td style="text-align:right;">
-3
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5003
-</td>
-<td style="text-align:right;">
-2
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5007
-</td>
-<td style="text-align:right;">
-3
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5012
-</td>
-<td style="text-align:right;">
-2
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> SO-5002 </td>
+   <td style="text-align:right;"> 3 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5003 </td>
+   <td style="text-align:right;"> 2 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5007 </td>
+   <td style="text-align:right;"> 3 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5012 </td>
+   <td style="text-align:right;"> 2 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -3326,65 +2475,35 @@ Table&nbsp;3.34: The Join, Written with a Comma
 <span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> c.customer_pk <span class="kw">IN</span> (<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">8</span>)</span>
 <span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> c.customer_pk, o.order_number;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-customer_pk
-</th>
-<th style="text-align:left;">
-name
-</th>
-<th style="text-align:left;">
-order_number
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> customer_pk </th>
+   <th style="text-align:left;"> name </th>
+   <th style="text-align:left;"> order_number </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:left;">
-Summit Farm Supply
-</td>
-<td style="text-align:left;">
-SO-5003
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:left;">
-Summit Farm Supply
-</td>
-<td style="text-align:left;">
-SO-5012
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:left;">
-Cedar Creek Home Center
-</td>
-<td style="text-align:left;">
-SO-5002
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:left;">
-Cedar Creek Home Center
-</td>
-<td style="text-align:left;">
-SO-5007
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Summit Farm Supply </td>
+   <td style="text-align:left;"> SO-5003 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Summit Farm Supply </td>
+   <td style="text-align:left;"> SO-5012 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Cedar Creek Home Center </td>
+   <td style="text-align:left;"> SO-5002 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Cedar Creek Home Center </td>
+   <td style="text-align:left;"> SO-5007 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -3407,65 +2526,35 @@ Table&nbsp;3.35: The Same Join, Written with JOIN and ON
 <span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> c.customer_pk <span class="kw">IN</span> (<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">8</span>)</span>
 <span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> c.customer_pk, o.order_number;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-customer_pk
-</th>
-<th style="text-align:left;">
-name
-</th>
-<th style="text-align:left;">
-order_number
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> customer_pk </th>
+   <th style="text-align:left;"> name </th>
+   <th style="text-align:left;"> order_number </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:left;">
-Summit Farm Supply
-</td>
-<td style="text-align:left;">
-SO-5003
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:left;">
-Summit Farm Supply
-</td>
-<td style="text-align:left;">
-SO-5012
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:left;">
-Cedar Creek Home Center
-</td>
-<td style="text-align:left;">
-SO-5002
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:left;">
-Cedar Creek Home Center
-</td>
-<td style="text-align:left;">
-SO-5007
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Summit Farm Supply </td>
+   <td style="text-align:left;"> SO-5003 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Summit Farm Supply </td>
+   <td style="text-align:left;"> SO-5012 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Cedar Creek Home Center </td>
+   <td style="text-align:left;"> SO-5002 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Cedar Creek Home Center </td>
+   <td style="text-align:left;"> SO-5007 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -3495,109 +2584,55 @@ Table&nbsp;3.36: Every Order Line for the GC-300, with Its Customer
 <span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> p.product_number <span class="op">=</span> <span class="st">'GC-300'</span></span>
 <span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> c.customer_number, o.order_number;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-customer_number
-</th>
-<th style="text-align:left;">
-name
-</th>
-<th style="text-align:left;">
-order_number
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> customer_number </th>
+   <th style="text-align:left;"> name </th>
+   <th style="text-align:left;"> order_number </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-C-1001
-</td>
-<td style="text-align:left;">
-Riverside Hardware
-</td>
-<td style="text-align:left;">
-SO-5001
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1001
-</td>
-<td style="text-align:left;">
-Riverside Hardware
-</td>
-<td style="text-align:left;">
-SO-5004
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1002
-</td>
-<td style="text-align:left;">
-Summit Farm Supply
-</td>
-<td style="text-align:left;">
-SO-5003
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1002
-</td>
-<td style="text-align:left;">
-Summit Farm Supply
-</td>
-<td style="text-align:left;">
-SO-5012
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1003
-</td>
-<td style="text-align:left;">
-Cedar Creek Home Center
-</td>
-<td style="text-align:left;">
-SO-5007
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1004
-</td>
-<td style="text-align:left;">
-Midtown Tool Supply
-</td>
-<td style="text-align:left;">
-SO-5005
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1006
-</td>
-<td style="text-align:left;">
-Lakeside Distributors
-</td>
-<td style="text-align:left;">
-SO-5011
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1007
-</td>
-<td style="text-align:left;">
-Tri-County Farm and Home
-</td>
-<td style="text-align:left;">
-SO-5009
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> C-1001 </td>
+   <td style="text-align:left;"> Riverside Hardware </td>
+   <td style="text-align:left;"> SO-5001 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1001 </td>
+   <td style="text-align:left;"> Riverside Hardware </td>
+   <td style="text-align:left;"> SO-5004 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1002 </td>
+   <td style="text-align:left;"> Summit Farm Supply </td>
+   <td style="text-align:left;"> SO-5003 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1002 </td>
+   <td style="text-align:left;"> Summit Farm Supply </td>
+   <td style="text-align:left;"> SO-5012 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1003 </td>
+   <td style="text-align:left;"> Cedar Creek Home Center </td>
+   <td style="text-align:left;"> SO-5007 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1004 </td>
+   <td style="text-align:left;"> Midtown Tool Supply </td>
+   <td style="text-align:left;"> SO-5005 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1006 </td>
+   <td style="text-align:left;"> Lakeside Distributors </td>
+   <td style="text-align:left;"> SO-5011 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1007 </td>
+   <td style="text-align:left;"> Tri-County Farm and Home </td>
+   <td style="text-align:left;"> SO-5009 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -3622,66 +2657,38 @@ Table&nbsp;3.37: The Customers Who Ordered the GC-300
 <span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> p.product_number <span class="op">=</span> <span class="st">'GC-300'</span></span>
 <span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> c.customer_number;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-customer_number
-</th>
-<th style="text-align:left;">
-name
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> customer_number </th>
+   <th style="text-align:left;"> name </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-C-1001
-</td>
-<td style="text-align:left;">
-Riverside Hardware
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1002
-</td>
-<td style="text-align:left;">
-Summit Farm Supply
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1003
-</td>
-<td style="text-align:left;">
-Cedar Creek Home Center
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1004
-</td>
-<td style="text-align:left;">
-Midtown Tool Supply
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1006
-</td>
-<td style="text-align:left;">
-Lakeside Distributors
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1007
-</td>
-<td style="text-align:left;">
-Tri-County Farm and Home
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> C-1001 </td>
+   <td style="text-align:left;"> Riverside Hardware </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1002 </td>
+   <td style="text-align:left;"> Summit Farm Supply </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1003 </td>
+   <td style="text-align:left;"> Cedar Creek Home Center </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1004 </td>
+   <td style="text-align:left;"> Midtown Tool Supply </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1006 </td>
+   <td style="text-align:left;"> Lakeside Distributors </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1007 </td>
+   <td style="text-align:left;"> Tri-County Farm and Home </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -3708,42 +2715,26 @@ Table&nbsp;3.38: Pairs of Products Ordered Together
 <span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a> <span class="kw">AND</span> b.product_fk <span class="op">&gt;</span> a.product_fk</span>
 <span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> first_product, second_product;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-first_product
-</th>
-<th style="text-align:right;">
-second_product
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> first_product </th>
+   <th style="text-align:right;"> second_product </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-2
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-3
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-3
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 2 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 3 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 3 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -3771,76 +2762,40 @@ Table&nbsp;3.39: Three Customers and Their Orders, with a Left Join
 <span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> c.customer_pk <span class="kw">IN</span> (<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">8</span>)</span>
 <span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> c.customer_pk, o.order_number;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-customer_pk
-</th>
-<th style="text-align:left;">
-name
-</th>
-<th style="text-align:left;">
-order_number
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> customer_pk </th>
+   <th style="text-align:left;"> name </th>
+   <th style="text-align:left;"> order_number </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:left;">
-Summit Farm Supply
-</td>
-<td style="text-align:left;">
-SO-5003
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:left;">
-Summit Farm Supply
-</td>
-<td style="text-align:left;">
-SO-5012
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:left;">
-Cedar Creek Home Center
-</td>
-<td style="text-align:left;">
-SO-5002
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:left;">
-Cedar Creek Home Center
-</td>
-<td style="text-align:left;">
-SO-5007
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-8
-</td>
-<td style="text-align:left;">
-Northgate Hardware
-</td>
-<td style="text-align:left;">
-NULL
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Summit Farm Supply </td>
+   <td style="text-align:left;"> SO-5003 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Summit Farm Supply </td>
+   <td style="text-align:left;"> SO-5012 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Cedar Creek Home Center </td>
+   <td style="text-align:left;"> SO-5002 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Cedar Creek Home Center </td>
+   <td style="text-align:left;"> SO-5007 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 8 </td>
+   <td style="text-align:left;"> Northgate Hardware </td>
+   <td style="text-align:left;"> NULL </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -3875,65 +2830,35 @@ Table&nbsp;3.40: The February Condition in WHERE
 <span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> o.order_date <span class="op">&lt;</span> <span class="dt">DATE</span> <span class="st">'2026-03-01'</span></span>
 <span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> c.name;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-name
-</th>
-<th style="text-align:left;">
-order_number
-</th>
-<th style="text-align:left;">
-order_date
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> name </th>
+   <th style="text-align:left;"> order_number </th>
+   <th style="text-align:left;"> order_date </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-Cedar Creek Home Center
-</td>
-<td style="text-align:left;">
-SO-5007
-</td>
-<td style="text-align:left;">
-2026-02-03
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Prairie Garden Center
-</td>
-<td style="text-align:left;">
-SO-5008
-</td>
-<td style="text-align:left;">
-2026-02-11
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Riverside Hardware
-</td>
-<td style="text-align:left;">
-SO-5010
-</td>
-<td style="text-align:left;">
-2026-02-24
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Tri-County Farm and Home
-</td>
-<td style="text-align:left;">
-SO-5009
-</td>
-<td style="text-align:left;">
-2026-02-18
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> Cedar Creek Home Center </td>
+   <td style="text-align:left;"> SO-5007 </td>
+   <td style="text-align:left;"> 2026-02-03 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Prairie Garden Center </td>
+   <td style="text-align:left;"> SO-5008 </td>
+   <td style="text-align:left;"> 2026-02-11 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Riverside Hardware </td>
+   <td style="text-align:left;"> SO-5010 </td>
+   <td style="text-align:left;"> 2026-02-24 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Tri-County Farm and Home </td>
+   <td style="text-align:left;"> SO-5009 </td>
+   <td style="text-align:left;"> 2026-02-18 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -3955,109 +2880,55 @@ Table&nbsp;3.41: The February Condition in ON
 <span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a> <span class="kw">AND</span> o.order_date <span class="op">&lt;</span> <span class="dt">DATE</span> <span class="st">'2026-03-01'</span></span>
 <span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> c.name;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-name
-</th>
-<th style="text-align:left;">
-order_number
-</th>
-<th style="text-align:left;">
-order_date
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> name </th>
+   <th style="text-align:left;"> order_number </th>
+   <th style="text-align:left;"> order_date </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-Cedar Creek Home Center
-</td>
-<td style="text-align:left;">
-SO-5007
-</td>
-<td style="text-align:left;">
-2026-02-03
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Lakeside Distributors
-</td>
-<td style="text-align:left;">
-NULL
-</td>
-<td style="text-align:left;">
-NULL
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Midtown Tool Supply
-</td>
-<td style="text-align:left;">
-NULL
-</td>
-<td style="text-align:left;">
-NULL
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Northgate Hardware
-</td>
-<td style="text-align:left;">
-NULL
-</td>
-<td style="text-align:left;">
-NULL
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Prairie Garden Center
-</td>
-<td style="text-align:left;">
-SO-5008
-</td>
-<td style="text-align:left;">
-2026-02-11
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Riverside Hardware
-</td>
-<td style="text-align:left;">
-SO-5010
-</td>
-<td style="text-align:left;">
-2026-02-24
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Summit Farm Supply
-</td>
-<td style="text-align:left;">
-NULL
-</td>
-<td style="text-align:left;">
-NULL
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Tri-County Farm and Home
-</td>
-<td style="text-align:left;">
-SO-5009
-</td>
-<td style="text-align:left;">
-2026-02-18
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> Cedar Creek Home Center </td>
+   <td style="text-align:left;"> SO-5007 </td>
+   <td style="text-align:left;"> 2026-02-03 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Lakeside Distributors </td>
+   <td style="text-align:left;"> NULL </td>
+   <td style="text-align:left;"> NULL </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Midtown Tool Supply </td>
+   <td style="text-align:left;"> NULL </td>
+   <td style="text-align:left;"> NULL </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Northgate Hardware </td>
+   <td style="text-align:left;"> NULL </td>
+   <td style="text-align:left;"> NULL </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Prairie Garden Center </td>
+   <td style="text-align:left;"> SO-5008 </td>
+   <td style="text-align:left;"> 2026-02-11 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Riverside Hardware </td>
+   <td style="text-align:left;"> SO-5010 </td>
+   <td style="text-align:left;"> 2026-02-24 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Summit Farm Supply </td>
+   <td style="text-align:left;"> NULL </td>
+   <td style="text-align:left;"> NULL </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Tri-County Farm and Home </td>
+   <td style="text-align:left;"> SO-5009 </td>
+   <td style="text-align:left;"> 2026-02-18 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -4082,26 +2953,18 @@ Table&nbsp;3.42: Products That Have Never Been Ordered
 <span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">ON</span> l.product_fk <span class="op">=</span> p.product_pk</span>
 <span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> l.order_line_pk <span class="kw">IS</span> <span class="kw">NULL</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-product_number
-</th>
-<th style="text-align:left;">
-description
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> product_number </th>
+   <th style="text-align:left;"> description </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-GC-400
-</td>
-<td style="text-align:left;">
-Poly garden cart
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> GC-400 </td>
+   <td style="text-align:left;"> Poly garden cart </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -4131,26 +2994,18 @@ Table&nbsp;3.43: Products Priced Above the HT-200
 <span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>                    <span class="kw">FROM</span> distribution.product</span>
 <span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>                    <span class="kw">WHERE</span> product_number <span class="op">=</span> <span class="st">'HT-200'</span>);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-product_number
-</th>
-<th style="text-align:right;">
-list_price
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> product_number </th>
+   <th style="text-align:right;"> list_price </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-GC-400
-</td>
-<td style="text-align:right;">
-149.00
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> GC-400 </td>
+   <td style="text-align:right;"> 149.00 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -4172,34 +3027,22 @@ Table&nbsp;3.44: Customers Who Ordered in March 2026
 <span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>       <span class="kw">FROM</span> distribution.customer_order</span>
 <span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a>       <span class="kw">WHERE</span> order_date <span class="op">&gt;=</span> <span class="dt">DATE</span> <span class="st">'2026-03-01'</span>);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-customer_number
-</th>
-<th style="text-align:left;">
-name
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> customer_number </th>
+   <th style="text-align:left;"> name </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-C-1006
-</td>
-<td style="text-align:left;">
-Lakeside Distributors
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1002
-</td>
-<td style="text-align:left;">
-Summit Farm Supply
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> C-1006 </td>
+   <td style="text-align:left;"> Lakeside Distributors </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1002 </td>
+   <td style="text-align:left;"> Summit Farm Supply </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -4219,20 +3062,17 @@ Table&nbsp;3.45: The Request Written with NOT IN
 <span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> order_date <span class="kw">NOT</span> <span class="kw">IN</span> (<span class="kw">SELECT</span> requested_ship_date</span>
 <span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>                         <span class="kw">FROM</span> distribution.customer_order);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-order_number
-</th>
-<th style="text-align:left;">
-order_date
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> order_number </th>
+   <th style="text-align:left;"> order_date </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-</tr>
+  <tr>
+
+  </tr>
 </tbody>
 </table>
 </div>
@@ -4254,34 +3094,22 @@ Table&nbsp;3.46: Products Short in Some Warehouse
 <span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>              <span class="kw">WHERE</span> s.product_fk <span class="op">=</span> p.product_pk</span>
 <span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>                <span class="kw">AND</span> s.quantity_on_hand <span class="op">&lt;=</span> s.reorder_point);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-product_number
-</th>
-<th style="text-align:left;">
-description
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> product_number </th>
+   <th style="text-align:left;"> description </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-GC-300
-</td>
-<td style="text-align:left;">
-Steel garden cart
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-GC-400
-</td>
-<td style="text-align:left;">
-Poly garden cart
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> GC-300 </td>
+   <td style="text-align:left;"> Steel garden cart </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> GC-400 </td>
+   <td style="text-align:left;"> Poly garden cart </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -4303,82 +3131,46 @@ Table&nbsp;3.47: The March Customers, with an Unqualified Column
 <span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>       <span class="kw">FROM</span> distribution.customer_order</span>
 <span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>       <span class="kw">WHERE</span> order_date <span class="op">&gt;=</span> <span class="dt">DATE</span> <span class="st">'2026-03-01'</span>);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-customer_number
-</th>
-<th style="text-align:left;">
-name
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> customer_number </th>
+   <th style="text-align:left;"> name </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-C-1001
-</td>
-<td style="text-align:left;">
-Riverside Hardware
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1002
-</td>
-<td style="text-align:left;">
-Summit Farm Supply
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1003
-</td>
-<td style="text-align:left;">
-Cedar Creek Home Center
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1004
-</td>
-<td style="text-align:left;">
-Midtown Tool Supply
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1005
-</td>
-<td style="text-align:left;">
-Prairie Garden Center
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1006
-</td>
-<td style="text-align:left;">
-Lakeside Distributors
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1007
-</td>
-<td style="text-align:left;">
-Tri-County Farm and Home
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1008
-</td>
-<td style="text-align:left;">
-Northgate Hardware
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> C-1001 </td>
+   <td style="text-align:left;"> Riverside Hardware </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1002 </td>
+   <td style="text-align:left;"> Summit Farm Supply </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1003 </td>
+   <td style="text-align:left;"> Cedar Creek Home Center </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1004 </td>
+   <td style="text-align:left;"> Midtown Tool Supply </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1005 </td>
+   <td style="text-align:left;"> Prairie Garden Center </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1006 </td>
+   <td style="text-align:left;"> Lakeside Distributors </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1007 </td>
+   <td style="text-align:left;"> Tri-County Farm and Home </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1008 </td>
+   <td style="text-align:left;"> Northgate Hardware </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -4400,106 +3192,58 @@ Table&nbsp;3.48: The Request Written with NOT EXISTS
 <span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>       <span class="kw">FROM</span> distribution.customer_order <span class="kw">AS</span> r</span>
 <span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a>       <span class="kw">WHERE</span> r.requested_ship_date <span class="op">=</span> o.order_date);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-order_number
-</th>
-<th style="text-align:left;">
-order_date
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> order_number </th>
+   <th style="text-align:left;"> order_date </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-SO-5001
-</td>
-<td style="text-align:left;">
-2026-01-05
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5002
-</td>
-<td style="text-align:left;">
-2026-01-07
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5004
-</td>
-<td style="text-align:left;">
-2026-01-15
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5005
-</td>
-<td style="text-align:left;">
-2026-01-21
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5006
-</td>
-<td style="text-align:left;">
-2026-01-28
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5007
-</td>
-<td style="text-align:left;">
-2026-02-03
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5008
-</td>
-<td style="text-align:left;">
-2026-02-11
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5009
-</td>
-<td style="text-align:left;">
-2026-02-18
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5010
-</td>
-<td style="text-align:left;">
-2026-02-24
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5011
-</td>
-<td style="text-align:left;">
-2026-03-04
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5012
-</td>
-<td style="text-align:left;">
-2026-03-10
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> SO-5001 </td>
+   <td style="text-align:left;"> 2026-01-05 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5002 </td>
+   <td style="text-align:left;"> 2026-01-07 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5004 </td>
+   <td style="text-align:left;"> 2026-01-15 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5005 </td>
+   <td style="text-align:left;"> 2026-01-21 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5006 </td>
+   <td style="text-align:left;"> 2026-01-28 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5007 </td>
+   <td style="text-align:left;"> 2026-02-03 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5008 </td>
+   <td style="text-align:left;"> 2026-02-11 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5009 </td>
+   <td style="text-align:left;"> 2026-02-18 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5010 </td>
+   <td style="text-align:left;"> 2026-02-24 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5011 </td>
+   <td style="text-align:left;"> 2026-03-04 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5012 </td>
+   <td style="text-align:left;"> 2026-03-10 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -4546,26 +3290,18 @@ Table&nbsp;3.49: Operators Certified on Every Machine in Machining
 <span id="cb46-10"><a href="#cb46-10" aria-hidden="true" tabindex="-1"></a>              <span class="kw">WHERE</span> c.operator_fk <span class="op">=</span> o.operator_pk</span>
 <span id="cb46-11"><a href="#cb46-11" aria-hidden="true" tabindex="-1"></a>                <span class="kw">AND</span> c.machine_fk <span class="op">=</span> m.machine_pk));</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-employee_number
-</th>
-<th style="text-align:left;">
-name
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> employee_number </th>
+   <th style="text-align:left;"> name </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-E-202
-</td>
-<td style="text-align:left;">
-James Carter
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> E-202 </td>
+   <td style="text-align:left;"> James Carter </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -4674,35 +3410,25 @@ Table&nbsp;3.51: Work Centers in Which Every Machine Has a Certified Operator
 <span id="cb47-10"><a href="#cb47-10" aria-hidden="true" tabindex="-1"></a>              <span class="kw">WHERE</span> c.machine_fk <span class="op">=</span> m.machine_pk))</span>
 <span id="cb47-11"><a href="#cb47-11" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> w.name;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-name
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> name </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-Assembly
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Machining
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Paint
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Saw
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> Assembly </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Machining </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Paint </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Saw </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -4730,82 +3456,46 @@ Table&nbsp;3.52: Cities with a Customer or a Warehouse
 <span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> distribution.warehouse</span>
 <span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> state, city;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-city
-</th>
-<th style="text-align:left;">
-state
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> city </th>
+   <th style="text-align:left;"> state </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-Bentonville
-</td>
-<td style="text-align:left;">
-AR
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Fayetteville
-</td>
-<td style="text-align:left;">
-AR
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Fort Smith
-</td>
-<td style="text-align:left;">
-AR
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Little Rock
-</td>
-<td style="text-align:left;">
-AR
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Springdale
-</td>
-<td style="text-align:left;">
-AR
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Joplin
-</td>
-<td style="text-align:left;">
-MO
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Springfield
-</td>
-<td style="text-align:left;">
-MO
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-Tulsa
-</td>
-<td style="text-align:left;">
-OK
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> Bentonville </td>
+   <td style="text-align:left;"> AR </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Fayetteville </td>
+   <td style="text-align:left;"> AR </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Fort Smith </td>
+   <td style="text-align:left;"> AR </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Little Rock </td>
+   <td style="text-align:left;"> AR </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Springdale </td>
+   <td style="text-align:left;"> AR </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Joplin </td>
+   <td style="text-align:left;"> MO </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Springfield </td>
+   <td style="text-align:left;"> MO </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> Tulsa </td>
+   <td style="text-align:left;"> OK </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -4828,25 +3518,19 @@ Table&nbsp;3.53: Customers Who Ordered in Both January and March
 <span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> distribution.customer_order</span>
 <span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> order_date <span class="op">&gt;=</span> <span class="dt">DATE</span> <span class="st">'2026-03-01'</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-customer_fk
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> customer_fk </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-6
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 6 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -4867,20 +3551,16 @@ Table&nbsp;3.54: Customers Who Have Never Ordered
 <span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> customer_fk</span>
 <span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> distribution.customer_order;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-customer_pk
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> customer_pk </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-8
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 8 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -4909,76 +3589,40 @@ Table&nbsp;3.55: The Left Join of the Three Customers, Written as a Union
 <span id="cb51-12"><a href="#cb51-12" aria-hidden="true" tabindex="-1"></a>                  <span class="kw">WHERE</span> o.customer_fk <span class="op">=</span> c.customer_pk)</span>
 <span id="cb51-13"><a href="#cb51-13" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> customer_pk, order_number;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-customer_pk
-</th>
-<th style="text-align:left;">
-name
-</th>
-<th style="text-align:left;">
-order_number
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> customer_pk </th>
+   <th style="text-align:left;"> name </th>
+   <th style="text-align:left;"> order_number </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:left;">
-Summit Farm Supply
-</td>
-<td style="text-align:left;">
-SO-5003
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:left;">
-Summit Farm Supply
-</td>
-<td style="text-align:left;">
-SO-5012
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:left;">
-Cedar Creek Home Center
-</td>
-<td style="text-align:left;">
-SO-5002
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:left;">
-Cedar Creek Home Center
-</td>
-<td style="text-align:left;">
-SO-5007
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-8
-</td>
-<td style="text-align:left;">
-Northgate Hardware
-</td>
-<td style="text-align:left;">
-NULL
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Summit Farm Supply </td>
+   <td style="text-align:left;"> SO-5003 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> Summit Farm Supply </td>
+   <td style="text-align:left;"> SO-5012 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Cedar Creek Home Center </td>
+   <td style="text-align:left;"> SO-5002 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> Cedar Creek Home Center </td>
+   <td style="text-align:left;"> SO-5007 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 8 </td>
+   <td style="text-align:left;"> Northgate Hardware </td>
+   <td style="text-align:left;"> NULL </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -5007,109 +3651,55 @@ Table&nbsp;3.56: Order Lines Worth $1,000 or More, with a CTE
 <span id="cb52-8"><a href="#cb52-8" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> line_value <span class="op">&gt;=</span> <span class="dv">1000</span></span>
 <span id="cb52-9"><a href="#cb52-9" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> line_value <span class="kw">DESC</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-customer_order_fk
-</th>
-<th style="text-align:right;">
-line_number
-</th>
-<th style="text-align:right;">
-line_value
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> customer_order_fk </th>
+   <th style="text-align:right;"> line_number </th>
+   <th style="text-align:right;"> line_value </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-11
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-2460.00
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-6
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-2100.00
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-1780.00
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-11
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-1344.00
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-9
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-1335.00
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-6
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-1320.00
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-9
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-1150.00
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:right;">
-1020.00
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 11 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 2460.00 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 2100.00 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 1780.00 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 11 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 1344.00 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 9 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 1335.00 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 6 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 1320.00 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 9 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 1150.00 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:right;"> 1020.00 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -5143,66 +3733,38 @@ Table&nbsp;3.57: Customers Who Have Ordered a Product That Is Now Short
 <span id="cb53-17"><a href="#cb53-17" aria-hidden="true" tabindex="-1"></a>  <span class="kw">ON</span> b.customer_fk <span class="op">=</span> c.customer_pk</span>
 <span id="cb53-18"><a href="#cb53-18" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> c.customer_number;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-customer_number
-</th>
-<th style="text-align:left;">
-name
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> customer_number </th>
+   <th style="text-align:left;"> name </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-C-1001
-</td>
-<td style="text-align:left;">
-Riverside Hardware
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1002
-</td>
-<td style="text-align:left;">
-Summit Farm Supply
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1003
-</td>
-<td style="text-align:left;">
-Cedar Creek Home Center
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1004
-</td>
-<td style="text-align:left;">
-Midtown Tool Supply
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1006
-</td>
-<td style="text-align:left;">
-Lakeside Distributors
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-C-1007
-</td>
-<td style="text-align:left;">
-Tri-County Farm and Home
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> C-1001 </td>
+   <td style="text-align:left;"> Riverside Hardware </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1002 </td>
+   <td style="text-align:left;"> Summit Farm Supply </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1003 </td>
+   <td style="text-align:left;"> Cedar Creek Home Center </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1004 </td>
+   <td style="text-align:left;"> Midtown Tool Supply </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1006 </td>
+   <td style="text-align:left;"> Lakeside Distributors </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> C-1007 </td>
+   <td style="text-align:left;"> Tri-County Farm and Home </td>
+  </tr>
 </tbody>
 </table>
 </div>

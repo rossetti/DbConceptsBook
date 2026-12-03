@@ -328,6 +328,7 @@ div.csl-indent {
     <a href="./slides/index.html" title="Lecture Slides" class="quarto-navigation-tool px-1" aria-label="Lecture Slides"><i class="bi bi-easel"></i></a>
     <a href="./activities/index.html" title="Class Activities" class="quarto-navigation-tool px-1" aria-label="Class Activities"><i class="bi bi-people"></i></a>
     <a href="./interactive/index.html" title="Companion" class="quarto-navigation-tool px-1" aria-label="Companion"><i class="bi bi-ui-checks"></i></a>
+    <a href="./workbench/index.html" title="SQL Workbench" class="quarto-navigation-tool px-1" aria-label="SQL Workbench"><i class="bi bi-database"></i></a>
     <a href="./dbconcepts-book.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
   <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
@@ -612,7 +613,7 @@ div.csl-indent {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The scripts are in the companion code: <code>code/sql/distribution/d1-customer.sql</code>, <code>d2-customer-order.sql</code>, and <code>d3-product-order-line.sql</code>. They create tables your <code>dbconcepts</code> database already holds, so run there they would fail. To watch them build the tables from nothing, run <code>code/sql/load/through-d3.sql</code>, which runs all three after removing the book’s schemas, and then <code>through-q.sql</code> to return the database to the state the other chapters use. A query shown with its result after a change runs against a copy of the database that is discarded afterward, so the change never reaches yours; the text says which change each result assumes.</p>
+<p>The scripts are in the companion code: <code>code/sql/distribution/d1-customer.sql</code>, <code>d2-customer-order.sql</code>, and <code>d3-product-order-line.sql</code>. They create tables your <code>dbconcepts</code> database already holds, so run there they would fail. To watch them build the tables from nothing, run <code>code/sql/load/through-d3.sql</code>, which runs all three after removing the book’s schemas, and then <code>through-q.sql</code> to return the database to the state the other chapters use. A query shown with its result after a change runs against a copy of the database that is discarded afterward, so the change never reaches yours; the text says which change each result assumes. The SQL workbench (<a href="13-AppPostgreSQLSetup.html#sec-apppostgres-workbench" class="quarto-xref"><span>Section A.7</span></a>) works the same way: it undoes each run, so a change and the query that shows its effect must run together, in one run.</p>
 </div>
 </div>
 <section id="sec-ddl-postgres" class="level2" data-number="8.1">
@@ -691,74 +692,42 @@ Table&nbsp;8.2: The Data Types of the Book’s Database
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> data_type</span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> <span class="kw">columns</span> <span class="kw">DESC</span>, data_type;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-data_type
-</th>
-<th style="text-align:right;">
-columns
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> data_type </th>
+   <th style="text-align:right;"> columns </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-integer
-</td>
-<td style="text-align:right;">
-73
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-character varying
-</td>
-<td style="text-align:right;">
-36
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-numeric
-</td>
-<td style="text-align:right;">
-16
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-date
-</td>
-<td style="text-align:right;">
-10
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-character
-</td>
-<td style="text-align:right;">
-3
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-boolean
-</td>
-<td style="text-align:right;">
-1
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-timestamp without time zone
-</td>
-<td style="text-align:right;">
-1
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> integer </td>
+   <td style="text-align:right;"> 73 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> character varying </td>
+   <td style="text-align:right;"> 36 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> numeric </td>
+   <td style="text-align:right;"> 16 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> date </td>
+   <td style="text-align:right;"> 10 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> character </td>
+   <td style="text-align:right;"> 3 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> boolean </td>
+   <td style="text-align:right;"> 1 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> timestamp without time zone </td>
+   <td style="text-align:right;"> 1 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -779,38 +748,22 @@ Table&nbsp;8.3: Adding 0.1 and 0.2 as Floating-Point and as Exact Numbers
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>       <span class="fl">0.1</span>:<span class="ch">:DOUBLE</span> <span class="dt">PRECISION</span> <span class="op">+</span> <span class="fl">0.2</span> <span class="op">=</span> <span class="fl">0.3</span> <span class="kw">AS</span> double_equal,</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>       <span class="fl">0.1</span>:<span class="ch">:NUMERIC</span> <span class="op">+</span> <span class="fl">0.2</span> <span class="op">=</span> <span class="fl">0.3</span> <span class="kw">AS</span> numeric_equal;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-double_sum
-</th>
-<th style="text-align:right;">
-numeric_sum
-</th>
-<th style="text-align:left;">
-double_equal
-</th>
-<th style="text-align:left;">
-numeric_equal
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> double_sum </th>
+   <th style="text-align:right;"> numeric_sum </th>
+   <th style="text-align:left;"> double_equal </th>
+   <th style="text-align:left;"> numeric_equal </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-0.30000000000000004
-</td>
-<td style="text-align:right;">
-0.3
-</td>
-<td style="text-align:left;">
-false
-</td>
-<td style="text-align:left;">
-true
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 0.30000000000000004 </td>
+   <td style="text-align:right;"> 0.3 </td>
+   <td style="text-align:left;"> false </td>
+   <td style="text-align:left;"> true </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -828,26 +781,18 @@ Table&nbsp;8.4: A REAL Value as Printed and as Stored
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="fl">32.38</span>:<span class="ch">:REAL</span> <span class="kw">AS</span> real_value,</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>       <span class="fl">32.38</span>:<span class="ch">:REAL</span>:<span class="ch">:DOUBLE</span> <span class="dt">PRECISION</span> <span class="kw">AS</span> stored_value;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-real_value
-</th>
-<th style="text-align:right;">
-stored_value
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> real_value </th>
+   <th style="text-align:right;"> stored_value </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-32.38
-</td>
-<td style="text-align:right;">
-32.380001068115234
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 32.38 </td>
+   <td style="text-align:right;"> 32.380001068115234 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -866,26 +811,18 @@ Table&nbsp;8.5: A Postal Code Stored as a Number and as Text
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span> <span class="st">'07201'</span>:<span class="ch">:INTEGER</span> <span class="kw">AS</span> as_integer,</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>       <span class="st">'07201'</span>:<span class="ch">:VARCHAR</span>(<span class="dv">5</span>) <span class="kw">AS</span> as_text;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-as_integer
-</th>
-<th style="text-align:left;">
-as_text
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> as_integer </th>
+   <th style="text-align:left;"> as_text </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-7201
-</td>
-<td style="text-align:left;">
-07201
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 7201 </td>
+   <td style="text-align:left;"> 07201 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1032,74 +969,42 @@ Table&nbsp;8.7: The Constraints of the Order Line Table
 <span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">AND</span> constraint_name <span class="kw">NOT</span> <span class="kw">LIKE</span> <span class="st">'%not_null'</span></span>
 <span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> constraint_type, constraint_name;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-constraint_name
-</th>
-<th style="text-align:left;">
-constraint_type
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> constraint_name </th>
+   <th style="text-align:left;"> constraint_type </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-order_line_line_number_check
-</td>
-<td style="text-align:left;">
-CHECK
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-order_line_quantity_check
-</td>
-<td style="text-align:left;">
-CHECK
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-order_line_unit_price_check
-</td>
-<td style="text-align:left;">
-CHECK
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-order_line_customer_order_fk_fkey
-</td>
-<td style="text-align:left;">
-FOREIGN KEY
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-order_line_product_fk_fkey
-</td>
-<td style="text-align:left;">
-FOREIGN KEY
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-order_line_pkey
-</td>
-<td style="text-align:left;">
-PRIMARY KEY
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-order_line_customer_order_fk_line_number_key
-</td>
-<td style="text-align:left;">
-UNIQUE
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> order_line_line_number_check </td>
+   <td style="text-align:left;"> CHECK </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> order_line_quantity_check </td>
+   <td style="text-align:left;"> CHECK </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> order_line_unit_price_check </td>
+   <td style="text-align:left;"> CHECK </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> order_line_customer_order_fk_fkey </td>
+   <td style="text-align:left;"> FOREIGN KEY </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> order_line_product_fk_fkey </td>
+   <td style="text-align:left;"> FOREIGN KEY </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> order_line_pkey </td>
+   <td style="text-align:left;"> PRIMARY KEY </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> order_line_customer_order_fk_line_number_key </td>
+   <td style="text-align:left;"> UNIQUE </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1230,7 +1135,7 @@ HINT:  Use DROP ... CASCADE to drop the dependent objects too.</code></pre>
 <span id="cb24-19"><a href="#cb24-19" aria-hidden="true" tabindex="-1"></a>    <span class="kw">WHERE</span> product_number <span class="op">=</span> <span class="st">'HT-200'</span>), <span class="dv">10</span>, <span class="fl">139.00</span>);</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><em>The result.</em> After the three statements, a query joins the new rows back together:</p>
-<div id="tbl-ddl-so5018" class="cell quarto-float quarto-figure quarto-figure-left anchored" data-changes="[&quot;ins-rogers&quot;,&quot;ins-so5018&quot;,&quot;ins-so5018-lines&quot;]" data-stage="d3">
+<div id="tbl-ddl-so5018" class="cell quarto-float quarto-figure quarto-figure-left anchored" data-stage="d3" data-changes="[&quot;ins-rogers&quot;,&quot;ins-so5018&quot;,&quot;ins-so5018-lines&quot;]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ddl-so5018-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;8.8: Order SO-5018 After the Three Inserts
@@ -1249,102 +1154,46 @@ Table&nbsp;8.8: Order SO-5018 After the Three Inserts
 <span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> c.customer_number <span class="op">=</span> <span class="st">'C-1009'</span></span>
 <span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> l.line_number;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-customer_pk
-</th>
-<th style="text-align:right;">
-customer_order_pk
-</th>
-<th style="text-align:right;">
-line_number
-</th>
-<th style="text-align:left;">
-product_number
-</th>
-<th style="text-align:right;">
-quantity
-</th>
-<th style="text-align:right;">
-unit_price
-</th>
-<th style="text-align:right;">
-value
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> customer_pk </th>
+   <th style="text-align:right;"> customer_order_pk </th>
+   <th style="text-align:right;"> line_number </th>
+   <th style="text-align:left;"> product_number </th>
+   <th style="text-align:right;"> quantity </th>
+   <th style="text-align:right;"> unit_price </th>
+   <th style="text-align:right;"> value </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-9
-</td>
-<td style="text-align:right;">
-13
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:left;">
-GC-300
-</td>
-<td style="text-align:right;">
-8
-</td>
-<td style="text-align:right;">
-119.00
-</td>
-<td style="text-align:right;">
-952.00
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-9
-</td>
-<td style="text-align:right;">
-13
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:left;">
-HT-100
-</td>
-<td style="text-align:right;">
-12
-</td>
-<td style="text-align:right;">
-89.00
-</td>
-<td style="text-align:right;">
-1068.00
-</td>
-</tr>
-<tr>
-<td style="text-align:right;">
-9
-</td>
-<td style="text-align:right;">
-13
-</td>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:left;">
-HT-200
-</td>
-<td style="text-align:right;">
-10
-</td>
-<td style="text-align:right;">
-139.00
-</td>
-<td style="text-align:right;">
-1390.00
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 9 </td>
+   <td style="text-align:right;"> 13 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> GC-300 </td>
+   <td style="text-align:right;"> 8 </td>
+   <td style="text-align:right;"> 119.00 </td>
+   <td style="text-align:right;"> 952.00 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 9 </td>
+   <td style="text-align:right;"> 13 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> HT-100 </td>
+   <td style="text-align:right;"> 12 </td>
+   <td style="text-align:right;"> 89.00 </td>
+   <td style="text-align:right;"> 1068.00 </td>
+  </tr>
+  <tr>
+   <td style="text-align:right;"> 9 </td>
+   <td style="text-align:right;"> 13 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> HT-200 </td>
+   <td style="text-align:right;"> 10 </td>
+   <td style="text-align:right;"> 139.00 </td>
+   <td style="text-align:right;"> 1390.00 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1383,43 +1232,25 @@ Table&nbsp;8.9: The Garden Carts’ Prices, Before and After a 5 Percent Increas
 <span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> product_number <span class="kw">LIKE</span> <span class="st">'GC-%'</span></span>
 <span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> product_number;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-product_number
-</th>
-<th style="text-align:right;">
-list_price
-</th>
-<th style="text-align:right;">
-new_price
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> product_number </th>
+   <th style="text-align:right;"> list_price </th>
+   <th style="text-align:right;"> new_price </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-GC-300
-</td>
-<td style="text-align:right;">
-119.00
-</td>
-<td style="text-align:right;">
-124.95
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-GC-400
-</td>
-<td style="text-align:right;">
-149.00
-</td>
-<td style="text-align:right;">
-156.45
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> GC-300 </td>
+   <td style="text-align:right;"> 119.00 </td>
+   <td style="text-align:right;"> 124.95 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> GC-400 </td>
+   <td style="text-align:right;"> 149.00 </td>
+   <td style="text-align:right;"> 156.45 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1432,7 +1263,7 @@ GC-400
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="kw">SET</span> list_price <span class="op">=</span> <span class="fu">ROUND</span>(list_price <span class="op">*</span> <span class="fl">1.05</span>, <span class="dv">2</span>)</span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> product_number <span class="kw">LIKE</span> <span class="st">'GC-%'</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="tbl-ddl-price-after" class="cell quarto-float quarto-figure quarto-figure-left anchored" data-changes="upd-cart-prices" data-stage="d3">
+<div id="tbl-ddl-price-after" class="cell quarto-float quarto-figure quarto-figure-left anchored" data-stage="d3" data-changes="upd-cart-prices">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ddl-price-after-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;8.10: The Product List After the Price Increase
@@ -1442,65 +1273,35 @@ Table&nbsp;8.10: The Product List After the Price Increase
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> distribution.product</span>
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> product_number;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-product_number
-</th>
-<th style="text-align:left;">
-description
-</th>
-<th style="text-align:right;">
-list_price
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> product_number </th>
+   <th style="text-align:left;"> description </th>
+   <th style="text-align:right;"> list_price </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-GC-300
-</td>
-<td style="text-align:left;">
-Steel garden cart
-</td>
-<td style="text-align:right;">
-124.95
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-GC-400
-</td>
-<td style="text-align:left;">
-Poly garden cart
-</td>
-<td style="text-align:right;">
-156.45
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-HT-100
-</td>
-<td style="text-align:left;">
-Two-wheel hand truck
-</td>
-<td style="text-align:right;">
-89.00
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-HT-200
-</td>
-<td style="text-align:left;">
-Convertible hand truck
-</td>
-<td style="text-align:right;">
-139.00
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> GC-300 </td>
+   <td style="text-align:left;"> Steel garden cart </td>
+   <td style="text-align:right;"> 124.95 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> GC-400 </td>
+   <td style="text-align:left;"> Poly garden cart </td>
+   <td style="text-align:right;"> 156.45 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> HT-100 </td>
+   <td style="text-align:left;"> Two-wheel hand truck </td>
+   <td style="text-align:right;"> 89.00 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> HT-200 </td>
+   <td style="text-align:left;"> Convertible hand truck </td>
+   <td style="text-align:right;"> 139.00 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1532,34 +1333,22 @@ Table&nbsp;8.11: The Last Two Orders and Their Lines, Before the Deletion
 <span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> o.order_number</span>
 <span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> o.order_number;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-order_number
-</th>
-<th style="text-align:right;">
-lines
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> order_number </th>
+   <th style="text-align:right;"> lines </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-SO-5011
-</td>
-<td style="text-align:right;">
-2
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-SO-5012
-</td>
-<td style="text-align:right;">
-2
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> SO-5011 </td>
+   <td style="text-align:right;"> 2 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> SO-5012 </td>
+   <td style="text-align:right;"> 2 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1571,7 +1360,7 @@ SO-5012
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="kw">DELETE</span> <span class="kw">FROM</span> distribution.customer_order</span>
 <span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> order_number <span class="op">=</span> <span class="st">'SO-5012'</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="tbl-ddl-after-delete" class="cell quarto-float quarto-figure quarto-figure-left anchored" data-changes="del-so5012" data-stage="d5">
+<div id="tbl-ddl-after-delete" class="cell quarto-float quarto-figure quarto-figure-left anchored" data-stage="d5" data-changes="del-so5012">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ddl-after-delete-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;8.12: Order Lines Remaining After SO-5012 Is Deleted
@@ -1582,26 +1371,18 @@ Table&nbsp;8.12: Order Lines Remaining After SO-5012 Is Deleted
 <span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>         <span class="kw">AS</span> lines_of_so5012</span>
 <span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> distribution.order_line;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:right;">
-order_lines
-</th>
-<th style="text-align:right;">
-lines_of_so5012
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:right;"> order_lines </th>
+   <th style="text-align:right;"> lines_of_so5012 </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:right;">
-20
-</td>
-<td style="text-align:right;">
-0
-</td>
-</tr>
+  <tr>
+   <td style="text-align:right;"> 20 </td>
+   <td style="text-align:right;"> 0 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1666,7 +1447,7 @@ C-1011,Riverbend Home and Garden,Conway,AR</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>\<span class="kw">copy</span> distribution.customer_staging <span class="kw">FROM</span> <span class="st">'data/new-customers-raw.csv'</span> <span class="kw">WITH</span> (FORMAT csv, <span class="kw">HEADER</span> <span class="kw">true</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>A <code>\copy</code> command is one line, however long, and ends without a semicolon. psql answers <code>COPY 23</code>: the file holds 23 rows, although the sales department signed 22 customers. The staged rows are now examined with queries. The first looks for customer numbers that appear more than once:</p>
-<div id="tbl-ddl-staged-duplicates" class="cell quarto-float quarto-figure quarto-figure-left anchored" data-changes="[&quot;stage-create&quot;,&quot;stage-copy&quot;]" data-stage="d3">
+<div id="tbl-ddl-staged-duplicates" class="cell quarto-float quarto-figure quarto-figure-left anchored" data-stage="d3" data-changes="[&quot;stage-create&quot;,&quot;stage-copy&quot;]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ddl-staged-duplicates-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;8.13: Customer Numbers That Appear More Than Once in the File
@@ -1679,32 +1460,20 @@ Table&nbsp;8.13: Customer Numbers That Appear More Than Once in the File
 <span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> customer_number</span>
 <span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a><span class="kw">HAVING</span> <span class="fu">COUNT</span>(<span class="op">*</span>) <span class="op">&gt;</span> <span class="dv">1</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-customer_number
-</th>
-<th style="text-align:right;">
-copies
-</th>
-<th style="text-align:right;">
-different_versions
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> customer_number </th>
+   <th style="text-align:right;"> copies </th>
+   <th style="text-align:right;"> different_versions </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-C-1015
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:right;">
-1
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> C-1015 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:right;"> 1 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1712,7 +1481,7 @@ C-1015
 </figure>
 </div>
 <p>C-1015 appears twice, and both copies are the same, so one can be dropped. The second query looks for states that are not two capital letters, with the state shown between brackets so that a space is visible:</p>
-<div id="tbl-ddl-staged-states" class="cell quarto-float quarto-figure quarto-figure-left anchored" data-changes="[&quot;stage-create&quot;,&quot;stage-copy&quot;]" data-stage="d3">
+<div id="tbl-ddl-staged-states" class="cell quarto-float quarto-figure quarto-figure-left anchored" data-stage="d3" data-changes="[&quot;stage-create&quot;,&quot;stage-copy&quot;]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ddl-staged-states-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;8.14: Staged Customers Whose State Is Not Two Capital Letters
@@ -1723,32 +1492,20 @@ Table&nbsp;8.14: Staged Customers Whose State Is Not Two Capital Letters
 <span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> distribution.customer_staging</span>
 <span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a><span class="kw">WHERE</span> state <span class="op">&lt;&gt;</span> <span class="fu">UPPER</span>(state) <span class="kw">OR</span> <span class="fu">LENGTH</span>(state) <span class="op">&lt;&gt;</span> <span class="dv">2</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-customer_number
-</th>
-<th style="text-align:left;">
-city
-</th>
-<th style="text-align:left;">
-state_as_loaded
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> customer_number </th>
+   <th style="text-align:left;"> city </th>
+   <th style="text-align:left;"> state_as_loaded </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-C-1017
-</td>
-<td style="text-align:left;">
-Norman
-</td>
-<td style="text-align:left;">
-[ok ]
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> C-1017 </td>
+   <td style="text-align:left;"> Norman </td>
+   <td style="text-align:left;"> [ok ] </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1756,7 +1513,7 @@ Norman
 </figure>
 </div>
 <p>Norman’s state was typed as <code>ok</code> with a trailing space. The <code>CHAR(2)</code> column would not refuse it: PostgreSQL drops extra characters that are spaces, and would store <code>ok</code> in lower case, where a query grouping by state would count it apart from every <code>OK</code>. The third query looks for customers that the database already holds, which the alternate key would refuse:</p>
-<div id="tbl-ddl-staged-existing" class="cell quarto-float quarto-figure quarto-figure-left anchored" data-changes="[&quot;stage-create&quot;,&quot;stage-copy&quot;]" data-stage="d3">
+<div id="tbl-ddl-staged-existing" class="cell quarto-float quarto-figure quarto-figure-left anchored" data-stage="d3" data-changes="[&quot;stage-create&quot;,&quot;stage-copy&quot;]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ddl-staged-existing-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;8.15: Staged Customers Already in the Database
@@ -1767,20 +1524,17 @@ Table&nbsp;8.15: Staged Customers Already in the Database
 <span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a><span class="kw">JOIN</span> distribution.customer <span class="kw">AS</span> c</span>
 <span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>  <span class="kw">ON</span> c.customer_number <span class="op">=</span> s.customer_number;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-customer_number
-</th>
-<th style="text-align:left;">
-name
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> customer_number </th>
+   <th style="text-align:left;"> name </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-</tr>
+  <tr>
+
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1798,7 +1552,7 @@ name
 <span id="cb48-7"><a href="#cb48-7" aria-hidden="true" tabindex="-1"></a><span class="kw">DROP</span> <span class="kw">TABLE</span> distribution.customer_staging;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><em>The result.</em> The customers by state, after the load:</p>
-<div id="tbl-ddl-customers-loaded" class="cell quarto-float quarto-figure quarto-figure-left anchored" data-changes="[&quot;stage-create&quot;,&quot;stage-copy&quot;,&quot;stage-insert&quot;]" data-stage="d3">
+<div id="tbl-ddl-customers-loaded" class="cell quarto-float quarto-figure quarto-figure-left anchored" data-stage="d3" data-changes="[&quot;stage-create&quot;,&quot;stage-copy&quot;,&quot;stage-insert&quot;]">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ddl-customers-loaded-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Table&nbsp;8.16: Customers by State After the Load
@@ -1809,58 +1563,34 @@ Table&nbsp;8.16: Customers by State After the Load
 <span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> state</span>
 <span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> state;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-state
-</th>
-<th style="text-align:right;">
-customers
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> state </th>
+   <th style="text-align:right;"> customers </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-AR
-</td>
-<td style="text-align:right;">
-12
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-KS
-</td>
-<td style="text-align:right;">
-2
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-MO
-</td>
-<td style="text-align:right;">
-6
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-OK
-</td>
-<td style="text-align:right;">
-7
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-TX
-</td>
-<td style="text-align:right;">
-3
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> AR </td>
+   <td style="text-align:right;"> 12 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> KS </td>
+   <td style="text-align:right;"> 2 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> MO </td>
+   <td style="text-align:right;"> 6 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> OK </td>
+   <td style="text-align:right;"> 7 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> TX </td>
+   <td style="text-align:right;"> 3 </td>
+  </tr>
 </tbody>
 </table>
 </div>
@@ -1982,80 +1712,40 @@ Table&nbsp;8.18: Each Product and Its Manufactured Part, Stage P1
 <span id="cb58-5"><a href="#cb58-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">ON</span> pt.part_pk <span class="op">=</span> p.manufactured_part_fk</span>
 <span id="cb58-6"><a href="#cb58-6" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> p.product_number;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="book-result">
-<table class="table table-condensed" style="width: auto !important; ">
-<thead>
-<tr>
-<th style="text-align:left;">
-product_number
-</th>
-<th style="text-align:right;">
-manufactured_part_fk
-</th>
-<th style="text-align:left;">
-part_number
-</th>
-<th style="text-align:right;">
-standard_cost
-</th>
-</tr>
-</thead>
+<table data-quarto-disable-processing="true" class="table table-condensed" style="width: auto !important; ">
+ <thead>
+  <tr>
+   <th style="text-align:left;"> product_number </th>
+   <th style="text-align:right;"> manufactured_part_fk </th>
+   <th style="text-align:left;"> part_number </th>
+   <th style="text-align:right;"> standard_cost </th>
+  </tr>
+ </thead>
 <tbody>
-<tr>
-<td style="text-align:left;">
-GC-300
-</td>
-<td style="text-align:right;">
-3
-</td>
-<td style="text-align:left;">
-GC-300
-</td>
-<td style="text-align:right;">
-66.40
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-GC-400
-</td>
-<td style="text-align:right;">
-4
-</td>
-<td style="text-align:left;">
-GC-400
-</td>
-<td style="text-align:right;">
-79.30
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-HT-100
-</td>
-<td style="text-align:right;">
-1
-</td>
-<td style="text-align:left;">
-HT-100
-</td>
-<td style="text-align:right;">
-52.40
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-HT-200
-</td>
-<td style="text-align:right;">
-2
-</td>
-<td style="text-align:left;">
-HT-200
-</td>
-<td style="text-align:right;">
-58.90
-</td>
-</tr>
+  <tr>
+   <td style="text-align:left;"> GC-300 </td>
+   <td style="text-align:right;"> 3 </td>
+   <td style="text-align:left;"> GC-300 </td>
+   <td style="text-align:right;"> 66.40 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> GC-400 </td>
+   <td style="text-align:right;"> 4 </td>
+   <td style="text-align:left;"> GC-400 </td>
+   <td style="text-align:right;"> 79.30 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> HT-100 </td>
+   <td style="text-align:right;"> 1 </td>
+   <td style="text-align:left;"> HT-100 </td>
+   <td style="text-align:right;"> 52.40 </td>
+  </tr>
+  <tr>
+   <td style="text-align:left;"> HT-200 </td>
+   <td style="text-align:right;"> 2 </td>
+   <td style="text-align:left;"> HT-200 </td>
+   <td style="text-align:right;"> 58.90 </td>
+  </tr>
 </tbody>
 </table>
 </div>
